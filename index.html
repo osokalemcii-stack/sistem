@@ -129,9 +129,7 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
   <input id="search" placeholder="Takım veya lig ara...">
   <select id="league"><option value="">Tüm ligler</option></select>
   <select id="sort">
-   <option value="signals">En güçlü kural desteği</option>
-   <option value="new">En yakındaki maç</option>
-   <option value="old">En uzaktaki maç</option>
+   <option value="priority">Öncelik: Tarih → Seri/Örüntü → Sinyal</option>
   </select>
  </div>
 
@@ -292,7 +290,7 @@ function scoreCandidates(m){
  return getA(m)?.scoreScenarios||[];
 }
 
-/* Listelerde yalnızca birinci sıradaki aday kullanılır. */
+/* Listelerde yalnızca ilk sıradaki aday kullanılır. */
 function scoreCandidate(m){
  return scoreCandidates(m)[0]||null;
 }
@@ -304,15 +302,32 @@ function scorePair(s){
   :"Skor adayı yok";
 }
 
+/* TÜM LİSTELERDE ORTAK SIRALAMA */
 function sortList(list){
- let mode=$("sort").value;
  return [...list].sort((a,b)=>{
-  if(mode==="new"||mode==="old"){
-   let x=dateVal(a.date)?.getTime()??Infinity,y=dateVal(b.date)?.getTime()??Infinity;
-   return mode==="new"?x-y:y-x;
-  }
+  /* 1. En yakın maç tarihi önce */
+  let da=dateVal(a.date)?.getTime()??Infinity;
+  let db=dateVal(b.date)?.getTime()??Infinity;
+  if(da!==db)return da-db;
+
+  /* 2. Aynı tarihte seri + örüntü toplamı yüksek olan önce */
+  let mechanismsA=countKind(a,"SERİ")+countKind(a,"ÖRÜNTÜ");
+  let mechanismsB=countKind(b,"SERİ")+countKind(b,"ÖRÜNTÜ");
+  if(mechanismsA!==mechanismsB)return mechanismsB-mechanismsA;
+
+  /* Eşitlikte seri sayısı, sonra örüntü sayısı */
+  let seriesDiff=countKind(b,"SERİ")-countKind(a,"SERİ");
+  if(seriesDiff!==0)return seriesDiff;
+  let patternDiff=countKind(b,"ÖRÜNTÜ")-countKind(a,"ÖRÜNTÜ");
+  if(patternDiff!==0)return patternDiff;
+
+  /* 3. Sinyal sayısı yüksek olan önce */
+  let signalDiff=countSignals(b)-countSignals(a);
+  if(signalDiff!==0)return signalDiff;
+
+  /* Son eşitlik bozucu: skor adayının kural desteği */
   let sa=scoreCandidate(a),sb=scoreCandidate(b);
-  return (sb?.ruleSupport||0)-(sa?.ruleSupport||0)||countSignals(b)-countSignals(a)||maxLen(b,"SERİ")-maxLen(a,"SERİ");
+  return (sb?.ruleSupport||0)-(sa?.ruleSupport||0);
  });
 }
 
@@ -333,8 +348,9 @@ function matchCard(m){
 }
 
 function renderList(id,countId,list,empty){
- $(countId).textContent=list.length;
- $(id).innerHTML=list.length?list.map(matchCard).join(""):`<div class="empty">${empty}</div>`;
+ let ordered=sortList(list);
+ $(countId).textContent=ordered.length;
+ $(id).innerHTML=ordered.length?ordered.map(matchCard).join(""):`<div class="empty">${empty}</div>`;
 }
 
 function toggleFinished(){
@@ -461,7 +477,7 @@ function renderFeatured(){
  let filtered=groups.map(g=>({...g,matches:(g.matches||[]).filter(m=>{
   let t=[m.home,m.away,m.league,m.country].join(" ").toLocaleLowerCase("tr");
   return(!$("search").value||t.includes($("search").value.toLocaleLowerCase("tr")))&&(!$("league").value||m.league===$("league").value)&&dateMatches(m)&&(showFinished?isFinished(m):!isFinished(m));
- })})).filter(g=>g.matches.length);
+ })})).filter(g=>g.matches.length).map(g=>({...g,matches:sortList(g.matches)}));
 
  let n=filtered.reduce((x,g)=>x+g.matches.length,0);
  $("featuredCount").textContent=n;
