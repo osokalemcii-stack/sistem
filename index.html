@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -21,6 +20,7 @@ main{max-width:1450px;margin:auto;padding:0 16px 35px}
 button,select,input{font:inherit}
 button{border:1px solid #9b70e8;background:linear-gradient(135deg,#7138d6,#9a54ec);color:white;padding:11px 14px;border-radius:11px;font-weight:bold;font-size:12px;cursor:pointer;box-shadow:0 0 12px #7138d633}
 button:hover{filter:brightness(1.14)}
+button:disabled{opacity:.65;cursor:wait}
 button.secondary{background:#24183f;border-color:#62458c}
 input,select{background:#140e29;color:white;border:1px solid #674b91;border-radius:10px;padding:12px;font-size:13px;outline:none}
 input{flex:1;min-width:180px}select{min-width:155px}
@@ -107,8 +107,8 @@ details.deep summary{cursor:pointer;color:#cbb3f4;font-size:11px;font-weight:bol
 
 <main>
  <div class="toolbar">
-  <button id="finishedBtn" onclick="toggleFinished()">🏁 Biten Maçları Göster</button>
-  <button onclick="loadData()">🔄 Verileri Yenile</button>
+  <button id="finishedBtn" onclick="toggleFinished()">🏁 Başlamış Maçları Göster</button>
+  <button id="refreshBtn" onclick="loadData()">🔄 Verileri Yenile</button>
   <select id="dateFilter" class="push" aria-label="Tarih filtresi">
    <option value="all">Tüm tarihler</option>
    <option value="today">Bugün</option>
@@ -147,29 +147,24 @@ details.deep summary{cursor:pointer;color:#cbb3f4;font-size:11px;font-weight:bol
   </div>
  </section>
 
- <!-- BİRLEŞİK KATEGORİ -->
  <section class="category" style="margin-bottom:14px">
   <h2>🔥 SERİ + ÖRÜNTÜ FIRSATLARI <span class="pill" id="count0">0</span></h2>
   <div id="cat0"></div>
  </section>
 
- <!-- AYRI KATEGORİLER -->
  <section class="grid">
   <div class="category">
    <h2>📈 SADECE SERİLER <span class="pill" id="count1">0</span></h2>
    <div id="cat1"></div>
   </div>
-
   <div class="category">
    <h2>🔁 SADECE ÖRÜNTÜLER <span class="pill" id="count2">0</span></h2>
    <div id="cat2"></div>
   </div>
-
   <div class="category">
    <h2>🔥 6+ ÖZEL SERİLER <span class="pill" id="count3">0</span></h2>
    <div id="cat3"></div>
   </div>
-
   <div class="category">
    <h2>⏱️ İLK YARI SİNYALLERİ <span class="pill" id="count4">0</span></h2>
    <div id="cat4"></div>
@@ -216,13 +211,25 @@ const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({
 
 function dateValue(value){
  if(!value)return null;
- const d=new Date(value);
+ if(value instanceof Date)return Number.isNaN(value.getTime())?null:value;
+
+ let normalized=String(value).trim();
+
+ if(/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(normalized)){
+  normalized=normalized.replace(/\s+/,"T");
+ }
+
+ const d=new Date(normalized);
  return Number.isNaN(d.getTime())?null:d;
 }
 
 function dateText(value){
  const d=dateValue(value);
  return d?d.toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}):"Tarih bilinmiyor";
+}
+
+function dayStart(date){
+ return new Date(date.getFullYear(),date.getMonth(),date.getDate()).getTime();
 }
 
 function dateMatches(match){
@@ -233,8 +240,8 @@ function dateMatches(match){
  if(!d)return false;
 
  const now=new Date();
- const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- const target=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ const today=dayStart(now);
+ const target=dayStart(d);
  const diff=Math.round((target-today)/86400000);
 
  if(filter==="today")return diff===0;
@@ -244,9 +251,20 @@ function dateMatches(match){
  return true;
 }
 
+/* Başlama saati gelen maçları yaklaşan maçlardan çıkar. */
 function finished(match){
+ const status=String(match.status||match.statusShort||match.statusCode||"").toUpperCase();
+
+ const startedStatuses=[
+  "1H","HT","2H","ET","BT","P","LIVE","IN PLAY","IN_PLAY",
+  "PLAYING","PAUSED","FT","AET","PEN","FINISHED","ENDED",
+  "CANCELLED","ABD","AWD","WO","SUSPENDED"
+ ];
+
+ if(startedStatuses.includes(status))return true;
+
  const d=dateValue(match.date);
- return d?d.getTime()<Date.now():false;
+ return d?d.getTime()<=Date.now():false;
 }
 
 function getAnalysis(match){
@@ -283,13 +301,14 @@ function maxLength(match,kind){
   const specialLengths=(a.specialSeries||[]).map(s=>
    Number(s.length??s.currentLength??0)
   );
+
   return Math.max(0,...signalLengths,...specialLengths);
  }
 
  return Math.max(0,...signalLengths);
 }
 
-/* Ana maç listesi için mevcut sıralama. */
+/* Genel maç listesi sıralaması. */
 function sortMatches(matches){
  const mode=$("sort").value;
 
@@ -297,6 +316,7 @@ function sortMatches(matches){
   if(mode==="new"||mode==="old"){
    const da=dateValue(a.date)?.getTime()??Infinity;
    const db=dateValue(b.date)?.getTime()??Infinity;
+
    return mode==="new"?da-db:db-da;
   }
 
@@ -308,25 +328,32 @@ function sortMatches(matches){
  });
 }
 
-/* Kategoriye özel sıralama:
-   Önce kendi sinyal uzunluğu, sonra sinyal sayısı,
-   ardından maç tarihi. */
+/* Kategori sıralaması:
+   1. Önce yakın takvim günü.
+   2. Sonra seri uzunluğu.
+   3. Sonra örüntü uzunluğu.
+   4. Sonra sinyal sayısı.
+   5. Son olarak aynı gün içindeki maç saati. */
 function categoryRank(matches,kind){
  return [...matches].sort((a,b)=>{
-  let la,lb;
+  const da=dateValue(a.date);
+  const db=dateValue(b.date);
 
-  if(kind==="BOTH"){
-   la=Math.max(maxLength(a,"SERİ"),maxLength(a,"ÖRÜNTÜ"));
-   lb=Math.max(maxLength(b,"SERİ"),maxLength(b,"ÖRÜNTÜ"));
-  }else{
-   la=maxLength(a,kind);
-   lb=maxLength(b,kind);
-  }
+  const dayA=da?dayStart(da):Infinity;
+  const dayB=db?dayStart(db):Infinity;
 
-  return lb-la
-   ||matchSignalCount(b)-matchSignalCount(a)
-   ||(dateValue(a.date)?.getTime()??Infinity)
-    -(dateValue(b.date)?.getTime()??Infinity);
+  if(dayA!==dayB)return dayA-dayB;
+
+  const seriesOrder=maxLength(b,"SERİ")-maxLength(a,"SERİ");
+  if(seriesOrder!==0)return seriesOrder;
+
+  const patternOrder=maxLength(b,"ÖRÜNTÜ")-maxLength(a,"ÖRÜNTÜ");
+  if(patternOrder!==0)return patternOrder;
+
+  const signalOrder=matchSignalCount(b)-matchSignalCount(a);
+  if(signalOrder!==0)return signalOrder;
+
+  return (da?.getTime()??Infinity)-(db?.getTime()??Infinity);
  });
 }
 
@@ -340,7 +367,7 @@ function sequenceHTML(sequence){
  }</div>`;
 }
 
-/* Kart görünümü: kategoriye göre doğru uzunluğu gösterir. */
+/* Kart görünümü */
 function card(match,mode="ALL"){
  const special=allSpecial(match);
  const count=matchSignalCount(match);
@@ -589,15 +616,17 @@ function closeDetail(){
 
 function toggleFinished(){
  showFinished=!showFinished;
+
  $("finishedBtn").textContent=showFinished
   ?"🟢 Gelecek Maçları Göster"
-  :"🏁 Biten Maçları Göster";
+  :"🏁 Başlamış Maçları Göster";
+
  render();
 }
 
-/* Kategori kartlarını doğru görünüm türüyle üret. */
 function renderCategory(elementId,countId,matches,emptyText,mode="ALL"){
  $(countId).textContent=matches.length;
+
  $(elementId).innerHTML=matches.length
   ?matches.map(m=>card(m,mode)).join("")
   :`<div class="empty">${safe(emptyText)}</div>`;
@@ -618,17 +647,25 @@ function renderSystemPredictions(){
 
  const groups=systemPredictions.groups.map(g=>({
   ...g,
+
   matches:(g.matches||[]).filter(m=>{
    const text=[m.home,m.away,m.league,m.country].join(" ").toLocaleLowerCase("tr");
+
    return (!search||text.includes(search))
     &&(!league||m.league===league)
-    &&dateMatches(m);
+    &&dateMatches(m)
+    &&(showFinished?finished(m):!finished(m));
+  }).sort((a,b)=>{
+   const da=dateValue(a.date)?.getTime()??Infinity;
+   const db=dateValue(b.date)?.getTime()??Infinity;
+   return da-db;
   })
  })).filter(g=>g.matches.length);
 
  const count=groups.reduce((n,g)=>n+g.matches.length,0);
 
  $("systemPredictionCount").textContent=count;
+
  $("systemPredictionNote").textContent=
   `Tahmin tarihi: ${safe(systemPredictions.date||"Bilinmiyor")} · ${count} maç gösteriliyor · ${safe(systemPredictions.note||"Seçim puanı gerçek olasılık değildir.")}`;
 
@@ -690,26 +727,21 @@ function render(){
 
  const analyzed=filtered.filter(m=>getAnalysis(m));
 
- /* Yalnızca SERİ sinyali taşıyanlar */
  const series=analyzed.filter(m=>
   allSignals(m).some(s=>s.kind==="SERİ")
  );
 
- /* Yalnızca ÖRÜNTÜ sinyali taşıyanlar */
  const patterns=analyzed.filter(m=>
   allSignals(m).some(s=>s.kind==="ÖRÜNTÜ")
  );
 
- /* Hem SERİ hem ÖRÜNTÜ sinyali taşıyanlar */
  const combined=analyzed.filter(m=>
   allSignals(m).some(s=>s.kind==="SERİ") &&
   allSignals(m).some(s=>s.kind==="ÖRÜNTÜ")
  );
 
- /* 6+ özel seriler */
  const special=analyzed.filter(m=>allSpecial(m).length);
 
- /* İlk yarı sinyalleri */
  const ht=analyzed.filter(m=>
   allSignals(m).some(s=>String(s.rule||"").includes("İY"))
  );
@@ -744,7 +776,7 @@ function render(){
 
  renderCategory(
   "cat4","count4",
-  sortMatches(ht),
+  categoryRank(ht,"ALL"),
   "Bu filtrede ilk yarı sinyali bulunamadı.",
   "ALL"
  );
@@ -752,6 +784,7 @@ function render(){
  $("statMatches").textContent=allMatches.length;
  $("statUpcoming").textContent=allMatches.filter(m=>!finished(m)).length;
  $("statSignals").textContent=analysisMatches.length;
+
  $("statSpecial").textContent=analysisMatches.reduce(
   (n,m)=>n+(m.specialSeries||[]).length,0
  );
@@ -761,36 +794,80 @@ function render(){
 
 /* VERİ YÜKLEME */
 async function loadData(){
- $("summary").textContent="Bülten ve analiz dosyaları yükleniyor...";
+ const refreshButton=$("refreshBtn");
+
+ refreshButton.disabled=true;
+ refreshButton.textContent="⏳ Yükleniyor...";
+ $("summary").textContent="Bülten ve analiz dosyaları yeniden yükleniyor...";
+
+ const cacheToken=Date.now();
 
  try{
-  const [br,ar]=await Promise.all([
-   fetch("./bulten.json?v="+Date.now(),{cache:"no-store"}),
-   fetch("./analiz.json?v="+Date.now(),{cache:"no-store"})
+  const [bulletinResult,analysisResult]=await Promise.allSettled([
+   fetch("./bulten.json?refresh="+cacheToken,{cache:"no-store"}),
+   fetch("./analiz.json?refresh="+cacheToken,{cache:"no-store"})
   ]);
 
-  if(!br.ok)throw new Error("Bülten yüklenemedi: "+br.status);
-  if(!ar.ok)throw new Error("Analiz dosyası henüz bulunamadı: "+ar.status);
+  if(bulletinResult.status!=="fulfilled"){
+   throw bulletinResult.reason;
+  }
+
+  const br=bulletinResult.value;
+
+  if(!br.ok){
+   throw new Error("Bülten yüklenemedi: HTTP "+br.status);
+  }
 
   const bulletin=await br.json();
-  const analysis=await ar.json();
 
   if(!Array.isArray(bulletin)){
    throw new Error("bulten.json liste formatında değil.");
   }
 
-  if(!analysis||!Array.isArray(analysis.matches)){
-   throw new Error("analiz.json formatı geçersiz.");
-  }
-
   allMatches=bulletin;
-  analysisMatches=analysis.matches;
 
-  analysisById=new Map(
-   analysisMatches.map(m=>[String(m.id),m])
-  );
+  let analysisError="";
 
-  systemPredictions=analysis.systemPredictions||null;
+  if(analysisResult.status==="fulfilled"&&analysisResult.value.ok){
+   try{
+    const analysis=await analysisResult.value.json();
+
+    if(!analysis||!Array.isArray(analysis.matches)){
+     throw new Error("analiz.json formatı geçersiz.");
+    }
+
+    analysisMatches=analysis.matches;
+
+    analysisById=new Map(
+     analysisMatches.map(m=>[String(m.id),m])
+    );
+
+    systemPredictions=analysis.systemPredictions||null;
+
+    $("updated").textContent=
+     "Analiz üretim zamanı: "+
+     (analysis.generatedAt?dateText(analysis.generatedAt):"Bilinmiyor")+
+     " · Sayfa yenileme: "+
+     new Date().toLocaleTimeString("tr-TR");
+
+   }catch(err){
+    analysisError=err.message;
+    analysisMatches=[];
+    analysisById=new Map();
+    systemPredictions=null;
+   }
+
+  }else{
+   const status=analysisResult.status==="fulfilled"
+    ?analysisResult.value.status
+    :"ağ hatası";
+
+   analysisError="Analiz dosyası alınamadı ("+status+").";
+
+   analysisMatches=[];
+   analysisById=new Map();
+   systemPredictions=null;
+  }
 
   const leagues=[
    ...new Set(allMatches.map(m=>m.league).filter(Boolean))
@@ -806,23 +883,32 @@ async function loadData(){
    $("league").value=previous;
   }
 
-  $("updated").textContent=
-   "Analiz üretim zamanı: "+
-   (analysis.generatedAt?dateText(analysis.generatedAt):"Bilinmiyor");
-
   render();
 
+  $("summary").textContent=analysisError
+   ?`${allMatches.length} bülten maçı yüklendi · Analiz uyarısı: ${analysisError}`
+   :`${allMatches.length} bülten maçı ve ${analysisMatches.length} analiz kaydı yüklendi.`;
+
+  if(analysisError){
+   $("updated").textContent="Bülten yenilendi · Analiz verisi bekleniyor";
+  }
+
  }catch(error){
-  $("summary").textContent="Veri yükleme hatası: "+error.message;
+  $("summary").textContent="Veri yükleme hatası: "+(error?.message||String(error));
 
   $("allMatches").innerHTML=
-   `<div class="empty">${safe(error.message)}</div>`;
+   `<div class="empty">${safe(error?.message||String(error))}</div>`;
 
   ["cat0","cat1","cat2","cat3","cat4"].forEach(id=>{
-   $(id).innerHTML='<div class="empty">Analiz verileri yüklenemedi.</div>';
+   $(id).innerHTML='<div class="empty">Veriler yüklenemedi.</div>';
   });
 
-  renderSystemPredictions();
+  $("systemPredictionGroups").innerHTML=
+   '<div class="empty">Sistem tahminleri yüklenemedi.</div>';
+
+ }finally{
+  refreshButton.disabled=false;
+  refreshButton.textContent="🔄 Verileri Yenile";
  }
 }
 
