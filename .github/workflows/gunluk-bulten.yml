@@ -27,7 +27,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       - name: Bagimliliklari kur
         run: |
@@ -74,10 +73,20 @@ jobs:
           if not isinstance(matches, list):
               raise SystemExit("HATA: matches listesi bulunamadi.")
 
-          print(f"Analiz JSON kontrolu basarili. Mac sayisi: {len(matches)}")
+          print(
+              f"Analiz JSON kontrolu basarili. "
+              f"Mac sayisi: {len(matches)}"
+          )
 
           valid = {"TEK", "ÇİFT"}
-          markets = ("İY", "İY EV", "İY DEP", "MS", "MS EV", "MS DEP")
+          markets = (
+              "İY",
+              "İY EV",
+              "İY DEP",
+              "MS",
+              "MS EV",
+              "MS DEP"
+          )
 
           errors = []
 
@@ -90,7 +99,8 @@ jobs:
 
               if not isinstance(expectations, dict):
                   errors.append(
-                      f"{match.get('home', '?')} - {match.get('away', '?')}: "
+                      f"{match.get('home', '?')} - "
+                      f"{match.get('away', '?')}: "
                       "expectations nesnesi gecersiz"
                   )
                   continue
@@ -100,7 +110,8 @@ jobs:
 
                   if value is not None and value not in valid:
                       errors.append(
-                          f"{match.get('home', '?')} - {match.get('away', '?')}: "
+                          f"{match.get('home', '?')} - "
+                          f"{match.get('away', '?')}: "
                           f"{market} gecersiz deger: {value}"
                       )
 
@@ -113,7 +124,10 @@ jobs:
               )
 
           print("Tum market degerleri gecerli.")
-          print("Bagimsiz tahminler arasinda zorunlu matematiksel esitlik aranmayacak.")
+          print(
+              "Bagimsiz tahminler arasinda zorunlu "
+              "matematiksel esitlik aranmayacak."
+          )
           PY
 
       - name: Bulten ve arsiv JSON kontrolu
@@ -122,17 +136,24 @@ jobs:
           import json
           from pathlib import Path
 
-          for filename in ("bulten.json", "bulten_history.json"):
+          for filename in (
+              "bulten.json",
+              "bulten_history.json"
+          ):
               path = Path(filename)
 
               if not path.exists():
-                  raise SystemExit(f"HATA: {filename} bulunamadi.")
+                  raise SystemExit(
+                      f"HATA: {filename} bulunamadi."
+                  )
 
               try:
                   with path.open("r", encoding="utf-8") as f:
                       json.load(f)
               except Exception as e:
-                  raise SystemExit(f"{filename} JSON hatasi: {e}")
+                  raise SystemExit(
+                      f"{filename} JSON hatasi: {e}"
+                  )
 
               print(f"{filename}: JSON gecerli.")
           PY
