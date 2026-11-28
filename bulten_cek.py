@@ -1,660 +1,811 @@
 
-import json
 import os
 import re
+import json
 import time
-import unicodedata
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
-from zoneinfo import ZoneInfo
-
 import requests
 
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
 # ============================================================
-# SPORTSTATSAPI - 25 LIG BULTEN TOPLAYICI
-# GitHub Secret: SPORTSTATS_API_KEY
-#
-# Lig kodu (l7c vb.) once lig katalugundan sayisal ID'ye
-# cevrilir. Maclar daha sonra league_id ile ayri ayri cekilir.
-# Analiz motorunun bekledigi veri alanlari korunur.
+# TEK / CIFT ANALIZ MOTORU - VERI TOPLAYICI
+# 25 lig | 90 gun ilk yukleme | kota kontrollu devam mekanizmasi
+# KALICI MAC ARSIVI
 # ============================================================
 
-API_URL = "https://api.sportstatsapi.com/api/v1"
+BASE_URL = "https://api.sportstatsapi.com/api/v1"
 API_KEY = os.getenv("SPORTSTATS_API_KEY")
 
 if not API_KEY:
-    raise SystemExit("HATA: SPORTSTATS_API_KEY bulunamadi!")
+    raise SystemExit("HATA: SPORTSTATS_API_KEY bulunamadi.")
 
-TZ = ZoneInfo("Europe/Istanbul")
+SESSION = requests.Session()
+SESSION.headers.update({
+    "Authorization": f"Bearer {API_KEY}",
+    "Accept": "application/json"
+})
 
 OUTPUT_FILE = Path("bulten.json")
-HISTORY_FILE = Path("bulten_history.json")
+ARCHIVE_FILE = Path("bulten_history.json")
 
-# Gecmis maclar analiz icin, gelecek maclar bulten icin cekilir.
-HISTORY_DAYS = 90
-FUTURE_DAYS = 2
-HISTORY_LIMIT = 12
+TODAY = datetime.now(timezone.utc).date()
 
-# Dokumandaki limit: dakikada 5 istek.
+BOOTSTRAP_DAYS = 90
+INCREMENTAL_DAYS = 7
+FUTURE_DAYS = 14
+PAGE_LIMIT = 100
+MAX_PAGES_PER_LEAGUE_PER_RUN = 3
+
 REQUEST_DELAY = 12.5
-PAGE_SIZE = 100
-MAX_PAGES_PER_LEAGUE = 10
-
-session = requests.Session()
-session.headers.update({
-    "Authorization": f"Bearer {API_KEY}"
-})
+MAX_API_CALLS = 45
 
 last_request_time = 0.0
 api_call_count = 0
 
-# Kodlar SportStatsAPI lig katalogundaki league_code degerleridir.
-# Sayisal league_id degerleri calisma sirasinda katalogdan alinir.
+# ============================================================
+# 25 LIG
+# ============================================================
+
 LEAGUES = [
-    ("l7c", "Türkiye", "Türkiye: Süper Lig"),
-    ("l79", "Türkiye", "Türkiye: 1.Lig"),
-
-    ("l30", "İngiltere", "İngiltere: Premier Lig"),
-    ("l31", "İngiltere", "İngiltere: Championship"),
-
-    ("l4b", "İtalya", "İtalya: Serie A"),
-    ("l4a", "İtalya", "İtalya: Serie B"),
-
-    ("l6t", "İspanya", "İspanya: La Liga"),
-    ("l6s", "İspanya", "İspanya: La Liga 2"),
-
-    ("l19", "Belçika", "Belçika: Pro Lig"),
-    ("l5u", "Portekiz", "Portekiz: Liga Portugal"),
-    ("l58", "Hollanda", "Hollanda: Eredivisie"),
-
-    ("l3d", "Fransa", "Fransa: Ligue 1"),
-    ("l3a", "Fransa", "Fransa: Ligue 2"),
-
-    ("l3k", "Almanya", "Almanya: Bundesliga"),
-    ("l3g", "Almanya", "Almanya: Bundesliga 2"),
-
-    ("l3n", "Yunanistan", "Yunanistan: Super Lig"),
-    ("l7x", "Rusya", "Rusya: Premier Lig"),
-    ("l66", "Suudi Arabistan", "Suudi Arabistan: Pro Lig"),
-    ("l67", "İskoçya", "İskoçya: Premier Ship"),
-    ("l12", "Avusturya", "Avusturya: Bundesliga"),
-    ("l13", "Azerbaycan", "Azerbaycan: Premier Lig"),
-    ("l7k", "ABD", "ABD: MLS"),
-
-    ("l3", "AVRUPA", "AVRUPA: Uefa Şampiyonlar Ligi"),
-    ("l4", "AVRUPA", "AVRUPA: Uefa Avrupa Ligi"),
-    ("laz", "AVRUPA", "AVRUPA: Uefa Konferans Ligi"),
+    {"code":"l7c","country":"Türkiye","league":"Süper Lig","api_name":"Turkey: Super Lig"},
+    {"code":"l79","country":"Türkiye","league":"1. Lig","api_name":"Turkey: 1. Lig"},
+    {"code":"l30","country":"İngiltere","league":"Premier League","api_name":"England: Premier League"},
+    {"code":"l31","country":"İngiltere","league":"Championship","api_name":"England: Championship"},
+    {"code":"l4b","country":"İtalya","league":"Serie A","api_name":"Italy: Serie A"},
+    {"code":"l4a","country":"İtalya","league":"Serie B","api_name":"Italy: Serie B"},
+    {"code":"l6t","country":"İspanya","league":"LaLiga","api_name":"Spain: LaLiga"},
+    {"code":"l6s","country":"İspanya","league":"LaLiga 2","api_name":"Spain: LaLiga2"},
+    {"code":"l19","country":"Belçika","league":"Jupiler Pro League","api_name":"Belgium: Jupiler Pro League"},
+    {"code":"l5u","country":"Portekiz","league":"Liga Portugal","api_name":"Portugal: Liga Portugal"},
+    {"code":"l58","country":"Hollanda","league":"Eredivisie","api_name":"Netherlands: Eredivisie"},
+    {"code":"l3d","country":"Fransa","league":"Ligue 1","api_name":"France: Ligue 1"},
+    {"code":"l3a","country":"Fransa","league":"Ligue 2","api_name":"France: Ligue 2"},
+    {"code":"l3k","country":"Almanya","league":"Bundesliga","api_name":"Germany: Bundesliga"},
+    {"code":"l3g","country":"Almanya","league":"2. Bundesliga","api_name":"Germany: 2. Bundesliga"},
+    {"code":"l3n","country":"Yunanistan","league":"Super League","api_name":"Greece: Super League"},
+    {"code":"l7x","country":"Rusya","league":"Premier League","api_name":"Russia: Premier League"},
+    {"code":"l66","country":"Suudi Arabistan","league":"Saudi Professional League","api_name":"Saudi Arabia: Saudi Professional League"},
+    {"code":"l67","country":"İskoçya","league":"Premiership","api_name":"Scotland: Premiership"},
+    {"code":"l12","country":"Avusturya","league":"Bundesliga","api_name":"Austria: Bundesliga"},
+    {"code":"l13","country":"Azerbaycan","league":"Premier League","api_name":"Azerbaijan: Premier League"},
+    {"code":"l7k","country":"ABD","league":"MLS","api_name":"USA: Mls"},
+    {"code":"l3","country":"Avrupa","league":"Şampiyonlar Ligi","api_name":"Europe: Champions League - League Phase"},
+    {"code":"l4","country":"Avrupa","league":"Avrupa Ligi","api_name":"Europe: Europa League - League Phase"},
+    {"code":"laz","country":"Avrupa","league":"Konferans Ligi","api_name":"Europe: Conference League - League Phase"}
 ]
 
+# ============================================================
+# GENEL YARDIMCILAR
+# ============================================================
 
 def log(message):
     print(message, flush=True)
 
-
-def normalize(value):
-    value = unicodedata.normalize("NFKD", str(value or ""))
-    value = "".join(
-        char for char in value
-        if not unicodedata.combining(char)
-    )
-    value = value.casefold()
-    return re.sub(r"\s+", " ", value).strip()
-
-
-def api_get(endpoint, params=None):
-    global last_request_time, api_call_count
-
-    elapsed = time.time() - last_request_time
-
-    if last_request_time and elapsed < REQUEST_DELAY:
-        time.sleep(REQUEST_DELAY - elapsed)
-
-    response = session.get(
-        API_URL + endpoint,
-        params=params or {},
-        timeout=45
-    )
-
-    last_request_time = time.time()
-    api_call_count += 1
-
-    if response.status_code == 401:
-        raise RuntimeError(
-            "API anahtari gecersiz veya eksik (401)."
-        )
-
-    if response.status_code == 403:
-        raise RuntimeError(
-            "API erisim izni yok (403). Plan/izin kontrol edilmeli."
-        )
-
-    if response.status_code == 429:
-        raise RuntimeError(
-            "API istek limiti doldu (429). Biraz sonra tekrar dene."
-        )
-
-    response.raise_for_status()
-
-    payload = response.json()
-
-    if not payload.get("success"):
-        raise RuntimeError(
-            f"API basarisiz cevap verdi: {payload}"
-        )
-
-    return payload.get("data", []), payload.get("meta", {})
-
-
-def load_league_ids():
-    log("SportStatsAPI lig katalogu aliniyor...")
-
-    catalog, _ = api_get("/soccer/leagues")
-
-    if not isinstance(catalog, list):
-        raise RuntimeError(
-            "Lig katalogu beklenen liste formatinda degil."
-        )
-
-    catalog_by_code = {}
-
-    for league in catalog:
-        code = str(league.get("code") or "").strip().lower()
-        league_id = league.get("id")
-
-        if code and league_id is not None:
-            catalog_by_code[code] = league
-
-    selected = {}
-
-    for code, country, label in LEAGUES:
-        found = catalog_by_code.get(code)
-
-        if not found:
-            log(f"  LIG KATALOGDA YOK: {label} ({code})")
-            continue
-
-        selected[int(found["id"])] = {
-            "code": code,
-            "country": country,
-            "label": label,
-            "api_name": (
-                found.get("official_name")
-                or found.get("name")
-                or label
-            )
-        }
-
-        log(
-            f"  OK: {label} | kod={code} "
-            f"| sayisal ID={found['id']}"
-        )
-
-    if not selected:
-        raise RuntimeError(
-            "25 hedef ligden hicbiri katalogda bulunamadi. "
-            "Mevcut bulten korunuyor."
-        )
-
-    log(
-        f"Katalogda bulunan hedef lig: "
-        f"{len(selected)}/{len(LEAGUES)}"
-    )
-
-    return selected
-
-
-def fetch_league_matches(
-    league_id,
-    league_info,
-    date_from,
-    date_to
-):
-    matches = []
-    offset = 0
-
-    for page_number in range(1, MAX_PAGES_PER_LEAGUE + 1):
-        data, meta = api_get(
-            "/soccer/matches",
-            {
-                "league_id": league_id,
-                "date_from": date_from,
-                "date_to": date_to,
-                "limit": PAGE_SIZE,
-                "offset": offset,
-                "order": "asc"
-            }
-        )
-
-        if not isinstance(data, list):
-            raise RuntimeError(
-                f"{league_info['label']}: mac cevabi liste degil."
-            )
-
-        for match in data:
-            match = dict(match)
-            match["_target_country"] = league_info["country"]
-            match["_target_league"] = league_info["label"]
-            match["_target_code"] = league_info["code"]
-            matches.append(match)
-
-        log(
-            f"    Sayfa {page_number}: {len(data)} mac"
-        )
-
-        if not meta.get("has_more") or not data:
-            break
-
-        offset += len(data)
-
-    else:
-        raise RuntimeError(
-            f"{league_info['label']}: sayfalama guvenlik sinirina "
-            f"({MAX_PAGES_PER_LEAGUE}) ulasti."
-        )
-
-    return matches
-
+def normalize_name(value):
+    return re.sub(r"\s+", " ", str(value or "").strip().casefold())
 
 def parse_score(value):
     if value is None or value == "":
         return None
 
-    found = re.search(
-        r"(\d+)\s*[-:]\s*(\d+)",
-        str(value)
-    )
+    found = re.search(r"(\d+)\s*[-:]\s*(\d+)", str(value))
 
     if not found:
         return None
 
-    return int(found.group(1)), int(found.group(2))
+    return {
+        "home": int(found.group(1)),
+        "away": int(found.group(2))
+    }
 
-
-def score_text(value):
-    result = parse_score(value)
-
-    if not result:
+def team_name(team):
+    if not isinstance(team, dict):
         return ""
 
-    return f"{result[0]}-{result[1]}"
+    return team.get("display_name") or team.get("name") or ""
 
+def referee_name(match):
+    value = match.get("referee") or ""
 
-def match_is_finished(match):
-    code = normalize(match.get("status_code"))
-    status = normalize(match.get("status"))
+    if isinstance(value, dict):
+        return value.get("name") or ""
 
-    finished_codes = {
+    return str(value).strip()
+
+def get_full_score(match):
+    score = parse_score(match.get("full_time_score"))
+
+    if score:
+        return score
+
+    home = match.get("home_team") or {}
+    away = match.get("away_team") or {}
+
+    h = home.get("score")
+    a = away.get("score")
+
+    if h is not None and a is not None:
+        return {
+            "home": int(h),
+            "away": int(a)
+        }
+
+    return None
+
+def get_half_score(match):
+    return parse_score(match.get("half_time_score"))
+
+def get_status_code(match):
+    return str(match.get("status_code") or "").strip().lower()
+
+def is_finished(match):
+    code = get_status_code(match)
+    status = str(match.get("status") or "").strip().lower()
+
+    finished = {
+        "final",
         "finished",
+        "after_extra_time",
+        "after_penalties",
         "ft",
         "aet",
         "pen",
-        "after_extra_time",
-        "after_penalties",
-        "final",
         "completed"
     }
 
-    return code in finished_codes or status in finished_codes
+    return code in finished or status in finished
 
-
-def get_match_datetime(match):
-    start_at = match.get("start_at")
-
-    if start_at:
-        try:
-            value = datetime.fromisoformat(
-                str(start_at).replace("Z", "+00:00")
-            )
-
-            if value.tzinfo is None:
-                value = value.replace(tzinfo=timezone.utc)
-
-            return value.astimezone(TZ)
-        except (ValueError, TypeError):
-            pass
-
-    start_date = str(match.get("start_date") or "")
-    start_time = str(match.get("start_time") or "00:00")
-
-    try:
-        value = datetime.fromisoformat(
-            f"{start_date[:10]}T{start_time[:8]}"
-        )
-
-        return value.replace(tzinfo=timezone.utc).astimezone(TZ)
-    except (ValueError, TypeError):
-        return None
-
-
-def get_team_key(team):
-    team = team or {}
-
-    team_id = team.get("id")
-
-    if team_id is not None:
-        return "id_" + str(team_id)
-
-    name = normalize(
-        team.get("display_name") or team.get("name")
+def match_date(match):
+    return (
+        match.get("start_at")
+        or match.get("start_date")
+        or match.get("date")
+        or ""
     )
 
-    return "name_" + name if name else None
+def match_id(match, league, home, away, date):
+    value = (
+        match.get("match_id")
+        or match.get("id")
+        or match.get("code")
+    )
 
-
-def get_team_name(team):
-    team = team or {}
+    if value:
+        return str(value)
 
     return (
-        team.get("display_name")
-        or team.get("name")
-        or "Bilinmiyor"
+        f"{league['code']}-{date}-"
+        f"{normalize_name(home)}-{normalize_name(away)}"
     )
 
-
-def load_existing_history():
-    if not HISTORY_FILE.exists():
-        return {}
+def safe_json_load(path, default):
+    if not path.exists():
+        return default
 
     try:
-        with HISTORY_FILE.open("r", encoding="utf-8") as file:
-            data = json.load(file)
+        with path.open("r", encoding="utf-8") as file:
+            return json.load(file)
 
-        return data if isinstance(data, dict) else {}
+    except Exception as error:
+        log(f"UYARI: {path} okunamadi: {error}")
+        return default
 
-    except (json.JSONDecodeError, OSError):
-        log("UYARI: Eski gecmis dosyasi okunamadi; yeni gecmis olusturulacak.")
-        return {}
+def save_json(path, data):
+    temp = path.with_suffix(path.suffix + ".tmp")
 
+    with temp.open("w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
 
-def build_bulletin(all_matches, today, bulletin_end):
-    # Aynı maçın tekrar gelmesini engelle.
-    unique_matches = {}
+    temp.replace(path)
 
-    for match in all_matches:
-        match_id = (
-            match.get("id")
-            or match.get("match_id")
+# ============================================================
+# API ERISIMI
+# ============================================================
+
+class DailyQuotaReached(Exception):
+    pass
+
+class FatalAPIError(Exception):
+    pass
+
+def api_get(path, params):
+    global last_request_time
+    global api_call_count
+
+    if api_call_count >= MAX_API_CALLS:
+        raise DailyQuotaReached(
+            f"Bu calistirmadaki guvenlik siniri "
+            f"({MAX_API_CALLS} istek) doldu."
         )
 
-        if match_id is None:
-            continue
+    elapsed = time.time() - last_request_time
 
-        unique_matches[str(match_id)] = match
+    if last_request_time and elapsed < REQUEST_DELAY:
+        wait = REQUEST_DELAY - elapsed
+        log(f"API hiz siniri: {wait:.1f} saniye bekleniyor.")
+        time.sleep(wait)
 
-    matches = list(unique_matches.values())
-
-    matches.sort(
-        key=lambda item: (
-            get_match_datetime(item)
-            or datetime.min.replace(tzinfo=TZ)
-        )
+    response = SESSION.get(
+        BASE_URL + path,
+        params=params,
+        timeout=(10, 35)
     )
 
-    team_history = {}
-    referee_history = {}
-    bulletin = []
+    last_request_time = time.time()
+    api_call_count += 1
 
-    for match in matches:
-        home_team = match.get("home_team") or {}
-        away_team = match.get("away_team") or {}
-
-        home_key = get_team_key(home_team)
-        away_key = get_team_key(away_team)
-
-        home_name = get_team_name(home_team)
-        away_name = get_team_name(away_team)
-
-        referee = match.get("referee") or ""
-        referee_key = normalize(referee)
-
-        match_datetime = get_match_datetime(match)
-
-        if not match_datetime:
-            continue
-
-        match_date = match_datetime.date()
-
-        half_score = score_text(
-            match.get("half_time_score")
+    if response.status_code in (401, 403):
+        raise FatalAPIError(
+            f"API yetkilendirme hatasi (HTTP {response.status_code}). "
+            "API anahtari veya hesap yetkisi kontrol edilmeli. "
+            "Ek istek gonderilmeyecek."
         )
 
-        full_score = score_text(
-            match.get("full_time_score")
-        )
+    if response.status_code == 429:
+        retry_after = response.headers.get("Retry-After", "")
 
-        finished = match_is_finished(match)
+        try:
+            wait_seconds = int(retry_after)
+        except (ValueError, TypeError):
+            wait_seconds = 0
 
-        # Gecmis bilgileri, mac oynanmadan onceki verilerden olusur.
-        home_matches = (
-            list(reversed(team_history.get(home_key, [])[-HISTORY_LIMIT:]))
-            if home_key else []
-        )
-
-        away_matches = (
-            list(reversed(team_history.get(away_key, [])[-HISTORY_LIMIT:]))
-            if away_key else []
-        )
-
-        ref_matches = (
-            list(reversed(referee_history.get(referee_key, [])[-HISTORY_LIMIT:]))
-            if referee_key else []
-        )
-
-        # Bultene sadece bugun ve sonraki iki gunu ekle.
-        if today <= match_date <= bulletin_end:
-            match_id = (
-                match.get("id")
-                or match.get("match_id")
+        if wait_seconds > 120:
+            raise DailyQuotaReached(
+                f"API kota bekleme suresi {wait_seconds} saniye. "
+                "Uzun bekleme yapilmadi; ilerleme kaydedilecek."
             )
 
-            bulletin.append({
-                "id": f"ssa-{match_id}",
-                "country": match["_target_country"],
-                "league": match["_target_league"],
-                "leagueCode": match["_target_code"],
-                "date": match_datetime.strftime("%Y-%m-%d %H:%M"),
-                "home": home_name,
-                "away": away_name,
-                "referee": referee or "Bilinmiyor",
-                "status": "finished" if finished else "upcoming",
-                "statusCode": match.get("status_code") or "",
-                "halfTimeScore": half_score,
-                "finalScore": full_score if finished else "",
-                "homeMatches": home_matches,
-                "awayMatches": away_matches,
-                "refMatches": ref_matches
-            })
+        raise DailyQuotaReached(
+            "API 429 yaniti verdi. Hiz veya kota siniri; "
+            "ilerleme kaydedilecek."
+        )
 
-        # Bitmis maclar, kendilerinden sonra oynanacak maclarin
-        # takim ve hakem gecmisine eklenir.
-        if not finished or not half_score or not full_score:
-            continue
+    if response.status_code >= 400:
+        raise FatalAPIError(
+            f"API HTTP hatasi verdi (HTTP {response.status_code}). "
+            "Ek istek gonderilmeyecek."
+        )
 
-        half = parse_score(half_score)
-        full = parse_score(full_score)
+    try:
+        payload = response.json()
+    except ValueError as error:
+        raise FatalAPIError(
+            f"API JSON yaniti okunamadi: {error}. "
+            "Ek istek gonderilmeyecek."
+        )
 
-        if not half or not full:
-            continue
+    if not isinstance(payload, dict) or not payload.get("success"):
+        message = (
+            payload.get("message")
+            or payload.get("error")
+            or "API success alanini true dondurmedi."
+            if isinstance(payload, dict)
+            else "API beklenmeyen yanit bicimi dondurdu."
+        )
+        raise FatalAPIError(
+            f"API basarisiz yanit verdi: {message} "
+            "Ek istek gonderilmeyecek."
+        )
 
-        home_ht, away_ht = half
-        home_ft, away_ft = full
+    return payload
 
-        common = {
-            "date": match_datetime.isoformat(),
-            "home": home_name,
-            "away": away_name,
-            "halfTimeScore": half_score,
-            "finalScore": full_score,
-            "league": match["_target_league"],
-            "referee": referee or "Bilinmiyor"
-        }
+# ============================================================
+# ARSIVI VE DEVAM DURUMUNU YUKLE
+# ============================================================
 
-        if home_key:
-            team_history.setdefault(home_key, []).append({
-                **common,
-                "teamGoalsHT": home_ht,
-                "opponentGoalsHT": away_ht,
-                "teamGoalsFT": home_ft,
-                "opponentGoalsFT": away_ft
-            })
+archive_data = safe_json_load(ARCHIVE_FILE, {})
 
-        if away_key:
-            team_history.setdefault(away_key, []).append({
-                **common,
-                "teamGoalsHT": away_ht,
-                "opponentGoalsHT": home_ht,
-                "teamGoalsFT": away_ft,
-                "opponentGoalsFT": home_ft
-            })
+if not isinstance(archive_data, dict):
+    archive_data = {}
 
-        if referee_key:
-            referee_history.setdefault(referee_key, []).append(common)
+archived_matches = archive_data.get("matches", [])
+old_bulletin = safe_json_load(OUTPUT_FILE, [])
 
-    # Analiz motoru icin takim gecmislerini arsivle.
-    archive = {
-        "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "source": "SportStatsAPI",
-        "teamHistory": team_history,
-        "refereeHistory": referee_history
+if not archived_matches and isinstance(old_bulletin, list):
+    archived_matches = old_bulletin
+
+archive = {}
+
+for item in archived_matches:
+    if isinstance(item, dict) and item.get("id"):
+        archive[str(item["id"])] = item
+
+state = archive_data.get("collectorState")
+
+if not isinstance(state, dict):
+    state = {}
+
+if not state.get("cycleDateFrom") or not state.get("cycleDateTo"):
+    state = {
+        "bootstrapComplete": False,
+        "cycleMode": "bootstrap",
+        "cycleDateFrom": (
+            TODAY - timedelta(days=BOOTSTRAP_DAYS)
+        ).isoformat(),
+        "cycleDateTo": (
+            TODAY + timedelta(days=FUTURE_DAYS)
+        ).isoformat(),
+        "completedLeagues": [],
+        "nextOffsets": {},
+        "failedLeagues": []
     }
 
-    return bulletin, archive
+if (
+    state.get("bootstrapComplete")
+    and len(state.get("completedLeagues", [])) == len(LEAGUES)
+):
+    state.update({
+        "cycleMode": "incremental",
+        "cycleDateFrom": (
+            TODAY - timedelta(days=INCREMENTAL_DAYS)
+        ).isoformat(),
+        "cycleDateTo": (
+            TODAY + timedelta(days=FUTURE_DAYS)
+        ).isoformat(),
+        "completedLeagues": [],
+        "nextOffsets": {},
+        "failedLeagues": []
+    })
 
+if (
+    state.get("bootstrapComplete")
+    and state.get("cycleMode") != "incremental"
+):
+    state.update({
+        "cycleMode": "incremental",
+        "cycleDateFrom": (
+            TODAY - timedelta(days=INCREMENTAL_DAYS)
+        ).isoformat(),
+        "cycleDateTo": (
+            TODAY + timedelta(days=FUTURE_DAYS)
+        ).isoformat(),
+        "completedLeagues": [],
+        "nextOffsets": {},
+        "failedLeagues": []
+    })
 
-def atomic_json_write(path, data):
-    temporary = Path(str(path) + ".tmp")
+date_from = state["cycleDateFrom"]
+date_to = state["cycleDateTo"]
 
-    with temporary.open("w", encoding="utf-8") as file:
-        json.dump(
-            data,
-            file,
-            ensure_ascii=False,
-            indent=2
-        )
+mode = (
+    "ILK YUKLEME / DEVAM"
+    if not state.get("bootstrapComplete")
+    else "GUNLUK GUNCELLEME"
+)
 
-    os.replace(temporary, path)
-
-
-def main():
-    now = datetime.now(TZ)
-
-    today = now.date()
-    bulletin_end = today + timedelta(days=FUTURE_DAYS)
-    history_start = today - timedelta(days=HISTORY_DAYS)
-
-    date_from = history_start.isoformat()
-    date_to = bulletin_end.isoformat()
-
-    log("=" * 60)
-    log("25 LIG GUNCEL BULTEN TOPLAYICI")
-    log(f"Gecmis baslangici: {date_from}")
-    log(f"Bulten bitisi: {date_to}")
-    log("=" * 60)
-
-    selected_leagues = load_league_ids()
-
-    all_matches = []
-    league_counts = {}
-
-    for index, (league_id, info) in enumerate(
-        selected_leagues.items(),
-        start=1
-    ):
-        log(
-            f"\n[{index}/{len(selected_leagues)}] "
-            f"{info['label']} | ID={league_id}"
-        )
-
-        league_matches = fetch_league_matches(
-            league_id,
-            info,
-            date_from,
-            date_to
-        )
-
-        all_matches.extend(league_matches)
-
-        if league_matches:
-            league_counts[info["label"]] = len(league_matches)
-
-        log(
-            f"    Bu ligden alinan mac: {len(league_matches)}"
-        )
-
-    log("\nMac gecmisleri hazirlaniyor...")
-
-    bulletin, archive = build_bulletin(
-        all_matches,
-        today,
-        bulletin_end
+def persist_archive():
+    save_json(
+        ARCHIVE_FILE,
+        {
+            "updatedAt": datetime.now(timezone.utc).isoformat(),
+            "collectorState": state,
+            "matches": list(archive.values())
+        }
     )
 
-    # Hedef liglerden hic mac gelmezse eski bulteni silme.
-    if not bulletin:
-        raise RuntimeError(
-            "Bultene yazilacak mac bulunamadi. "
-            "Mevcut bulten.json korunuyor."
-        )
+log("=" * 64)
+log("FUTBOL VERISI TOPLAMA BASLADI")
+log(f"Mod: {mode}")
+log(f"Tarih araligi: {date_from} - {date_to}")
+log(f"Arsivdeki mac: {len(archive)}")
+log(
+    f"Tamamlanan lig: "
+    f"{len(state.get('completedLeagues', []))}/{len(LEAGUES)}"
+)
+log("=" * 64)
 
-    # ID kontrolu: ssa-None gibi hatali kayitlari engelle.
-    invalid_ids = [
-        item for item in bulletin
-        if not item.get("id") or item["id"] == "ssa-None"
-    ]
+# ============================================================
+# LIGLERI KALDIGI YERDEN TARA
+# ============================================================
 
-    if invalid_ids:
-        raise RuntimeError(
-            f"{len(invalid_ids)} macin ID bilgisi eksik. "
-            "Dosyalar kaydedilmedi."
-        )
+completed = set(state.get("completedLeagues", []))
+offsets = state.setdefault("nextOffsets", {})
 
-    # Ayni mac ID'sinin iki kere yazilmasini engelle.
-    ids = [item["id"] for item in bulletin]
+league_errors = []
+successful_leagues = 0
+new_count = 0
+quota_error = None
 
-    if len(ids) != len(set(ids)):
-        raise RuntimeError(
-            "Bultende tekrar eden mac ID'si bulundu. "
-            "Dosyalar kaydedilmedi."
-        )
+for league_index, league in enumerate(LEAGUES, start=1):
 
-    atomic_json_write(OUTPUT_FILE, bulletin)
-    atomic_json_write(HISTORY_FILE, archive)
+    code = league["code"]
 
-    league_result_counts = {}
+    if code in completed:
+        continue
 
-    for match in bulletin:
-        label = match["league"]
-        league_result_counts[label] = (
-            league_result_counts.get(label, 0) + 1
-        )
+    offset = int(offsets.get(code, 0))
+    pages_this_run = 0
+    league_added = 0
 
-    finished_count = sum(
-        1 for item in bulletin
-        if item["status"] == "finished"
+    log(
+        f"\n[{league_index}/{len(LEAGUES)}] "
+        f"{league['country']} - {league['league']} "
+        f"| offset={offset}"
     )
 
-    upcoming_count = len(bulletin) - finished_count
+    try:
 
-    log("\n" + "=" * 60)
-    log("BULTEN SONUCU")
-    log(f"Katalogda bulunan lig: {len(selected_leagues)}/25")
-    log(f"Mac cekilen lig: {len(league_counts)}")
-    log(f"Toplam cekilen mac (gecmis dahil): {len(all_matches)}")
-    log(f"Bultene yazilan mac: {len(bulletin)}")
-    log(f"Tamamlanan mac: {finished_count}")
-    log(f"Gelecek/canli mac: {upcoming_count}")
-    log(f"API istek sayisi: {api_call_count}")
+        while pages_this_run < MAX_PAGES_PER_LEAGUE_PER_RUN:
 
-    log("\nBultendeki lig dagilimi:")
+            params = {
+                "league_name": league["api_name"],
+                "date_from": date_from,
+                "date_to": date_to,
+                "limit": PAGE_LIMIT,
+                "offset": offset,
+                "order": "asc"
+            }
 
-    for label in sorted(league_result_counts):
+            payload = api_get(
+                "/soccer/matches",
+                params
+            )
+
+            page = payload.get("data") or []
+
+            for raw in page:
+
+                api_code = str(raw.get("league_code") or "")
+
+                if api_code and api_code != code:
+                    continue
+
+                home = team_name(raw.get("home_team"))
+                away = team_name(raw.get("away_team"))
+
+                if not home or not away:
+                    continue
+
+                date = match_date(raw)
+
+                item_id = match_id(
+                    raw,
+                    league,
+                    home,
+                    away,
+                    date
+                )
+
+                full = get_full_score(raw)
+                half = get_half_score(raw)
+
+                item = {
+                    "id": item_id,
+                    "country": league["country"],
+                    "league": league["league"],
+                    "leagueCode": code,
+                    "date": date,
+                    "home": home,
+                    "away": away,
+                    "referee": referee_name(raw),
+                    "status": raw.get("status") or "",
+                    "statusCode": get_status_code(raw),
+                    "finalScore": (
+                        f"{full['home']}-{full['away']}"
+                        if full else ""
+                    ),
+                    "halfTimeScore": (
+                        f"{half['home']}-{half['away']}"
+                        if half else ""
+                    )
+                }
+
+                if item_id not in archive:
+                    new_count += 1
+
+                archive[item_id] = item
+                league_added += 1
+
+            pages_this_run += 1
+
+            log(
+                f"  Sayfa {offset // PAGE_LIMIT + 1}: "
+                f"{len(page)} mac"
+            )
+
+            meta = payload.get("meta") or {}
+            total = meta.get("total")
+
+            if not page:
+                offsets.pop(code, None)
+                completed.add(code)
+                state["completedLeagues"] = sorted(completed)
+                persist_archive()
+                break
+
+            next_offset = offset + len(page)
+
+            if total is not None and next_offset >= int(total):
+                offsets.pop(code, None)
+                completed.add(code)
+                state["completedLeagues"] = sorted(completed)
+                persist_archive()
+                break
+
+            if total is None and len(page) < PAGE_LIMIT:
+                offsets.pop(code, None)
+                completed.add(code)
+                state["completedLeagues"] = sorted(completed)
+                persist_archive()
+                break
+
+            offset = next_offset
+            offsets[code] = offset
+            persist_archive()
+
+        if code not in completed:
+            log(
+                f"  Devam konumu kaydedildi: "
+                f"sonraki offset {offset}"
+            )
+
+        successful_leagues += 1
+
         log(
-            f"  {label}: {league_result_counts[label]} mac"
+            f"  Bu calismada islenen kayit: "
+            f"{league_added}"
         )
 
-    log("\nJSON dosyalari basariyla kaydedildi.")
-    log("=" * 60)
+    except DailyQuotaReached as error:
 
+        quota_error = str(error)
+        log(f"\nKOTA/HIZ SINIRI: {quota_error}")
+        persist_archive()
+        break
 
-if __name__ == "__main__":
-    main()
+    except FatalAPIError as error:
+
+        quota_error = str(error)
+        log(f"\nKRITIK API HATASI: {quota_error}")
+        persist_archive()
+        break
+
+    except requests.RequestException as error:
+
+        quota_error = (
+            f"Ag/HTTP baglanti hatasi: {error}. "
+            "Ek API istegi gonderilmedi."
+        )
+        log(f"\nBAGLANTI HATASI: {quota_error}")
+        persist_archive()
+        break
+
+    except Exception as error:
+
+        league_errors.append(
+            f"{league['league']}: {error}"
+        )
+
+        state.setdefault("failedLeagues", []).append({
+            "league": code,
+            "error": str(error),
+            "time": datetime.now(timezone.utc).isoformat()
+        })
+
+        log(f"  LIG HATASI: {error}")
+        persist_archive()
+        continue
+
+# ============================================================
+# ILK YUKLEME TAMAMLANDI MI?
+# ============================================================
+
+if len(completed) == len(LEAGUES):
+
+    if not state.get("bootstrapComplete"):
+        state["bootstrapComplete"] = True
+        log("\n90 gunluk ilk yukleme 25 lig icin tamamlandi.")
+
+    state.update({
+        "cycleMode": "incremental",
+        "cycleDateFrom": (
+            TODAY - timedelta(days=INCREMENTAL_DAYS)
+        ).isoformat(),
+        "cycleDateTo": (
+            TODAY + timedelta(days=FUTURE_DAYS)
+        ).isoformat(),
+        "completedLeagues": [],
+        "nextOffsets": {},
+        "failedLeagues": []
+    })
+
+persist_archive()
+
+# ============================================================
+# KALICI ARSIVDEN GECMISI OLUSTUR
+# ============================================================
+
+# Arsivden tarih sinirina gore kayit silinmez.
+# Tarihi eksik veya farkli formatta olan maclar da korunur.
+all_matches = sorted(
+    archive.values(),
+    key=lambda x: x.get("date") or ""
+)
+
+team_history = {}
+referee_history = {}
+
+def history_item(match, team_key=None):
+
+    ht = parse_score(match.get("halfTimeScore"))
+    ft = parse_score(match.get("finalScore"))
+
+    if not ht or not ft:
+        return None
+
+    home_key = normalize_name(match.get("home"))
+    away_key = normalize_name(match.get("away"))
+
+    if team_key == home_key:
+
+        goals_ht = ht["home"]
+        against_ht = ht["away"]
+        goals_ft = ft["home"]
+        against_ft = ft["away"]
+
+    elif team_key == away_key:
+
+        goals_ht = ht["away"]
+        against_ht = ht["home"]
+        goals_ft = ft["away"]
+        against_ft = ft["home"]
+
+    else:
+
+        goals_ht = None
+        against_ht = None
+        goals_ft = None
+        against_ft = None
+
+    return {
+        "date": match.get("date"),
+        "home": match.get("home"),
+        "away": match.get("away"),
+        "halfTimeScore": (
+            f"{ht['home']}-{ht['away']}"
+        ),
+        "finalScore": (
+            f"{ft['home']}-{ft['away']}"
+        ),
+        "teamGoalsHT": goals_ht,
+        "opponentGoalsHT": against_ht,
+        "teamGoalsFT": goals_ft,
+        "opponentGoalsFT": against_ft,
+        "league": match.get("league"),
+        "referee": match.get("referee")
+    }
+
+for match in all_matches:
+
+    home_key = normalize_name(match.get("home"))
+    away_key = normalize_name(match.get("away"))
+    ref_key = normalize_name(match.get("referee"))
+
+    # Tum gecmis korunur; 12 maclik kesme uygulanmaz.
+    match["homeMatches"] = (
+        team_history.get(home_key, [])[::-1]
+    )
+
+    match["awayMatches"] = (
+        team_history.get(away_key, [])[::-1]
+    )
+
+    match["refMatches"] = (
+        referee_history.get(ref_key, [])[::-1]
+    )
+
+    if not is_finished(match):
+        continue
+
+    if not match.get("finalScore") or not match.get("halfTimeScore"):
+        continue
+
+    home_item = history_item(match, home_key)
+    away_item = history_item(match, away_key)
+    ref_item = history_item(match)
+
+    if home_item:
+        team_history.setdefault(
+            home_key, []
+        ).append(home_item)
+
+    if away_item:
+        team_history.setdefault(
+            away_key, []
+        ).append(away_item)
+
+    if ref_key and ref_item:
+        referee_history.setdefault(
+            ref_key, []
+        ).append(ref_item)
+
+# ============================================================
+# BULTEN VE ARSIV DOSYALARINI YAZ
+# ============================================================
+
+output = []
+
+for match in all_matches:
+
+    output.append({
+        "id": match.get("id"),
+        "country": match.get("country"),
+        "league": match.get("league"),
+        "date": match.get("date"),
+        "home": match.get("home"),
+        "away": match.get("away"),
+        "referee": match.get("referee"),
+        "status": match.get("status"),
+        "statusCode": match.get("statusCode"),
+        "finalScore": match.get("finalScore"),
+        "halfTimeScore": match.get("halfTimeScore"),
+        "homeMatches": match.get("homeMatches", []),
+        "awayMatches": match.get("awayMatches", []),
+        "refMatches": match.get("refMatches", [])
+    })
+
+save_json(OUTPUT_FILE, output)
+persist_archive()
+
+# ============================================================
+# RAPOR
+# ============================================================
+
+finished_count = sum(
+    1 for m in all_matches if is_finished(m)
+)
+
+ht_count = sum(
+    1 for m in all_matches if m.get("halfTimeScore")
+)
+
+ft_count = sum(
+    1 for m in all_matches if m.get("finalScore")
+)
+
+ref_count = sum(
+    1 for m in all_matches if m.get("referee")
+)
+
+team_history_count = sum(
+    1 for m in output
+    if m["homeMatches"] or m["awayMatches"]
+)
+
+ref_history_count = sum(
+    1 for m in output if m["refMatches"]
+)
+
+league_count = len(
+    set(m.get("league") for m in all_matches if m.get("league"))
+)
+
+log("\n" + "=" * 64)
+log("VERI TOPLAMA RAPORU")
+log(f"Mod: {mode}")
+log(
+    f"Bu calismadaki API istegi: "
+    f"{api_call_count}/{MAX_API_CALLS}"
+)
+log(f"Tamamlanan lig: {len(completed)}/{len(LEAGUES)}")
+log(f"Arsivdeki mac: {len(all_matches)}")
+log(f"Bu calismada yeni mac: {new_count}")
+log(f"Arsivde eslesen lig: {league_count}/{len(LEAGUES)}")
+log(f"Tamamlanan mac: {finished_count}")
+log(f"IY skoru bulunan: {ht_count}")
+log(f"MS skoru bulunan: {ft_count}")
+log(f"Hakem bilgisi bulunan: {ref_count}")
+log(f"Takim gecmisi bulunan mac: {team_history_count}")
+log(f"Hakem gecmisi bulunan mac: {ref_history_count}")
+
+if quota_error:
+    log(f"Kota nedeniyle durdu: {quota_error}")
+
+if league_errors:
+    log("Hata alinan ligler:")
+    for error in league_errors:
+        log(" - " + error)
+
+log("Arsiv ve bulten dosyalari kaydedildi.")
+log("=" * 64)
