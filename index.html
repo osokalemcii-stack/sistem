@@ -72,11 +72,15 @@ h2{font-size:14px;margin:2px 0 12px;padding-bottom:9px;border-bottom:1px solid #
 .signal p,.special p{font-size:10px;color:#c8bce0;line-height:1.5}
 .source{border-top:1px solid #382750;padding:7px 0;font-size:10px;color:#c8bce0}
 
-/* KATEGORİLER TAM EKRAN */
-.screen-section:not(#featured){display:none}
-.screen-section.screen-open{display:block!important;position:fixed!important;inset:0!important;z-index:45!important;overflow:auto!important;width:auto!important;height:100dvh!important;margin:0!important;padding:65px 16px 25px!important;border-radius:0!important;background:radial-gradient(ellipse at top,#30205a,#140e29 48%,#080611)!important}
-.screen-back{display:none;position:fixed;top:0;left:0;right:0;z-index:50;padding:9px 14px;background:#090611f5;border-bottom:1px solid #62458c;align-items:center;gap:12px}
-.screen-back.open{display:flex}
+/* KATEGORİLER ANA SAYFADA AÇIK */
+.screen-section:not(#featured){display:block;scroll-margin-top:14px;margin:14px 0}
+.screen-section.screen-open{display:block}
+.screen-back{display:none}
+
+/* SERİ / ÖRÜNTÜ / SİNYAL ROZETLERİ */
+.match-indicators{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+.match-indicators .pill{font-size:10px;padding:5px 8px}
+
 footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
 
 @media(max-width:900px){
@@ -92,6 +96,8 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
  .market-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .section-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .section-menu{min-height:84px;padding:11px}
+ .match-indicators{gap:3px}
+ .match-indicators .pill{font-size:9px;padding:5px 6px}
 }
 @media(orientation:landscape) and (max-height:600px){
  .detail-layout{grid-template-columns:minmax(230px,.75fr) minmax(0,2fr)}
@@ -145,35 +151,35 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
   <div id="featuredGroups" class="groups"></div>
  </section>
 
- <!-- KATEGORİ KARTLARI ANA SAYFADA GÖRÜNÜR -->
+ <!-- KATEGORİ KARTLARI -->
  <section class="section-menu-grid" aria-label="Analiz kategorileri">
-  <button class="section-menu" onclick="showScreen('combined','Seri + Örüntü')">
+  <button class="section-menu" onclick="scrollToCategory('combined')">
    <strong>🔥 Seri + Örüntü</strong>
    <span>İki mekanizmanın birlikte sinyal verdiği maçlar</span>
   </button>
-  <button class="section-menu" onclick="showScreen('series','Sadece Seriler')">
+  <button class="section-menu" onclick="scrollToCategory('series')">
    <strong>📈 Sadece Seriler</strong>
    <span>Seri sinyali bulunan maçlar</span>
   </button>
-  <button class="section-menu" onclick="showScreen('patterns','Sadece Örüntüler')">
+  <button class="section-menu" onclick="scrollToCategory('patterns')">
    <strong>🔁 Sadece Örüntüler</strong>
    <span>Örüntü sinyali bulunan maçlar</span>
   </button>
-  <button class="section-menu" onclick="showScreen('special','6+ Özel Seriler')">
+  <button class="section-menu" onclick="scrollToCategory('special')">
    <strong>🔥 6+ Özel Seriler</strong>
    <span>Özel seri eşikleri bulunan maçlar</span>
   </button>
-  <button class="section-menu" onclick="showScreen('half','İlk Yarı')">
+  <button class="section-menu" onclick="scrollToCategory('half')">
    <strong>⏱️ İlk Yarı</strong>
    <span>İlk yarı sinyallerini incele</span>
   </button>
-  <button class="section-menu" onclick="showScreen('all','Tüm Maçlar')">
+  <button class="section-menu" onclick="scrollToCategory('all')">
    <strong>⚽ Tüm Maçlar</strong>
    <span>Bültendeki bütün maçları görüntüle</span>
   </button>
  </section>
 
- <!-- KATEGORİ İÇERİKLERİ: KART TIKLANINCA TAM EKRAN -->
+ <!-- TÜM KATEGORİLER ANA SAYFADA AÇIK -->
  <section class="category screen-section" id="combined">
   <h2>🔥 SERİ + ÖRÜNTÜ <span id="countCombined"></span></h2>
   <div id="combinedList"></div>
@@ -207,11 +213,6 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
 
 <footer>Skor adayları seri/örüntü kural oylarına göre sıralanır; kesin sonuç veya bahis garantisi değildir.</footer>
 
-<div id="screenBack" class="screen-back">
- <button class="secondary" onclick="closeScreen()">← Ana ekrana dön</button>
- <strong id="screenTitle"></strong>
-</div>
-
 <div id="detailScreen" class="detail-screen" role="dialog" aria-modal="true">
  <div class="detail-wrap">
   <div class="detail-top">
@@ -235,11 +236,14 @@ function dateVal(v){
  let d=new Date(s);
  return isNaN(d)?null:d;
 }
+
 function dateText(v){
  let d=dateVal(v);
  return d?d.toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}):"Tarih bilinmiyor";
 }
+
 function startDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
+
 function dateMatches(m){
  let f=$("dateFilter").value;
  if(f==="all")return true;
@@ -248,15 +252,40 @@ function dateMatches(m){
  let n=Math.round((startDay(d)-startDay(new Date()))/86400000);
  return f==="today"?n===0:f==="tomorrow"?n===1:f==="next7"?n>=0&&n<7:true;
 }
+
 function isFinished(m){
  let s=String(m.status||m.statusShort||m.statusCode||"").toUpperCase();
  return ["1H","HT","2H","ET","BT","P","LIVE","IN PLAY","IN_PLAY","PLAYING","PAUSED","FT","AET","PEN","FINISHED","ENDED"].includes(s)||(dateVal(m.date)?.getTime()||Infinity)<=Date.now();
 }
+
 function getA(m){return analysisById.get(String(m.id))||null}
 function signals(m){return getA(m)?.signals||[]}
 function specials(m){return getA(m)?.specialSeries||[]}
 function countSignals(m){return getA(m)?.signalCount??signals(m).length}
-function maxLen(m,k){return Math.max(0,...signals(m).filter(s=>s.kind===k).map(s=>Number(s.length)||0))}
+
+/* Seri ve örüntü adetleri */
+function countKind(m,kind){
+ return signals(m).filter(s=>String(s.kind||"").toLocaleUpperCase("tr")===kind).length;
+}
+
+/* Maç kartlarında gösterilecek üç bilgi */
+function matchIndicators(m){
+ return `<div class="match-indicators">
+  <span class="pill green">📈 Seri: ${countKind(m,"SERİ")}</span>
+  <span class="pill">🔁 Örüntü: ${countKind(m,"ÖRÜNTÜ")}</span>
+  <span class="pill">🎯 Sinyal: ${countSignals(m)}</span>
+ </div>`;
+}
+
+/* Kategori kartlarına basınca ilgili bölüme kaydır */
+function scrollToCategory(id){
+ let el=$(id);
+ if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function maxLen(m,k){
+ return Math.max(0,...signals(m).filter(s=>s.kind===k).map(s=>Number(s.length)||0));
+}
 
 /* Bütün adaylar detay ekranında kullanılır. */
 function scoreCandidates(m){
@@ -268,7 +297,7 @@ function scoreCandidate(m){
  return scoreCandidates(m)[0]||null;
 }
 
-/* İstenen gösterim: ilk yarı skoru / maç sonu skoru */
+/* İlk yarı skoru / maç sonu skoru */
 function scorePair(s){
  return s&&s.halfTimeScore&&s.finalScore
   ?safe(s.halfTimeScore)+" / "+safe(s.finalScore)
@@ -291,12 +320,13 @@ function sequenceHTML(seq){
  return Array.isArray(seq)&&seq.length?`<div class="sequence">${seq.map(v=>`<span>${safe(v)}</span>`).join("")}</div>`:"";
 }
 
-/* Kategori ve tüm maç listelerinde sadece ilk skor adayı */
+/* Kategori ve tüm maç listelerinde ilk skor adayı */
 function matchCard(m){
  let top=scoreCandidate(m);
  return `<article class="match" onclick="openDetail('${safe(m.id)}')">
   <div class="meta">${safe(m.country||"")} · ${safe(m.league||"")} · ${dateText(m.date)}</div>
   <div class="teams">${safe(m.home||"Ev sahibi")} – ${safe(m.away||"Deplasman")}</div>
+  ${matchIndicators(m)}
   <div class="main-score">${scorePair(top)}</div>
   <div class="meta">İlk yarı / Maç sonu</div>
  </article>`;
@@ -305,29 +335,6 @@ function matchCard(m){
 function renderList(id,countId,list,empty){
  $(countId).textContent=list.length;
  $(id).innerHTML=list.length?list.map(matchCard).join(""):`<div class="empty">${empty}</div>`;
-}
-
-function goFeatured(){
- closeScreen();
- $("featured").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-function showScreen(id,title){
- closeDetail();
- document.querySelectorAll(".screen-section").forEach(x=>x.classList.remove("screen-open"));
- let el=$(id);
- if(!el)return;
- el.classList.add("screen-open");
- $("screenTitle").textContent=title;
- $("screenBack").classList.add("open");
- document.body.style.overflow="hidden";
- el.scrollTop=0;
-}
-
-function closeScreen(){
- document.querySelectorAll(".screen-section").forEach(x=>x.classList.remove("screen-open"));
- $("screenBack").classList.remove("open");
- document.body.style.overflow=$("detailScreen").classList.contains("open")?"hidden":"";
 }
 
 function toggleFinished(){
@@ -385,6 +392,7 @@ function openDetail(id){
    <section class="hero">
     <div class="meta">${safe(m.country||"")} · ${safe(m.league||"")} · ${dateText(m.date)}</div>
     <div class="teams" style="font-size:21px;text-align:center;margin:22px 0">${safe(m.home)}<br>VS<br>${safe(m.away)}</div>
+    ${matchIndicators(m)}
     <h3>Altı pazarın tutarlı skor karşılığı</h3>
     ${detailMarkets(a)}
    </section>
@@ -412,7 +420,7 @@ function openDetail(id){
 function closeDetail(){
  $("detailScreen").classList.remove("open");
  try{screen.orientation?.unlock?.()}catch(e){}
- document.body.style.overflow=document.querySelector(".screen-section.screen-open")?"hidden":"";
+ document.body.style.overflow="";
 }
 
 function render(){
@@ -467,6 +475,7 @@ function renderFeatured(){
    return `<article class="pick" onclick="openDetail('${safe(m.id)}')">
     <div class="meta">${safe(m.league||"")} · ${dateText(m.date)}</div>
     <div class="teams">${safe(m.home)} – ${safe(m.away)}</div>
+    ${matchIndicators(orig)}
     <div class="main-score">${scorePair(top)}</div>
     <div class="meta">İlk yarı / Maç sonu</div>
    </article>`;
@@ -484,6 +493,7 @@ async function loadData(){
    fetch("./bulten.json?v="+stamp,{cache:"no-store"}),
    fetch("./analiz.json?v="+stamp,{cache:"no-store"})
   ]);
+
   if(!br.ok)throw Error("Bülten HTTP "+br.status);
   let bulletin=await br.json();
   if(!Array.isArray(bulletin))throw Error("bulten.json liste değil");
@@ -519,10 +529,7 @@ $("sort").addEventListener("change",render);
 $("dateFilter").addEventListener("change",render);
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  closeDetail();
-  closeScreen();
- }
+ if(e.key==="Escape")closeDetail();
 });
 
 loadData();
