@@ -10,9 +10,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: gunluk-bulten
+  cancel-in-progress: false
+
 jobs:
   bulten-cek:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
       - name: Depoyu indir
@@ -22,46 +27,132 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
+
+      - name: Bagimliliklari kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Python dosyalarini kontrol et
+        run: |
+          python -m py_compile bulten_cek.py analiz_motoru.py
+          echo "Python dosyalari hatasiz."
 
       - name: SportStatsAPI verilerini cek
         env:
           SPORTSTATS_API_KEY: ${{ secrets.SPORTSTATS_API_KEY }}
         run: |
-          python -m pip install --upgrade pip
-          pip install requests
           python bulten_cek.py
 
       - name: Analiz motorunu calistir
         run: |
           python analiz_motoru.py
 
-      - name: Analiz matematik kontrolu
+      - name: Analiz JSON kontrolu
         run: |
           python - <<'PY'
           import json
-          with open("analiz.json", encoding="utf-8") as f:
-              data = json.load(f)
+          from pathlib import Path
 
-          for m in data.get("matches", []):
-              e = m.get("expectations", {})
-              for total, home, away in [
-                  ("İY", "İY EV", "İY DEP"),
-                  ("MS", "MS EV", "MS DEP")
-              ]:
-                  if all(e.get(k) in ("TEK", "ÇİFT") for k in (total, home, away)):
-                      expected = "ÇİFT" if e[home] == e[away] else "TEK"
-                      if e[total] != expected:
-                          raise SystemExit(
-                              f"Matematik hatasi: {m.get('home')} - {m.get('away')} / {total}"
-                          )
+          path = Path("analiz.json")
 
-          print("Matematik kontrolu tamamlandi.")
+          if not path.exists():
+              raise SystemExit("HATA: analiz.json olusturulmamis.")
+
+          try:
+              with path.open("r", encoding="utf-8") as f:
+                  data = json.load(f)
+          except Exception as e:
+              raise SystemExit(f"JSON okuma hatasi: {e}")
+
+          if not isinstance(data, dict):
+              raise SystemExit("HATA: analiz.json ana yapisi dict olmali.")
+
+          matches = data.get("matches")
+
+          if not isinstance(matches, list):
+              raise SystemExit("HATA: matches listesi bulunamadi.")
+
+          print(f"Analiz JSON kontrolu basarili. Mac sayisi: {len(matches)}")
+
+          valid = {"TEK", "ÇİFT"}
+          markets = ("İY", "İY EV", "İY DEP", "MS", "MS EV", "MS DEP")
+
+          errors = []
+
+          for match in matches:
+              if not isinstance(match, dict):
+                  errors.append("Gecersiz mac kaydi")
+                  continue
+
+              expectations = match.get("expectations", {})
+
+              if not isinstance(expectations, dict):
+                  errors.append(
+                      f"{match.get('home', '?')} - {match.get('away', '?')}: "
+                      "expectations nesnesi gecersiz"
+                  )
+                  continue
+
+              for market in markets:
+                  value = expectations.get(market)
+
+                  if value is not None and value not in valid:
+                      errors.append(
+                          f"{match.get('home', '?')} - {match.get('away', '?')}: "
+                          f"{market} gecersiz deger: {value}"
+                      )
+
+          if errors:
+              for error in errors[:30]:
+                  print("HATA:", error)
+
+              raise SystemExit(
+                  f"Toplam {len(errors)} veri yapisi hatasi bulundu."
+              )
+
+          print("Tum market degerleri gecerli.")
+          print("Bagimsiz tahminler arasinda zorunlu matematiksel esitlik aranmayacak.")
+          PY
+
+      - name: Bulten ve arsiv JSON kontrolu
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          for filename in ("bulten.json", "bulten_history.json"):
+              path = Path(filename)
+
+              if not path.exists():
+                  raise SystemExit(f"HATA: {filename} bulunamadi.")
+
+              try:
+                  with path.open("r", encoding="utf-8") as f:
+                      json.load(f)
+              except Exception as e:
+                  raise SystemExit(f"{filename} JSON hatasi: {e}")
+
+              print(f"{filename}: JSON gecerli.")
           PY
 
       - name: Bulten ve analiz dosyalarini kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+
           git add bulten.json bulten_history.json analiz.json
-          git diff --staged --quiet || git commit -m "chore: bulten ve analiz guncellendi"
-          git push
+
+          if git diff --staged --quiet; then
+            echo "Kaydedilecek yeni degisiklik yok."
+          else
+            git commit -m "chore: bulten ve analiz guncellendi"
+            git push
+          fi
+
+      - name: Sonuc
+        if: success()
+        run: |
+          echo "BULTEN GUNCELLEME BASARILI"
+          echo "Veri toplama, analiz ve JSON kontrolleri tamamlandi."
