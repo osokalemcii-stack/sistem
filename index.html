@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -6,36 +7,65 @@
 <meta name="theme-color" content="#100b25">
 <title>Tek / Çift Analiz Motoru</title>
 <style>
-:root{--bg:#090716;--panel:#17102d;--panel2:#21153d;--purple:#985cff;--text:#f4efff;--muted:#b6a9d3;--line:#49316f;--green:#43dfad;--gold:#ffd27a}
-*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at top,#30205a,#140e29 48%,#080611);font-family:Arial,sans-serif;min-height:100vh}
+:root{--bg:#090716;--panel:#17102d;--text:#f4efff;--muted:#b6a9d3;--line:#49316f;--gold:#ffd27a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at top,#30205a,#140e29 48%,#080611);font-family:Arial,sans-serif;min-height:100vh}
 header{max-width:1450px;margin:18px auto;padding:20px;border:1px solid #8054c8;border-radius:18px;background:linear-gradient(135deg,#35205d,#1b1235 65%,#30165b)}
-h1{font-size:24px;margin:0 0 8px}.subtitle{font-size:12px;color:#d0c0ef}main{max-width:1450px;margin:auto;padding:0 15px 35px}
+h1{font-size:24px;margin:0 0 8px}
+.subtitle{font-size:12px;color:#d0c0ef}
+main{max-width:1450px;margin:auto;padding:0 15px 35px}
 .toolbar,.nav-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
-button,select,input{font:inherit}button{border:1px solid #9b70e8;background:linear-gradient(135deg,#7138d6,#9a54ec);color:white;padding:10px 13px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer}
-button.secondary{background:#24183f;border-color:#62458c}input,select{background:#140e29;color:white;border:1px solid #674b91;border-radius:9px;padding:11px;font-size:12px}input{flex:1;min-width:170px}
+button,select,input{font:inherit}
+button{border:1px solid #9b70e8;background:linear-gradient(135deg,#7138d6,#9a54ec);color:white;padding:10px 13px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer}
+button.secondary,.nav-jumps button{background:#24183f;border-color:#62458c}
+button:disabled{opacity:.5}
+input,select{background:#140e29;color:white;border:1px solid #674b91;border-radius:9px;padding:11px;font-size:12px}
+input{flex:1;min-width:170px}
 .info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:12px 2px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.stat,.category,.system-predictions{border:1px solid #563b80;border-radius:15px;padding:13px;background:linear-gradient(160deg,#1a1234ee,#100b22ee)}
-.stat strong{display:block;font-size:21px}.stat span{font-size:10px;color:var(--muted)}
-.nav-jumps button{background:#24183f;border-color:#62458c;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.stat,.category,.system-predictions{border:1px solid #563b80;border-radius:15px;padding:13px;background:linear-gradient(160deg,#1a1234ee,#100b22ee)}
+.stat strong{display:block;font-size:21px}
+.stat span{font-size:10px;color:var(--muted)}
 .system-predictions{border-color:#8c6a29;background:linear-gradient(150deg,#302515dd,#17102d 75%);margin:14px 0}
 h2{font-size:14px;margin:2px 0 12px;padding-bottom:9px;border-bottom:1px solid #49316f}
-.system-predictions h2{color:#ffe2a1;border-color:#8c6a29}.note{font-size:10px;color:#d7c69c;line-height:1.5;margin-bottom:10px}
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.group{border:1px solid #6e542c;border-radius:11px;padding:10px;background:#1c182b}.group h3{font-size:12px;color:#ffe2a1}
+.system-predictions h2{color:#ffe2a1;border-color:#8c6a29}
+.note{font-size:10px;color:#d7c69c;line-height:1.5;margin-bottom:10px}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.group{border:1px solid #6e542c;border-radius:11px;padding:10px;background:#1c182b}
+.group h3{font-size:12px;color:#ffe2a1}
 .pick,.match,.signal,.special,.score-card{border:1px solid #49316f;border-radius:10px;padding:10px;margin:8px 0;background:#17102d}
-.pick,.match{cursor:pointer}.pick:hover,.match:hover{border-color:#b18aff}
-.meta{font-size:10px;color:var(--muted);line-height:1.6}.teams{font-weight:bold;font-size:13px;margin:7px 0}.main-score{font-size:19px;color:#ffe2a1;font-weight:bold;margin:7px 0}
-.pill{display:inline-block;background:#352253;color:#dfceff;padding:5px 8px;border-radius:20px;font-size:9px;margin:2px}.pill.green{background:#125b50;color:#a8ffe1}.pill.gold{background:#69501b;color:#ffe4a0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.empty{color:#c2b4df;text-align:center;border:1px dashed #62458c;border-radius:12px;padding:17px;font-size:12px}
-.sequence{display:flex;gap:4px;flex-wrap:wrap;margin:7px 0}.sequence span{padding:5px 7px;border-radius:7px;font-size:9px;background:#145b75}
-.detail-screen{position:fixed;inset:0;z-index:60;background:#090611f7;display:none;overflow:auto}.detail-screen.open{display:block}
-.detail-wrap{max-width:1600px;margin:auto;padding:10px}.detail-top{position:sticky;top:0;background:#090611f5;z-index:4;display:flex;gap:12px;align-items:center;padding:8px 0}
-.detail-layout{display:grid;grid-template-columns:minmax(270px,.8fr) minmax(0,2fr);gap:12px}.hero,.panel{border:1px solid #69469a;border-radius:15px;padding:14px;background:linear-gradient(145deg,#2b1b4b,#17102e);margin-bottom:10px}
-.panel{background:linear-gradient(145deg,#1c1433,#100b20);border-color:#49316f}.detail-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
-.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.market{background:#211735;border:1px solid #49316f;border-radius:8px;padding:9px;text-align:center}.market b{display:block;font-size:10px;color:#cdb4ff;margin-bottom:5px}.market strong{font-size:13px}
-.score-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px}.score-card{text-align:center;margin:0}.score-card strong{font-size:20px;display:block;margin:7px}
-.signal p,.special p{font-size:10px;color:#c8bce0;line-height:1.5}.source{border-top:1px solid #382750;padding:7px 0;font-size:10px;color:#c8bce0}
-.screen-section.screen-open{position:fixed!important;inset:0!important;z-index:45!important;display:block!important;overflow:auto!important;width:auto!important;height:100dvh!important;margin:0!important;padding:65px 16px 25px!important;border-radius:0!important;background:radial-gradient(ellipse at top,#30205a,#140e29 48%,#080611)!important}
-.screen-back{display:none;position:fixed;top:0;left:0;right:0;z-index:50;padding:9px 14px;background:#090611f5;border-bottom:1px solid #62458c;align-items:center;gap:12px}.screen-back.open{display:flex}
+.pick,.match{cursor:pointer}
+.pick:hover,.match:hover{border-color:#b18aff}
+.meta{font-size:10px;color:var(--muted);line-height:1.6}
+.teams{font-weight:bold;font-size:13px;margin:7px 0}
+.main-score{font-size:18px;color:#ffe2a1;font-weight:bold;margin:7px 0;line-height:1.5}
+.pill{display:inline-block;background:#352253;color:#dfceff;padding:5px 8px;border-radius:20px;font-size:9px;margin:2px}
+.pill.green{background:#125b50;color:#a8ffe1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.empty{color:#c2b4df;text-align:center;border:1px dashed #62458c;border-radius:12px;padding:17px;font-size:12px}
+.sequence{display:flex;gap:4px;flex-wrap:wrap;margin:7px 0}
+.sequence span{padding:5px 7px;border-radius:7px;font-size:9px;background:#145b75}
+.detail-screen{position:fixed;inset:0;z-index:60;background:#090611f7;display:none;overflow:auto}
+.detail-screen.open{display:block}
+.detail-wrap{max-width:1600px;margin:auto;padding:10px}
+.detail-top{position:sticky;top:0;background:#090611f5;z-index:4;display:flex;gap:12px;align-items:center;padding:8px 0}
+.detail-layout{display:grid;grid-template-columns:minmax(270px,.8fr) minmax(0,2fr);gap:12px}
+.hero,.panel{border:1px solid #69469a;border-radius:15px;padding:14px;background:linear-gradient(145deg,#2b1b4b,#17102e);margin-bottom:10px}
+.panel{background:linear-gradient(145deg,#1c1433,#100b20);border-color:#49316f}
+.detail-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.market{background:#211735;border:1px solid #49316f;border-radius:8px;padding:9px;text-align:center}
+.market b{display:block;font-size:10px;color:#cdb4ff;margin-bottom:5px}
+.market strong{font-size:13px}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px}
+.score-card{text-align:center;margin:0}
+.score-card strong{font-size:20px;display:block;margin:7px}
+.signal p,.special p{font-size:10px;color:#c8bce0;line-height:1.5}
+.source{border-top:1px solid #382750;padding:7px 0;font-size:10px;color:#c8bce0}
+.screen-section:not(#featured){display:none}
+.screen-section.screen-open{display:block!important;position:fixed!important;inset:0!important;z-index:45!important;overflow:auto!important;width:auto!important;height:100dvh!important;margin:0!important;padding:65px 16px 25px!important;border-radius:0!important;background:radial-gradient(ellipse at top,#30205a,#140e29 48%,#080611)!important}
+.screen-back{display:none;position:fixed;top:0;left:0;right:0;z-index:50;padding:9px 14px;background:#090611f5;border-bottom:1px solid #62458c;align-items:center;gap:12px}
+.screen-back.open{display:flex}
 footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
 @media(max-width:900px){.groups{grid-template-columns:1fr}.detail-layout{grid-template-columns:1fr}.detail-right{grid-template-columns:1fr}}
 @media(max-width:650px){header{margin:9px;padding:15px}h1{font-size:19px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.market-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -43,28 +73,46 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
  <div style="font-size:10px;color:#c4a2ff;letter-spacing:2px">FOOTBALL DATA & ANALYTICS</div>
  <h1>⚽ TEK / ÇİFT ANALİZ MOTORU (25 LİG)</h1>
  <div class="subtitle">Seri ve örüntü mekanizmaları · 6+ özel seriler · Kural destekli skor adayları</div>
 </header>
+
 <main>
  <div class="toolbar">
   <button id="finishedBtn" onclick="toggleFinished()">🏁 Başlamış maçları göster</button>
   <button id="refreshBtn" onclick="loadData()">🔄 Verileri yenile</button>
-  <select id="dateFilter"><option value="all">Tüm tarihler</option><option value="today">Bugün</option><option value="tomorrow">Yarın</option><option value="next7">Önümüzdeki 7 gün</option></select>
+  <select id="dateFilter">
+   <option value="all">Tüm tarihler</option>
+   <option value="today">Bugün</option>
+   <option value="tomorrow">Yarın</option>
+   <option value="next7">Önümüzdeki 7 gün</option>
+  </select>
  </div>
+
  <div class="toolbar">
   <input id="search" placeholder="Takım veya lig ara...">
   <select id="league"><option value="">Tüm ligler</option></select>
-  <select id="sort"><option value="signals">En güçlü kural desteği</option><option value="new">En yakındaki maç</option><option value="old">En uzaktaki maç</option></select>
+  <select id="sort">
+   <option value="signals">En güçlü kural desteği</option>
+   <option value="new">En yakındaki maç</option>
+   <option value="old">En uzaktaki maç</option>
+  </select>
  </div>
+
  <div class="info"><span id="summary">Veriler yükleniyor...</span><span id="updated"></span></div>
+
  <section class="stats">
-  <div class="stat"><strong id="statMatches">0</strong><span>Toplam maç</span></div><div class="stat"><strong id="statUpcoming">0</strong><span>Gelecek maç</span></div><div class="stat"><strong id="statSignals">0</strong><span>Sinyalli maç</span></div><div class="stat"><strong id="statSpecial">0</strong><span>Özel seri</span></div>
+  <div class="stat"><strong id="statMatches">0</strong><span>Toplam maç</span></div>
+  <div class="stat"><strong id="statUpcoming">0</strong><span>Gelecek maç</span></div>
+  <div class="stat"><strong id="statSignals">0</strong><span>Sinyalli maç</span></div>
+  <div class="stat"><strong id="statSpecial">0</strong><span>Özel seri</span></div>
  </section>
+
  <nav class="nav-jumps">
-  <button onclick="showScreen('featured','Öne Çıkan Maçlar')">Öne Çıkan Maçlar</button>
+  <button onclick="goFeatured()">⭐ Öne Çıkan Maçlar</button>
   <button onclick="showScreen('combined','Seri + Örüntü')">Seri + Örüntü</button>
   <button onclick="showScreen('series','Sadece Seriler')">Sadece Seriler</button>
   <button onclick="showScreen('patterns','Sadece Örüntüler')">Sadece Örüntüler</button>
@@ -72,50 +120,345 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
   <button onclick="showScreen('half','İlk Yarı')">İlk Yarı</button>
   <button onclick="showScreen('all','Tüm Maçlar')">Tüm Maçlar</button>
  </nav>
- <section class="system-predictions screen-section" id="featured"><h2>🔥 ÖNE ÇIKAN MAÇLAR (<span id="featuredCount">0</span>)</h2><div id="featuredNote" class="note"></div><div id="featuredGroups" class="groups"></div></section>
- <section class="category screen-section" id="combined"><h2>🔥 SERİ + ÖRÜNTÜ <span id="countCombined"></span></h2><div id="combinedList"></div></section>
- <section class="grid">
-  <section class="category screen-section" id="series"><h2>📈 SADECE SERİLER <span id="countSeries"></span></h2><div id="seriesList"></div></section>
-  <section class="category screen-section" id="patterns"><h2>🔁 SADECE ÖRÜNTÜLER <span id="countPatterns"></span></h2><div id="patternsList"></div></section>
-  <section class="category screen-section" id="special"><h2>🔥 6+ ÖZEL SERİLER <span id="countSpecial"></span></h2><div id="specialList"></div></section>
-  <section class="category screen-section" id="half"><h2>⏱️ İLK YARI SİNYALLERİ <span id="countHalf"></span></h2><div id="halfList"></div></section>
+
+ <section class="system-predictions screen-section" id="featured">
+  <h2>⭐ ÖNE ÇIKAN MAÇLAR (<span id="featuredCount">0</span>)</h2>
+  <div id="featuredNote" class="note"></div>
+  <div id="featuredGroups" class="groups"></div>
  </section>
- <section class="category screen-section" id="all"><h2>⚽ TÜM MAÇLAR <span id="allCount"></span></h2><div id="allList"></div></section>
+
+ <section class="category screen-section" id="combined">
+  <h2>🔥 SERİ + ÖRÜNTÜ <span id="countCombined"></span></h2>
+  <div id="combinedList"></div>
+ </section>
+
+ <section class="category screen-section" id="series">
+  <h2>📈 SADECE SERİLER <span id="countSeries"></span></h2>
+  <div id="seriesList"></div>
+ </section>
+
+ <section class="category screen-section" id="patterns">
+  <h2>🔁 SADECE ÖRÜNTÜLER <span id="countPatterns"></span></h2>
+  <div id="patternsList"></div>
+ </section>
+
+ <section class="category screen-section" id="special">
+  <h2>🔥 6+ ÖZEL SERİLER <span id="countSpecial"></span></h2>
+  <div id="specialList"></div>
+ </section>
+
+ <section class="category screen-section" id="half">
+  <h2>⏱️ İLK YARI SİNYALLERİ <span id="countHalf"></span></h2>
+  <div id="halfList"></div>
+ </section>
+
+ <section class="category screen-section" id="all">
+  <h2>⚽ TÜM MAÇLAR <span id="allCount"></span></h2>
+  <div id="allList"></div>
+ </section>
 </main>
+
 <footer>Skor adayları seri/örüntü kural oylarına göre sıralanır; kesin sonuç veya bahis garantisi değildir.</footer>
-<div id="screenBack" class="screen-back"><button class="secondary" onclick="closeScreen()">← Ana ekrana dön</button><strong id="screenTitle"></strong></div>
-<div id="detailScreen" class="detail-screen" role="dialog" aria-modal="true">
- <div class="detail-wrap"><div class="detail-top"><button class="secondary" onclick="closeDetail()">← Geri</button><strong id="detailTitle"></strong></div><div id="detailContent"></div></div>
+
+<div id="screenBack" class="screen-back">
+ <button class="secondary" onclick="closeScreen()">← Ana ekrana dön</button>
+ <strong id="screenTitle"></strong>
 </div>
+
+<div id="detailScreen" class="detail-screen" role="dialog" aria-modal="true">
+ <div class="detail-wrap">
+  <div class="detail-top">
+   <button class="secondary" onclick="closeDetail()">← Geri</button>
+   <strong id="detailTitle"></strong>
+  </div>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 let allMatches=[],analysisMatches=[],analysisById=new Map(),predictions=null,showFinished=false;
+
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function dateVal(v){if(!v)return null;let s=String(v).trim();if(/^\d{4}-\d\d-\d\d\s+/.test(s))s=s.replace(/\s+/,"T");let d=new Date(s);return isNaN(d)?null:d}
-function dateText(v){let d=dateVal(v);return d?d.toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}):"Tarih bilinmiyor"}
+
+function dateVal(v){
+ if(!v)return null;
+ let s=String(v).trim();
+ if(/^\d{4}-\d\d-\d\d\s+/.test(s))s=s.replace(/\s+/,"T");
+ let d=new Date(s);
+ return isNaN(d)?null:d;
+}
+function dateText(v){
+ let d=dateVal(v);
+ return d?d.toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}):"Tarih bilinmiyor";
+}
 function startDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
-function dateMatches(m){let f=$("dateFilter").value;if(f==="all")return true;let d=dateVal(m.date);if(!d)return false;let n=Math.round((startDay(d)-startDay(new Date()))/86400000);return f==="today"?n===0:f==="tomorrow"?n===1:f==="next7"?n>=0&&n<7:true}
-function isFinished(m){let s=String(m.status||m.statusShort||m.statusCode||"").toUpperCase();return ["1H","HT","2H","ET","BT","P","LIVE","IN PLAY","IN_PLAY","PLAYING","PAUSED","FT","AET","PEN","FINISHED","ENDED"].includes(s)||(dateVal(m.date)?.getTime()||Infinity)<=Date.now()}
+function dateMatches(m){
+ let f=$("dateFilter").value;
+ if(f==="all")return true;
+ let d=dateVal(m.date);
+ if(!d)return false;
+ let n=Math.round((startDay(d)-startDay(new Date()))/86400000);
+ return f==="today"?n===0:f==="tomorrow"?n===1:f==="next7"?n>=0&&n<7:true;
+}
+function isFinished(m){
+ let s=String(m.status||m.statusShort||m.statusCode||"").toUpperCase();
+ return ["1H","HT","2H","ET","BT","P","LIVE","IN PLAY","IN_PLAY","PLAYING","PAUSED","FT","AET","PEN","FINISHED","ENDED"].includes(s)||(dateVal(m.date)?.getTime()||Infinity)<=Date.now();
+}
 function getA(m){return analysisById.get(String(m.id))||null}
 function signals(m){return getA(m)?.signals||[]}
 function specials(m){return getA(m)?.specialSeries||[]}
 function countSignals(m){return getA(m)?.signalCount??signals(m).length}
 function maxLen(m,k){return Math.max(0,...signals(m).filter(s=>s.kind===k).map(s=>Number(s.length)||0))}
+function scoreCandidates(m){
+ return (getA(m)?.scoreScenarios||[]).map(s=>s.finalScore).filter(Boolean);
+}
 function scoreCandidate(m){return getA(m)?.scoreScenarios?.[0]||null}
-function sortList(list){let mode=$("sort").value;return [...list].sort((a,b)=>{if(mode==="new"||mode==="old"){let x=dateVal(a.date)?.getTime()??Infinity,y=dateVal(b.date)?.getTime()??Infinity;return mode==="new"?x-y:y-x}let sa=scoreCandidate(a),sb=scoreCandidate(b);return (sb?.ruleSupport||0)-(sa?.ruleSupport||0)||countSignals(b)-countSignals(a)||maxLen(b,"SERİ")-maxLen(a,"SERİ")})}
-function sequenceHTML(seq){return Array.isArray(seq)&&seq.length?`<div class="sequence">${seq.map(v=>`<span>${safe(v)}</span>`).join("")}</div>`:""}
-function matchCard(m){let a=getA(m),s=scoreCandidate(m);return `<article class="match" onclick="openDetail('${safe(m.id)}')"><div class="meta">${safe(m.country||"")} · ${safe(m.league||"")} · ${dateText(m.date)}</div><div class="teams">${safe(m.home||"Ev sahibi")} – ${safe(m.away||"Deplasman")}</div><div class="main-score">${s?`Öne çıkan skor: ${safe(s.finalScore)}`:"Henüz skor adayı yok"}</div><div><span class="pill">${countSignals(m)} sinyal</span><span class="pill">Seri ${maxLen(m,"SERİ")}</span><span class="pill">Örüntü ${maxLen(m,"ÖRÜNTÜ")}</span></div></article>`}
-function renderList(id,countId,list,empty){$(countId).textContent=list.length;$(id).innerHTML=list.length?list.map(matchCard).join(""):`<div class="empty">${empty}</div>`}
-function showScreen(id,title){document.querySelectorAll(".screen-section").forEach(x=>x.classList.remove("screen-open"));let el=$(id);if(!el)return;el.classList.add("screen-open");$("screenTitle").textContent=title;$("screenBack").classList.add("open");document.body.style.overflow="hidden";el.scrollTop=0}
-function closeScreen(){document.querySelectorAll(".screen-section").forEach(x=>x.classList.remove("screen-open"));$("screenBack").classList.remove("open");document.body.style.overflow=$("detailScreen").classList.contains("open")?"hidden":""}
-function toggleFinished(){showFinished=!showFinished;$("finishedBtn").textContent=showFinished?"🟢 Gelecek maçları göster":"🏁 Başlamış maçları göster";render()}
-function detailMarkets(a){let order=["İY","İY EV","İY DEP","MS","MS EV","MS DEP"];return `<div class="market-grid">${order.map(k=>`<div class="market"><b>${k}</b><strong>${safe(a?.expectations?.[k]||"-")}</strong></div>`).join("")}</div>`}
-function openDetail(id){let m=allMatches.find(x=>String(x.id)===String(id));if(!m)return;let a=getA(m)||{},ss=a.scoreScenarios||[],sigs=a.signals||[],sp=a.specialSeries||[];$("detailTitle").textContent=`${m.home||""} – ${m.away||""}`;let scoreHTML=ss.length?`<div class="score-grid">${ss.map((s,i)=>`<div class="score-card"><span class="pill green">Kural adayı #${i+1}</span><strong>${safe(s.finalScore)}</strong><div class="meta">İY ${safe(s.halfTimeScore)}<br>Kural desteği: ${safe(s.ruleSupport??0)}</div></div>`).join("")}</div>`:`<div class="empty">Skor adayı üretilemedi.</div>`;let signalHTML=sigs.map(s=>`<div class="signal"><b>${safe(s.rule)} · ${safe(s.kind)} · ${safe(s.length)} maç</b>${sequenceHTML(s.sequence)}<p>${safe(s.explanation||"")}<br>Beklenti: ${safe(s.expected||"-")}</p></div>`).join("")||'<div class="empty">Sinyal yok.</div>';let specialHTML=sp.map(s=>`<div class="special"><b>${safe(s.name)} · ${safe(s.side)} · ${safe(s.length)} maç</b><p>${safe(s.explanation||"")}</p></div>`).join("")||'<div class="empty">Özel seri yok.</div>';let details=Object.entries(a.expectationDetails||{}).map(([k,d])=>`<div class="source"><b>${safe(k)} — ${safe(d.decision)}</b><br>Oy: TEK ${safe(d.votes?.TEK||0)} / ÇİFT ${safe(d.votes?.["ÇİFT"]||0)}<br>${(d.sources||[]).map(x=>`${safe(x.source)}: ${safe(x.expected||"sinyal yok")} (${safe(x.length||0)})`).join("<br>")}</div>`).join("");$("detailContent").innerHTML=`<div class="detail-layout"><div><section class="hero"><div class="meta">${safe(m.country||"")} · ${safe(m.league||"")} · ${dateText(m.date)}</div><div class="teams" style="font-size:21px;text-align:center;margin:22px 0">${safe(m.home)}<br>VS<br>${safe(m.away)}</div><h3>Altı pazarın tutarlı skor karşılığı</h3>${detailMarkets(a)}</section><section class="panel"><h3>Seri / örüntü sinyalleri (${sigs.length})</h3>${signalHTML}</section><section class="panel"><h3>6+ özel seriler</h3>${specialHTML}</section></div><div class="detail-right"><section class="panel" style="grid-column:1/-1"><h3>Senin mekanizmalarınla en güçlü skor adayları</h3><p class="meta">${safe(a.scenarioAnalysis?.reason||"Sadece seri/örüntü oy desteği.")}</p>${scoreHTML}</section><section class="panel" style="grid-column:1/-1"><h3>Altı pazarın kaynak detayları</h3>${details||'<div class="empty">Kaynak detayı yok.</div>'}</section></div></div>`;$("detailScreen").classList.add("open");document.body.style.overflow="hidden";try{screen.orientation?.lock?.("landscape").catch(()=>{})}catch(e){}}
-function closeDetail(){$("detailScreen").classList.remove("open");try{screen.orientation?.unlock?.()}catch(e){}document.body.style.overflow=document.querySelector(".screen-section.screen-open")?"hidden":""}
-function render(){let q=$("search").value.toLocaleLowerCase("tr"),lg=$("league").value;let list=allMatches.filter(m=>{let t=[m.home,m.away,m.league,m.country].join(" ").toLocaleLowerCase("tr");return(!q||t.includes(q))&&(!lg||m.league===lg)&&dateMatches(m)&&(showFinished?isFinished(m):!isFinished(m))});list=sortList(list);$("summary").textContent=`${list.length} maç gösteriliyor · ${allMatches.length} toplam kayıt`;$("allCount").textContent=list.length;$("allList").innerHTML=list.length?list.map(matchCard).join(""):'<div class="empty">Maç bulunamadı.</div>';let analyzed=list.filter(m=>getA(m)),ser=analyzed.filter(m=>signals(m).some(s=>s.kind==="SERİ")),pat=analyzed.filter(m=>signals(m).some(s=>s.kind==="ÖRÜNTÜ")),both=analyzed.filter(m=>signals(m).some(s=>s.kind==="SERİ")&&signals(m).some(s=>s.kind==="ÖRÜNTÜ")),half=analyzed.filter(m=>signals(m).some(s=>String(s.rule).includes("İY"))),spec=analyzed.filter(m=>specials(m).length);renderList("combinedList","countCombined",both,"Seri + örüntü bulunan maç yok.");renderList("seriesList","countSeries",ser,"Seri bulunan maç yok.");renderList("patternsList","countPatterns",pat,"Örüntü bulunan maç yok.");renderList("halfList","countHalf",half,"İlk yarı sinyali yok.");renderList("specialList","countSpecial",spec,"Özel seri bulunan maç yok.");$("statMatches").textContent=allMatches.length;$("statUpcoming").textContent=allMatches.filter(m=>!isFinished(m)).length;$("statSignals").textContent=analysisMatches.length;$("statSpecial").textContent=analysisMatches.reduce((n,m)=>n+(m.specialSeries||[]).length,0);renderFeatured()}
-function renderFeatured(){let groups=predictions?.groups||[],filtered=groups.map(g=>({...g,matches:(g.matches||[]).filter(m=>{let t=[m.home,m.away,m.league,m.country].join(" ").toLocaleLowerCase("tr");return(!$("search").value||t.includes($("search").value.toLocaleLowerCase("tr")))&&(!$("league").value||m.league===$("league").value)&&dateMatches(m)&&(showFinished?isFinished(m):!isFinished(m))})})).filter(g=>g.matches.length);let n=filtered.reduce((x,g)=>x+g.matches.length,0);$("featuredCount").textContent=n;$("featuredNote").textContent=predictions?.note||"Öne çıkan sıralaması seri/örüntü kural oylarına dayanır."; $("featuredGroups").innerHTML=n?filtered.map(g=>`<div class="group"><h3>${safe(g.title)}</h3>${g.matches.map(m=>{let orig=allMatches.find(x=>String(x.id)===String(m.id))||m;let a=getA(orig),s=scoreCandidate(orig);return `<article class="pick" onclick="openDetail('${safe(m.id)}')"><div class="meta">${safe(m.league||"")} · ${dateText(m.date)}</div><div class="teams">${safe(m.home)} – ${safe(m.away)}</div><div class="main-score">EN GÜÇLÜ KURAL UYUMLU SKOR: ${safe(s?.finalScore||m.featuredScore||"Yok")}</div><div class="meta">İY ${safe(s?.halfTimeScore||m.featuredHalfTimeScore||"-")} · Kural desteği ${safe(s?.ruleSupport??m.ruleScore??0)}<br>Seri ${maxLen(orig,"SERİ")} · Örüntü ${maxLen(orig,"ÖRÜNTÜ")} · Sinyal ${countSignals(orig)}</div></article>`}).join("")}</div>`).join(""):'<div class="empty">Bu filtrede öne çıkan maç bulunamadı.</div>'}
-async function loadData(){let b=$("refreshBtn");b.disabled=true;b.textContent="Yükleniyor...";try{let stamp=Date.now();let [br,ar]=await Promise.all([fetch("./bulten.json?v="+stamp,{cache:"no-store"}),fetch("./analiz.json?v="+stamp,{cache:"no-store"})]);if(!br.ok)throw Error("Bülten HTTP "+br.status);let bulletin=await br.json();if(!Array.isArray(bulletin))throw Error("bulten.json liste değil");allMatches=bulletin;if(!ar.ok)throw Error("analiz.json HTTP "+ar.status);let data=await ar.json();analysisMatches=data.matches||[];analysisById=new Map(analysisMatches.map(m=>[String(m.id),m]));predictions=data.systemPredictions||null;let leagues=[...new Set(allMatches.map(m=>m.league).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr")),old=$("league").value;$("league").innerHTML='<option value="">Tüm ligler</option>'+leagues.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");if(leagues.includes(old))$("league").value=old;$("updated").textContent="Son analiz: "+(data.generatedAt?dateText(data.generatedAt):"bilinmiyor");render();$("summary").textContent=`${allMatches.length} bülten maçı · ${analysisMatches.length} analiz kaydı`}catch(e){$("summary").textContent="Veri yükleme hatası: "+e.message;$("allList").innerHTML=`<div class="empty">${safe(e.message)}</div>`}finally{b.disabled=false;b.textContent="🔄 Verileri yenile"}}
-$("search").addEventListener("input",render);$("league").addEventListener("change",render);$("sort").addEventListener("change",render);$("dateFilter").addEventListener("change",render);document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDetail();closeScreen()}});loadData();
+
+function sortList(list){
+ let mode=$("sort").value;
+ return [...list].sort((a,b)=>{
+  if(mode==="new"||mode==="old"){
+   let x=dateVal(a.date)?.getTime()??Infinity,y=dateVal(b.date)?.getTime()??Infinity;
+   return mode==="new"?x-y:y-x;
+  }
+  let sa=scoreCandidate(a),sb=scoreCandidate(b);
+  return (sb?.ruleSupport||0)-(sa?.ruleSupport||0)||countSignals(b)-countSignals(a)||maxLen(b,"SERİ")-maxLen(a,"SERİ");
+ });
+}
+
+function sequenceHTML(seq){
+ return Array.isArray(seq)&&seq.length?`<div class="sequence">${seq.map(v=>`<span>${safe(v)}</span>`).join("")}</div>`:"";
+}
+
+function matchCard(m){
+ let candidates=scoreCandidates(m);
+ return `<article class="match" onclick="openDetail('${safe(m.id)}')">
+  <div class="meta">${safe(m.country||"")} · ${safe(m.league||"")} · ${dateText(m.date)}</div>
+  <div class="teams">${safe(m.home||"Ev sahibi")} – ${safe(m.away||"Deplasman")}</div>
+  <div class="main-score">${candidates.length?candidates.map(safe).join(" / "):"Skor adayı yok"}</div>
+ </article>`;
+}
+
+function renderList(id,countId,list,empty){
+ $(countId).textContent=list.length;
+ $(id).innerHTML=list.length?list.map(matchCard).join(""):`<div class="empty">${empty}</div>`;
+}
+
+function goFeatured(){
+ closeScreen();
+ $("featured").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function showScreen(id,title){
+ closeDetail();
+ document.querySelectorAll(".screen-section").forEach(x=>x.classList.remove("screen-open"));
+ let el=$(id);
+ if(!el)return;
+ el.classList.add("screen-open");
+ $("screenTitle").textContent=title;
+ $("screenBack").classList.add("open");
+ document.body.style.overflow="hidden";
+ el.scrollTop=0;
+}
+function closeScreen(){
+ document.querySelectorAll(".screen-section").forEach(x=>x.classList.remove("screen-open"));
+ $("screenBack").classList.remove("open");
+ document.body.style.overflow=$("detailScreen").classList.contains("open")?"hidden":"";
+}
+function toggleFinished(){
+ showFinished=!showFinished;
+ $("finishedBtn").textContent=showFinished?"🟢 Gelecek maçları göster":"🏁 Başlamış maçları göster";
+ render();
+}
+
+function detailMarkets(a){
+ let e=a?.expectations||{};
+ let keys=["İY","İY EV","İY DEP","MS","MS EV","MS DEP"];
+ const valid=v=>v==="TEK"||v==="ÇİFT";
+ const coherent=(t,h,d)=>valid(t)&&valid(h)&&valid(d)&&t===((h===d)?"ÇİFT":"TEK");
+ let ok=coherent(e["İY"],e["İY EV"],e["İY DEP"])&&coherent(e["MS"],e["MS EV"],e["MS DEP"]);
+ return `<div class="market-grid">
+  ${keys.map(k=>`<div class="market"><b>${k}</b><strong>${safe(ok?e[k]||"-":"Kontrol gerekli")}</strong></div>`).join("")}
+ </div>${ok?"":'<p class="meta">Altı pazar arasında matematiksel tutarsızlık bulunduğu için tahminler gizlendi.</p>'}`;
+}
+
+function openDetail(id){
+ let m=allMatches.find(x=>String(x.id)===String(id));
+ if(!m)return;
+ let a=getA(m)||{},ss=a.scoreScenarios||[],sigs=a.signals||[],sp=a.specialSeries||[];
+ $("detailTitle").textContent=`${m.home||""} – ${m.away||""}`;
+
+ let scoreHTML=ss.length?`<div class="score-grid">
+  ${ss.map((s,i)=>`<div class="score-card">
+   <span class="pill green">Kural adayı #${i+1}</span>
+   <strong>${safe(s.finalScore)}</strong>
+   <div class="meta">İY ${safe(s.halfTimeScore)}<br>Kural desteği: ${safe(s.ruleSupport??0)}</div>
+  </div>`).join("")}
+ </div>`:`<div class="empty">Skor adayı üretilemedi.</div>`;
+
+ let signalHTML=sigs.map(s=>`<div class="signal">
+  <b>${safe(s.rule)} · ${safe(s.kind)} · ${safe(s.length)} maç</b>
+  ${sequenceHTML(s.sequence)}
+  <p>${safe(s.explanation||"")}<br>Beklenti: ${safe(s.expected||"-")}</p>
+ </div>`).join("")||'<div class="empty">Sinyal yok.</div>';
+
+ let specialHTML=sp.map(s=>`<div class="special">
+  <b>${safe(s.name)} · ${safe(s.side)} · ${safe(s.length)} maç</b>
+  <p>${safe(s.explanation||"")}</p>
+ </div>`).join("")||'<div class="empty">Özel seri yok.</div>';
+
+ let details=Object.entries(a.expectationDetails||{}).map(([k,d])=>`<div class="source">
+  <b>${safe(k)} — ${safe(d.decision)}</b><br>
+  Oy: TEK ${safe(d.votes?.TEK||0)} / ÇİFT ${safe(d.votes?.["ÇİFT"]||0)}<br>
+  ${(d.sources||[]).map(x=>`${safe(x.source)}: ${safe(x.expected||"sinyal yok")} (${safe(x.length||0)})`).join("<br>")}
+ </div>`).join("");
+
+ $("detailContent").innerHTML=`<div class="detail-layout">
+  <div>
+   <section class="hero">
+    <div class="meta">${safe(m.country||"")} · ${safe(m.league||"")} · ${dateText(m.date)}</div>
+    <div class="teams" style="font-size:21px;text-align:center;margin:22px 0">${safe(m.home)}<br>VS<br>${safe(m.away)}</div>
+    <h3>Altı pazarın tutarlı skor karşılığı</h3>
+    ${detailMarkets(a)}
+   </section>
+   <section class="panel"><h3>Seri / örüntü sinyalleri (${sigs.length})</h3>${signalHTML}</section>
+   <section class="panel"><h3>6+ özel seriler</h3>${specialHTML}</section>
+  </div>
+  <div class="detail-right">
+   <section class="panel" style="grid-column:1/-1">
+    <h3>Senin mekanizmalarınla skor adayları</h3>
+    <p class="meta">${safe(a.scenarioAnalysis?.reason||"Sadece seri/örüntü oy desteği.")}</p>
+    ${scoreHTML}
+   </section>
+   <section class="panel" style="grid-column:1/-1">
+    <h3>Altı pazarın kaynak detayları</h3>
+    ${details||'<div class="empty">Kaynak detayı yok.</div>'}
+   </section>
+  </div>
+ </div>`;
+
+ $("detailScreen").classList.add("open");
+ document.body.style.overflow="hidden";
+ try{screen.orientation?.lock?.("landscape").catch(()=>{})}catch(e){}
+}
+
+function closeDetail(){
+ $("detailScreen").classList.remove("open");
+ try{screen.orientation?.unlock?.()}catch(e){}
+ document.body.style.overflow=document.querySelector(".screen-section.screen-open")?"hidden":"";
+}
+
+function render(){
+ let q=$("search").value.toLocaleLowerCase("tr"),lg=$("league").value;
+ let list=allMatches.filter(m=>{
+  let t=[m.home,m.away,m.league,m.country].join(" ").toLocaleLowerCase("tr");
+  return(!q||t.includes(q))&&(!lg||m.league===lg)&&dateMatches(m)&&(showFinished?isFinished(m):!isFinished(m));
+ });
+ list=sortList(list);
+
+ $("summary").textContent=`${list.length} maç gösteriliyor · ${allMatches.length} toplam kayıt`;
+ $("allCount").textContent=list.length;
+ $("allList").innerHTML=list.length?list.map(matchCard).join(""):'<div class="empty">Maç bulunamadı.</div>';
+
+ let analyzed=list.filter(m=>getA(m));
+ let ser=analyzed.filter(m=>signals(m).some(s=>s.kind==="SERİ"));
+ let pat=analyzed.filter(m=>signals(m).some(s=>s.kind==="ÖRÜNTÜ"));
+ let both=analyzed.filter(m=>signals(m).some(s=>s.kind==="SERİ")&&signals(m).some(s=>s.kind==="ÖRÜNTÜ"));
+ let half=analyzed.filter(m=>signals(m).some(s=>String(s.rule).includes("İY")));
+ let spec=analyzed.filter(m=>specials(m).length);
+
+ renderList("combinedList","countCombined",both,"Seri + örüntü bulunan maç yok.");
+ renderList("seriesList","countSeries",ser,"Seri bulunan maç yok.");
+ renderList("patternsList","countPatterns",pat,"Örüntü bulunan maç yok.");
+ renderList("halfList","countHalf",half,"İlk yarı sinyali yok.");
+ renderList("specialList","countSpecial",spec,"Özel seri bulunan maç yok.");
+
+ $("statMatches").textContent=allMatches.length;
+ $("statUpcoming").textContent=allMatches.filter(m=>!isFinished(m)).length;
+ $("statSignals").textContent=analysisMatches.length;
+ $("statSpecial").textContent=analysisMatches.reduce((n,m)=>n+(m.specialSeries||[]).length,0);
+
+ renderFeatured();
+}
+
+function renderFeatured(){
+ let groups=predictions?.groups||[];
+ let filtered=groups.map(g=>({...g,matches:(g.matches||[]).filter(m=>{
+  let t=[m.home,m.away,m.league,m.country].join(" ").toLocaleLowerCase("tr");
+  return(!$("search").value||t.includes($("search").value.toLocaleLowerCase("tr")))&&(!$("league").value||m.league===$("league").value)&&dateMatches(m)&&(showFinished?isFinished(m):!isFinished(m));
+ })})).filter(g=>g.matches.length);
+
+ let n=filtered.reduce((x,g)=>x+g.matches.length,0);
+ $("featuredCount").textContent=n;
+ $("featuredNote").textContent=predictions?.note||"Öne çıkan sıralaması seri/örüntü kural oylarına dayanır.";
+
+ $("featuredGroups").innerHTML=n?filtered.map(g=>`<div class="group">
+  <h3>${safe(g.title)}</h3>
+  ${g.matches.map(m=>{
+   let orig=allMatches.find(x=>String(x.id)===String(m.id))||m;
+   let candidates=scoreCandidates(orig);
+   return `<article class="pick" onclick="openDetail('${safe(m.id)}')">
+    <div class="meta">${safe(m.league||"")} · ${dateText(m.date)}</div>
+    <div class="teams">${safe(m.home)} – ${safe(m.away)}</div>
+    <div class="main-score">${candidates.length?candidates.map(safe).join(" / "):safe(m.featuredScore||"Skor adayı yok")}</div>
+   </article>`;
+  }).join("")}
+ </div>`).join(""):'<div class="empty">Bu filtrede öne çıkan maç bulunamadı.</div>';
+}
+
+async function loadData(){
+ let b=$("refreshBtn");
+ b.disabled=true;
+ b.textContent="Yükleniyor...";
+ try{
+  let stamp=Date.now();
+  let [br,ar]=await Promise.all([
+   fetch("./bulten.json?v="+stamp,{cache:"no-store"}),
+   fetch("./analiz.json?v="+stamp,{cache:"no-store"})
+  ]);
+  if(!br.ok)throw Error("Bülten HTTP "+br.status);
+  let bulletin=await br.json();
+  if(!Array.isArray(bulletin))throw Error("bulten.json liste değil");
+  allMatches=bulletin;
+
+  if(!ar.ok)throw Error("analiz.json HTTP "+ar.status);
+  let data=await ar.json();
+
+  analysisMatches=data.matches||[];
+  analysisById=new Map(analysisMatches.map(m=>[String(m.id),m]));
+  predictions=data.systemPredictions||null;
+
+  let leagues=[...new Set(allMatches.map(m=>m.league).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
+  let old=$("league").value;
+  $("league").innerHTML='<option value="">Tüm ligler</option>'+leagues.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");
+  if(leagues.includes(old))$("league").value=old;
+
+  $("updated").textContent="Son analiz: "+(data.generatedAt?dateText(data.generatedAt):"bilinmiyor");
+  render();
+  $("summary").textContent=`${allMatches.length} bülten maçı · ${analysisMatches.length} analiz kaydı`;
+ }catch(e){
+  $("summary").textContent="Veri yükleme hatası: "+e.message;
+  $("allList").innerHTML=`<div class="empty">${safe(e.message)}</div>`;
+ }finally{
+  b.disabled=false;
+  b.textContent="🔄 Verileri yenile";
+ }
+}
+
+$("search").addEventListener("input",render);
+$("league").addEventListener("change",render);
+$("sort").addEventListener("change",render);
+$("dateFilter").addEventListener("change",render);
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closeDetail();
+  closeScreen();
+ }
+});
+
+loadData();
 </script>
 </body>
 </html>
