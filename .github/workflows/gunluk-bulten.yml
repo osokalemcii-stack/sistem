@@ -31,10 +31,37 @@ jobs:
           pip install requests
           python bulten_cek.py
 
-      - name: Guncel bulten ve gecmisi kaydet
+      - name: Analiz motorunu calistir
+        run: |
+          python analiz_motoru.py
+
+      - name: Analiz matematik kontrolu
+        run: |
+          python - <<'PY'
+          import json
+          with open("analiz.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          for m in data.get("matches", []):
+              e = m.get("expectations", {})
+              for total, home, away in [
+                  ("İY", "İY EV", "İY DEP"),
+                  ("MS", "MS EV", "MS DEP")
+              ]:
+                  if all(e.get(k) in ("TEK", "ÇİFT") for k in (total, home, away)):
+                      expected = "ÇİFT" if e[home] == e[away] else "TEK"
+                      if e[total] != expected:
+                          raise SystemExit(
+                              f"Matematik hatasi: {m.get('home')} - {m.get('away')} / {total}"
+                          )
+
+          print("Matematik kontrolu tamamlandi.")
+          PY
+
+      - name: Bulten ve analiz dosyalarini kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add bulten.json bulten_history.json
-          git diff --staged --quiet || git commit -m "chore: SportStatsAPI bulten guncellendi"
+          git add bulten.json bulten_history.json analiz.json
+          git diff --staged --quiet || git commit -m "chore: bulten ve analiz guncellendi"
           git push
