@@ -78,7 +78,8 @@ jobs:
               f"Mac sayisi: {len(matches)}"
           )
 
-          valid = {"TEK", "ÇİFT"}
+          valid = {"TEK", "ÇİFT", "DEĞİŞKEN"}
+
           markets = (
               "İY",
               "İY EV",
@@ -124,10 +125,8 @@ jobs:
               )
 
           print("Tum market degerleri gecerli.")
-          print(
-              "Bagimsiz tahminler arasinda zorunlu "
-              "matematiksel esitlik aranmayacak."
-          )
+          print("TEK, CIFT ve DEGISKEN degerleri kabul edildi.")
+          print("Bagimsiz pazar beklentileri korunuyor.")
           PY
 
       - name: Bulten ve arsiv JSON kontrolu
