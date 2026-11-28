@@ -14,10 +14,10 @@ header{max-width:1450px;margin:18px auto;padding:20px;border:1px solid #8054c8;b
 h1{font-size:24px;margin:0 0 8px}
 .subtitle{font-size:12px;color:#d0c0ef}
 main{max-width:1450px;margin:auto;padding:0 15px 35px}
-.toolbar,.nav-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
 button,select,input{font:inherit}
 button{border:1px solid #9b70e8;background:linear-gradient(135deg,#7138d6,#9a54ec);color:white;padding:10px 13px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer}
-button.secondary,.nav-jumps button{background:#24183f;border-color:#62458c}
+button.secondary{background:#24183f;border-color:#62458c}
 button:disabled{opacity:.5}
 input,select{background:#140e29;color:white;border:1px solid #674b91;border-radius:9px;padding:11px;font-size:12px}
 input{flex:1;min-width:170px}
@@ -45,6 +45,15 @@ h2{font-size:14px;margin:2px 0 12px;padding-bottom:9px;border-bottom:1px solid #
 .empty{color:#c2b4df;text-align:center;border:1px dashed #62458c;border-radius:12px;padding:17px;font-size:12px}
 .sequence{display:flex;gap:4px;flex-wrap:wrap;margin:7px 0}
 .sequence span{padding:5px 7px;border-radius:7px;font-size:9px;background:#145b75}
+
+/* ANA SAYFA KATEGORİ KARTLARI */
+.section-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.section-menu{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;min-height:88px;padding:14px;background:linear-gradient(145deg,#281943,#17102d);border:1px solid #674b91;border-radius:13px}
+.section-menu:hover{border-color:#b18aff;transform:translateY(-1px)}
+.section-menu strong{font-size:12px}
+.section-menu span{font-size:10px;font-weight:normal;color:#c8bce0;line-height:1.5}
+
+/* MAÇ DETAYI */
 .detail-screen{position:fixed;inset:0;z-index:60;background:#090611f7;display:none;overflow:auto}
 .detail-screen.open{display:block}
 .detail-wrap{max-width:1600px;margin:auto;padding:10px}
@@ -57,19 +66,37 @@ h2{font-size:14px;margin:2px 0 12px;padding-bottom:9px;border-bottom:1px solid #
 .market{background:#211735;border:1px solid #49316f;border-radius:8px;padding:9px;text-align:center}
 .market b{display:block;font-size:10px;color:#cdb4ff;margin-bottom:5px}
 .market strong{font-size:13px}
-.score-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:7px}
 .score-card{text-align:center;margin:0}
 .score-card strong{font-size:20px;display:block;margin:7px}
 .signal p,.special p{font-size:10px;color:#c8bce0;line-height:1.5}
 .source{border-top:1px solid #382750;padding:7px 0;font-size:10px;color:#c8bce0}
+
+/* KATEGORİLER TAM EKRAN */
 .screen-section:not(#featured){display:none}
 .screen-section.screen-open{display:block!important;position:fixed!important;inset:0!important;z-index:45!important;overflow:auto!important;width:auto!important;height:100dvh!important;margin:0!important;padding:65px 16px 25px!important;border-radius:0!important;background:radial-gradient(ellipse at top,#30205a,#140e29 48%,#080611)!important}
 .screen-back{display:none;position:fixed;top:0;left:0;right:0;z-index:50;padding:9px 14px;background:#090611f5;border-bottom:1px solid #62458c;align-items:center;gap:12px}
 .screen-back.open{display:flex}
 footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
-@media(max-width:900px){.groups{grid-template-columns:1fr}.detail-layout{grid-template-columns:1fr}.detail-right{grid-template-columns:1fr}}
-@media(max-width:650px){header{margin:9px;padding:15px}h1{font-size:19px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.market-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(orientation:landscape) and (max-height:600px){.detail-layout{grid-template-columns:minmax(230px,.75fr) minmax(0,2fr)}.detail-right{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:900px){
+ .groups{grid-template-columns:1fr}
+ .detail-layout{grid-template-columns:1fr}
+ .detail-right{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ header{margin:9px;padding:15px}
+ h1{font-size:19px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+ .market-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .section-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .section-menu{min-height:84px;padding:11px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .detail-layout{grid-template-columns:minmax(230px,.75fr) minmax(0,2fr)}
+ .detail-right{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -111,22 +138,42 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
   <div class="stat"><strong id="statSpecial">0</strong><span>Özel seri</span></div>
  </section>
 
- <nav class="nav-jumps">
-  <button onclick="goFeatured()">⭐ Öne Çıkan Maçlar</button>
-  <button onclick="showScreen('combined','Seri + Örüntü')">Seri + Örüntü</button>
-  <button onclick="showScreen('series','Sadece Seriler')">Sadece Seriler</button>
-  <button onclick="showScreen('patterns','Sadece Örüntüler')">Sadece Örüntüler</button>
-  <button onclick="showScreen('special','6+ Özel Seriler')">6+ Özel Seriler</button>
-  <button onclick="showScreen('half','İlk Yarı')">İlk Yarı</button>
-  <button onclick="showScreen('all','Tüm Maçlar')">Tüm Maçlar</button>
- </nav>
-
+ <!-- ÖNE ÇIKAN MAÇLAR -->
  <section class="system-predictions screen-section" id="featured">
   <h2>⭐ ÖNE ÇIKAN MAÇLAR (<span id="featuredCount">0</span>)</h2>
   <div id="featuredNote" class="note"></div>
   <div id="featuredGroups" class="groups"></div>
  </section>
 
+ <!-- KATEGORİ KARTLARI ANA SAYFADA GÖRÜNÜR -->
+ <section class="section-menu-grid" aria-label="Analiz kategorileri">
+  <button class="section-menu" onclick="showScreen('combined','Seri + Örüntü')">
+   <strong>🔥 Seri + Örüntü</strong>
+   <span>İki mekanizmanın birlikte sinyal verdiği maçlar</span>
+  </button>
+  <button class="section-menu" onclick="showScreen('series','Sadece Seriler')">
+   <strong>📈 Sadece Seriler</strong>
+   <span>Seri sinyali bulunan maçlar</span>
+  </button>
+  <button class="section-menu" onclick="showScreen('patterns','Sadece Örüntüler')">
+   <strong>🔁 Sadece Örüntüler</strong>
+   <span>Örüntü sinyali bulunan maçlar</span>
+  </button>
+  <button class="section-menu" onclick="showScreen('special','6+ Özel Seriler')">
+   <strong>🔥 6+ Özel Seriler</strong>
+   <span>Özel seri eşikleri bulunan maçlar</span>
+  </button>
+  <button class="section-menu" onclick="showScreen('half','İlk Yarı')">
+   <strong>⏱️ İlk Yarı</strong>
+   <span>İlk yarı sinyallerini incele</span>
+  </button>
+  <button class="section-menu" onclick="showScreen('all','Tüm Maçlar')">
+   <strong>⚽ Tüm Maçlar</strong>
+   <span>Bültendeki bütün maçları görüntüle</span>
+  </button>
+ </section>
+
+ <!-- KATEGORİ İÇERİKLERİ: KART TIKLANINCA TAM EKRAN -->
  <section class="category screen-section" id="combined">
   <h2>🔥 SERİ + ÖRÜNTÜ <span id="countCombined"></span></h2>
   <div id="combinedList"></div>
@@ -210,10 +257,23 @@ function signals(m){return getA(m)?.signals||[]}
 function specials(m){return getA(m)?.specialSeries||[]}
 function countSignals(m){return getA(m)?.signalCount??signals(m).length}
 function maxLen(m,k){return Math.max(0,...signals(m).filter(s=>s.kind===k).map(s=>Number(s.length)||0))}
+
+/* Bütün adaylar detay ekranında kullanılır. */
 function scoreCandidates(m){
- return (getA(m)?.scoreScenarios||[]).map(s=>s.finalScore).filter(Boolean);
+ return getA(m)?.scoreScenarios||[];
 }
-function scoreCandidate(m){return getA(m)?.scoreScenarios?.[0]||null}
+
+/* Listelerde yalnızca birinci sıradaki aday kullanılır. */
+function scoreCandidate(m){
+ return scoreCandidates(m)[0]||null;
+}
+
+/* İstenen gösterim: ilk yarı skoru / maç sonu skoru */
+function scorePair(s){
+ return s&&s.halfTimeScore&&s.finalScore
+  ?safe(s.halfTimeScore)+" / "+safe(s.finalScore)
+  :"Skor adayı yok";
+}
 
 function sortList(list){
  let mode=$("sort").value;
@@ -231,12 +291,14 @@ function sequenceHTML(seq){
  return Array.isArray(seq)&&seq.length?`<div class="sequence">${seq.map(v=>`<span>${safe(v)}</span>`).join("")}</div>`:"";
 }
 
+/* Kategori ve tüm maç listelerinde sadece ilk skor adayı */
 function matchCard(m){
- let candidates=scoreCandidates(m);
+ let top=scoreCandidate(m);
  return `<article class="match" onclick="openDetail('${safe(m.id)}')">
   <div class="meta">${safe(m.country||"")} · ${safe(m.league||"")} · ${dateText(m.date)}</div>
   <div class="teams">${safe(m.home||"Ev sahibi")} – ${safe(m.away||"Deplasman")}</div>
-  <div class="main-score">${candidates.length?candidates.map(safe).join(" / "):"Skor adayı yok"}</div>
+  <div class="main-score">${scorePair(top)}</div>
+  <div class="meta">İlk yarı / Maç sonu</div>
  </article>`;
 }
 
@@ -261,11 +323,13 @@ function showScreen(id,title){
  document.body.style.overflow="hidden";
  el.scrollTop=0;
 }
+
 function closeScreen(){
  document.querySelectorAll(".screen-section").forEach(x=>x.classList.remove("screen-open"));
  $("screenBack").classList.remove("open");
  document.body.style.overflow=$("detailScreen").classList.contains("open")?"hidden":"";
 }
+
 function toggleFinished(){
  showFinished=!showFinished;
  $("finishedBtn").textContent=showFinished?"🟢 Gelecek maçları göster":"🏁 Başlamış maçları göster";
@@ -286,14 +350,16 @@ function detailMarkets(a){
 function openDetail(id){
  let m=allMatches.find(x=>String(x.id)===String(id));
  if(!m)return;
+
  let a=getA(m)||{},ss=a.scoreScenarios||[],sigs=a.signals||[],sp=a.specialSeries||[];
  $("detailTitle").textContent=`${m.home||""} – ${m.away||""}`;
 
+ /* Detayda bütün skor adayları korunur. */
  let scoreHTML=ss.length?`<div class="score-grid">
   ${ss.map((s,i)=>`<div class="score-card">
    <span class="pill green">Kural adayı #${i+1}</span>
-   <strong>${safe(s.finalScore)}</strong>
-   <div class="meta">İY ${safe(s.halfTimeScore)}<br>Kural desteği: ${safe(s.ruleSupport??0)}</div>
+   <strong>${scorePair(s)}</strong>
+   <div class="meta">İlk yarı / Maç sonu<br>Kural desteği: ${safe(s.ruleSupport??0)}</div>
   </div>`).join("")}
  </div>`:`<div class="empty">Skor adayı üretilemedi.</div>`;
 
@@ -327,7 +393,7 @@ function openDetail(id){
   </div>
   <div class="detail-right">
    <section class="panel" style="grid-column:1/-1">
-    <h3>Senin mekanizmalarınla skor adayları</h3>
+    <h3>Senin mekanizmalarınla skor adayları (${ss.length})</h3>
     <p class="meta">${safe(a.scenarioAnalysis?.reason||"Sadece seri/örüntü oy desteği.")}</p>
     ${scoreHTML}
    </section>
@@ -397,11 +463,12 @@ function renderFeatured(){
   <h3>${safe(g.title)}</h3>
   ${g.matches.map(m=>{
    let orig=allMatches.find(x=>String(x.id)===String(m.id))||m;
-   let candidates=scoreCandidates(orig);
+   let top=scoreCandidate(orig);
    return `<article class="pick" onclick="openDetail('${safe(m.id)}')">
     <div class="meta">${safe(m.league||"")} · ${dateText(m.date)}</div>
     <div class="teams">${safe(m.home)} – ${safe(m.away)}</div>
-    <div class="main-score">${candidates.length?candidates.map(safe).join(" / "):safe(m.featuredScore||"Skor adayı yok")}</div>
+    <div class="main-score">${scorePair(top)}</div>
+    <div class="meta">İlk yarı / Maç sonu</div>
    </article>`;
   }).join("")}
  </div>`).join(""):'<div class="empty">Bu filtrede öne çıkan maç bulunamadı.</div>';
