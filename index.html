@@ -248,7 +248,8 @@ function sortList(list){
  });
 }
 function sequenceHTML(seq){
- return Array.isArray(seq)&&seq.length?`<div class="sequence">${seq.map(v=>`<span>${safe(v)}</span>`).join("")}</div>`:"";
+ return Array.isArray(seq)&&seq.length?
+  `<div class="sequence">${seq.map(v=>`<span>${safe(v)}</span>`).join("")}</div>`:"";
 }
 function matchCard(m){
  let top=scoreCandidate(m);
@@ -274,11 +275,13 @@ function detailMarkets(a){
  let e=a?.expectations||{};
  let keys=["İY","İY EV","İY DEP","MS","MS EV","MS DEP"];
  const valid=v=>v==="TEK"||v==="ÇİFT";
- const coherent=(t,h,d)=>valid(t)&&valid(h)&&valid(d)&&t===((h===d)?"ÇİFT":"TEK");
- let ok=coherent(e["İY"],e["İY EV"],e["İY DEP"])&&coherent(e["MS"],e["MS EV"],e["MS DEP"]);
  return `<div class="market-grid">
-  ${keys.map(k=>`<div class="market"><b>${k}</b><strong>${safe(ok?e[k]||"-":"Kontrol gerekli")}</strong></div>`).join("")}
- </div>${ok?"":'<p class="meta">Altı pazar arasında matematiksel tutarsızlık bulunduğu için tahminler gizlendi.</p>'}`;
+  ${keys.map(k=>{
+   const value=e[k]||"DEĞİŞKEN";
+   const label=valid(value)?value:"DEĞİŞKEN";
+   return `<div class="market"><b>${k}</b><strong>${safe(label)}</strong></div>`;
+  }).join("")}
+ </div><p class="meta">Altı pazarın beklentileri birbirinden bağımsız hesaplanır. Bir pazarın sonucu diğer pazarları geçersiz kılmaz. DEĞİŞKEN, yeterli seri veya örüntü desteği bulunmadığını gösterir.</p>`;
 }
 function consistencyPanel(a){
  let c=a.consistencySummary||{};
@@ -347,7 +350,7 @@ function openDetail(id){
     <div class="meta">${safe(m.country||"")} · ${safe(m.league||"")} · ${dateText(m.date)}</div>
     <div class="teams" style="font-size:21px;text-align:center;margin:22px 0">${safe(m.home)}<br>VS<br>${safe(m.away)}</div>
     ${matchIndicators(m)}
-    <h3>Altı pazarın tutarlı skor karşılığı</h3>
+    <h3>Altı pazarın bağımsız beklentileri</h3>
     ${detailMarkets(a)}
    </section>
    ${consistencyPanel(a)}
