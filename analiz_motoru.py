@@ -5,7 +5,6 @@ from datetime import datetime, timezone, timedelta
 
 SOURCE = Path("bulten.json")
 OUTPUT = Path("analiz.json")
-
 MIN_STREAK = 4
 PATTERN_LENGTH = 4
 SPECIAL_STREAK = 6
@@ -14,68 +13,71 @@ RECENT_FORM_LIMIT = 12
 MAX_SCORE_GOALS = 6
 SYSTEM_PREDICTION_GROUPS = 3
 SYSTEM_PICKS_PER_GROUP = 3
+MARKETS = ("İY", "İY EV", "İY DEP", "MS", "MS EV", "MS DEP")
 
-# ============================================================
-# TEMEL VERI ISLEMLERI
-# ============================================================
 
-def score(value):
+def parse_score(value):
     if value is None or value == "":
         return None
-    found = re.search(r"(\d+)\s*[-:]\s*(\d+)", str(value))
-    if not found:
-        return None
-    return int(found.group(1)), int(found.group(2))
+    m = re.search(r"(\d+)\s*[-:]\s*(\d+)", str(value))
+    return (int(m.group(1)), int(m.group(2))) if m else None
 
 
 def parity(value):
-    if value is None:
-        return None
     return "ÇİFT" if value % 2 == 0 else "TEK"
 
 
 def ordered(history):
-    # bulten_cek.py geçmiş maçları en yeniden eskiye sıralayarak ekliyor.
+    # Kaynak dosya geçmiş maçları en yeniden eskiye sıralar.
     return list(reversed(history or []))
 
 
-def total_values(history, field):
-    values = []
+def values_from(history, field, mode="total"):
+    out = []
     for item in ordered(history):
-        result = score(item.get(field))
-        if result is not None:
-            values.append(parity(sum(result)))
-    return values
+        result = parse_score(item.get(field))
+        if result is None:
+            continue
+        if mode == "total":
+            out.append(parity(sum(result)))
+        elif mode == "home":
+            out.append(parity(result[0]))
+        elif mode == "away":
+            out.append(parity(result[1]))
+    return out
 
 
 def own_values(history, field):
-    values = []
+    out = []
     for item in ordered(history):
         value = item.get(field)
-        if value is not None:
-            try:
-                values.append(parity(int(value)))
-            except (ValueError, TypeError):
-                pass
-    return values
+        try:
+            if value is not None:
+                out.append(parity(int(value)))
+        except (ValueError, TypeError):
+            pass
+    return out
 
 
-def side_values(history, field, side):
-    values = []
+def venue_values(history, team_name, venue, field):
+    out = []
     for item in ordered(history):
-        result = score(item.get(field))
-        if result is not None:
-            values.append(parity(result[0] if side == "home" else result[1]))
-    return values
+        if venue == "home" and item.get("home") != team_name:
+            continue
+        if venue == "away" and item.get("away") != team_name:
+            continue
+        try:
+            value = item.get(field)
+            if value is not None:
+                out.append(parity(int(value)))
+        except (ValueError, TypeError):
+            pass
+    return out
 
 
 def sequence_text(values):
-    return " - ".join(str(value) for value in values)
+    return " - ".join(values)
 
-
-# ============================================================
-# SERI VE ORUNTU MEKANIZMALARI
-# ============================================================
 
 def streak(values):
     if not values:
@@ -89,7 +91,7 @@ def streak(values):
     if length < MIN_STREAK:
         return None
     return {
-        "type": "SERİ", "length": length, "last": last,
+        "length": length, "last": last,
         "expected": "ÇİFT" if last == "TEK" else "TEK",
         "sequence": values[-min(length, MAX_SEQUENCE_DISPLAY):]
     }
@@ -101,8 +103,8 @@ def periodic_suffix_length(values, period):
     template = values[-period:]
     length = 0
     for offset in range(1, len(values) + 1):
-        template_index = (period - (offset % period)) % period
-        if values[-offset] != template[template_index]:
+        idx = (period - (offset % period)) % period
+        if values[-offset] != template[idx]:
             break
         length += 1
     return length
@@ -111,62 +113,58 @@ def periodic_suffix_length(values, period):
 def alternating(values):
     if len(values) < PATTERN_LENGTH:
         return None
-    last = values[-PATTERN_LENGTH:]
-    if not all(last[i] != last[i - 1] for i in range(1, len(last))):
+    tail = values[-PATTERN_LENGTH:]
+    if not all(tail[i] != tail[i - 1] for i in range(1, len(tail))):
         return None
     length = periodic_suffix_length(values, 2)
     return {
-        "type": "ÖRÜNTÜ", "pattern": "DÖNÜŞÜMLÜ", "length": length,
+        "pattern": "DÖNÜŞÜMLÜ", "length": length,
         "sequence": values[-min(length, MAX_SEQUENCE_DISPLAY):],
-        # Mevcut mekanizmadaki bozulma senaryosu korunmuştur.
-        "expected": last[-1]
+        "expected": tail[-1]
     }
 
 
 def paired(values):
     if len(values) < PATTERN_LENGTH:
         return None
-    last = values[-PATTERN_LENGTH:]
-    valid = last[0] == last[1] and last[2] == last[3] and last[0] != last[2]
-    if not valid:
+    tail = values[-PATTERN_LENGTH:]
+    if not (tail[0] == tail[1] and tail[2] == tail[3] and tail[0] != tail[2]):
         return None
     length = periodic_suffix_length(values, 4)
     return {
-        "type": "ÖRÜNTÜ", "pattern": "İKİLİ BLOK", "length": length,
+        "pattern": "İKİLİ BLOK", "length": length,
         "sequence": values[-min(length, MAX_SEQUENCE_DISPLAY):],
-        "expected": last[-1]
+        "expected": tail[-1]
     }
 
 
 def add_streak(signals, rule_id, label, values):
     result = streak(values)
-    if not result:
-        return
-    signals.append({
-        "ruleId": rule_id, "rule": label, "kind": "SERİ",
-        "length": result["length"], "last": result["last"],
-        "sequence": result["sequence"], "expected": result["expected"],
-        "explanation": (
-            f"Son {result['length']} maçta aralıksız {result['last']} oluştu. "
-            f"Serinin bozulma senaryosu {result['expected']}."
-        )
-    })
+    if result:
+        signals.append({
+            "ruleId": rule_id, "rule": label, "kind": "SERİ",
+            "length": result["length"], "last": result["last"],
+            "sequence": result["sequence"], "expected": result["expected"],
+            "explanation": (
+                f"Son {result['length']} maçta aralıksız {result['last']} oluştu. "
+                f"Serinin kırılma senaryosu {result['expected']}."
+            )
+        })
 
 
 def add_pattern(signals, rule_id, label, values, pair=False):
     result = paired(values) if pair else alternating(values)
-    if not result:
-        return
-    signals.append({
-        "ruleId": rule_id, "rule": label, "kind": "ÖRÜNTÜ",
-        "length": result["length"], "pattern": result["pattern"],
-        "sequence": result["sequence"], "expected": result["expected"],
-        "explanation": (
-            f"{result['length']} maçtır devam eden {result['pattern'].lower()} "
-            f"örüntüsü: {sequence_text(result['sequence'])}. "
-            f"Bozulma senaryosu {result['expected']}."
-        )
-    })
+    if result:
+        signals.append({
+            "ruleId": rule_id, "rule": label, "kind": "ÖRÜNTÜ",
+            "length": result["length"], "pattern": result["pattern"],
+            "sequence": result["sequence"], "expected": result["expected"],
+            "explanation": (
+                f"{result['length']} maçtır devam eden {result['pattern'].lower()} "
+                f"örüntüsü: {sequence_text(result['sequence'])}. "
+                f"Mevcut kuralın sonraki değer beklentisi {result['expected']}."
+            )
+        })
 
 
 def add_analysis(signals, rule_id, label, values):
@@ -174,15 +172,10 @@ def add_analysis(signals, rule_id, label, values):
     add_pattern(signals, rule_id, label, values)
 
 
-# ============================================================
-# 6+ OZEL SERILER (KARAR MEKANIZMASINDAN BAGIMSIZ)
-# ============================================================
-
 def special_run(history, kind):
     run = 0
-    # Kaynak history listesi en yeniden eskiye sıralıdır; özel seri son maçtan geriye sayılır.
-    for item in (history or []):
-        result = score(item.get("finalScore"))
+    for item in (history or []):  # en yeni maçtan geriye doğru
+        result = parse_score(item.get("finalScore"))
         if result is None:
             break
         home, away = result
@@ -202,27 +195,16 @@ def special_run(history, kind):
 
 
 def collect_special_series(home_history, away_history):
-    special = []
+    result = []
     for side, history in (("EV", home_history), ("DEP", away_history)):
         for kind in ("KG YOK", "MS 0", "2-3 GOL YOK"):
             length = special_run(history, kind)
             if length >= SPECIAL_STREAK:
-                special.append({
+                result.append({
                     "side": side, "name": kind, "length": length,
                     "explanation": f"{side} takımının son {length} maçında {kind} koşulu gerçekleşti."
                 })
-    return special
-
-
-# ============================================================
-# MAC DURUMU VE TARIH
-# ============================================================
-
-def is_finished(match):
-    code = str(match.get("statusCode") or "").strip().lower()
-    status = str(match.get("status") or "").strip().lower()
-    finished = {"final", "finished", "after_extra_time", "after_penalties", "ft", "aet", "pen", "completed"}
-    return code in finished or status in finished
+    return result
 
 
 def parse_date(value):
@@ -234,20 +216,23 @@ def parse_date(value):
         return None
 
 
+def is_finished(match):
+    code = str(match.get("statusCode") or "").strip().lower()
+    status = str(match.get("status") or "").strip().lower()
+    finished = {"final", "finished", "after_extra_time", "after_penalties", "ft", "aet", "pen", "completed"}
+    return code in finished or status in finished
+
+
 def is_upcoming(match, now):
     if is_finished(match):
         return False
-    match_date = parse_date(match.get("date"))
-    if match_date is None:
+    dt = parse_date(match.get("date"))
+    if dt is None:
         return False
-    if match_date.tzinfo is None:
-        match_date = match_date.replace(tzinfo=timezone.utc)
-    return match_date >= now
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt >= now
 
-
-# ============================================================
-# ALTI PAZARIN TEK/CIFT BEKLENTISI
-# ============================================================
 
 def prediction_for_values(values):
     run = streak(values)
@@ -256,9 +241,7 @@ def prediction_for_values(values):
             "expected": run["expected"], "kind": "SERİ", "length": run["length"],
             "last": run["last"], "sequence": run["sequence"], "weight": run["length"]
         }
-    pattern = alternating(values)
-    if pattern is None:
-        pattern = paired(values)
+    pattern = alternating(values) or paired(values)
     if pattern:
         return {
             "expected": pattern["expected"], "kind": "ÖRÜNTÜ", "length": pattern["length"],
@@ -266,22 +249,6 @@ def prediction_for_values(values):
             "pattern": pattern["pattern"], "weight": pattern["length"]
         }
     return None
-
-
-def venue_own_values(history, team_name, venue, field):
-    values = []
-    for item in ordered(history):
-        if venue == "home" and item.get("home") != team_name:
-            continue
-        if venue == "away" and item.get("away") != team_name:
-            continue
-        value = item.get(field)
-        if value is not None:
-            try:
-                values.append(parity(int(value)))
-            except (ValueError, TypeError):
-                pass
-    return values
 
 
 def source_observation(source_name, values, group):
@@ -299,11 +266,11 @@ def source_observation(source_name, values, group):
         if prediction["kind"] == "SERİ":
             summary = f"Son {length} maçta {prediction['last']} aralıksız oluştu. Serinin kırılma senaryosu {expected}."
         else:
-            summary = f"{length} maçtır süren {prediction['pattern'].lower()} örüntüsünün bozulma senaryosu {expected}."
+            summary = f"{length} maçtır süren {prediction['pattern'].lower()} örüntüsü. Kural çıktısı {expected}."
         weight = prediction["weight"]
     else:
         expected, weight, length = None, 0, 0
-        summary = f"Son {len(recent)} maçta {odd_count} TEK, {even_count} ÇİFT sonuç var; yeterli seri veya örüntü yok."
+        summary = f"Son {len(recent)} maçta {odd_count} TEK, {even_count} ÇİFT; yeterli seri veya örüntü yok."
     return {
         "source": source_name, "group": group, "sampleCount": len(recent),
         "totalSampleCount": len(values), "oddCount": odd_count, "evenCount": even_count,
@@ -313,74 +280,62 @@ def source_observation(source_name, values, group):
     }
 
 
-def build_expectations(home_history, away_history, ref_history, home_team_name, away_team_name):
+def build_expectations(home_history, away_history, ref_history, home_name, away_name):
     markets = {
         "İY": [
-            ("EV TAKIMIN MAÇLARINDA TOPLAM İY GOL", "EV TAKIMI", total_values(home_history, "halfTimeScore")),
-            ("DEP TAKIMIN MAÇLARINDA TOPLAM İY GOL", "DEP TAKIMI", total_values(away_history, "halfTimeScore")),
-            ("HAKEMİN MAÇLARINDA TOPLAM İY GOL", "HAKEM", total_values(ref_history, "halfTimeScore"))
-        ],
+            ("EV TAKIMIN MAÇLARINDA TOPLAM İY GOL", "EV TAKIMI", values_from(home_history, "halfTimeScore", "total")),
+            ("DEP TAKIMIN MAÇLARINDA TOPLAM İY GOL", "DEP TAKIMI", values_from(away_history, "halfTimeScore", "total")),
+            ("HAKEMİN MAÇLARINDA TOPLAM İY GOL", "HAKEM", values_from(ref_history, "halfTimeScore", "total"))],
         "İY EV": [
-            ("EV TAKIMIN MAÇLARINDA EV SAHİBİ İY GOLLERİ", "EV TAKIMI", side_values(home_history, "halfTimeScore", "home")),
-            ("EV TAKIMIN KENDİ SAHASINDA ATTIĞI İY GOLLER", "EV TAKIMI", venue_own_values(home_history, home_team_name, "home", "teamGoalsHT")),
-            ("DEP TAKIMIN MAÇLARINDA EV SAHİBİ İY GOLLERİ", "DEP TAKIMI", side_values(away_history, "halfTimeScore", "home")),
-            ("DEP TAKIMIN DEPLASMANDA YEDİĞİ İY GOLLER", "DEP TAKIMI", venue_own_values(away_history, away_team_name, "away", "opponentGoalsHT")),
-            ("HAKEMİN MAÇLARINDA EV SAHİBİ İY GOLLERİ", "HAKEM", side_values(ref_history, "halfTimeScore", "home"))
-        ],
+            ("EV TAKIMIN MAÇLARINDA EV SAHİBİ İY GOLLERİ", "EV TAKIMI", values_from(home_history, "halfTimeScore", "home")),
+            ("EV TAKIMIN KENDİ SAHASINDA ATTIĞI İY GOLLER", "EV TAKIMI", venue_values(home_history, home_name, "home", "teamGoalsHT")),
+            ("DEP TAKIMIN MAÇLARINDA EV SAHİBİ İY GOLLERİ", "DEP TAKIMI", values_from(away_history, "halfTimeScore", "home")),
+            ("DEP TAKIMIN DEPLASMANDA YEDİĞİ İY GOLLER", "DEP TAKIMI", venue_values(away_history, away_name, "away", "opponentGoalsHT")),
+            ("HAKEMİN MAÇLARINDA EV SAHİBİ İY GOLLERİ", "HAKEM", values_from(ref_history, "halfTimeScore", "home"))],
         "İY DEP": [
-            ("EV TAKIMIN MAÇLARINDA DEPLASMAN İY GOLLERİ", "EV TAKIMI", side_values(home_history, "halfTimeScore", "away")),
-            ("EV TAKIMIN KENDİ SAHASINDA YEDİĞİ İY GOLLER", "EV TAKIMI", venue_own_values(home_history, home_team_name, "home", "opponentGoalsHT")),
-            ("DEP TAKIMIN MAÇLARINDA DEPLASMAN İY GOLLERİ", "DEP TAKIMI", side_values(away_history, "halfTimeScore", "away")),
-            ("DEP TAKIMIN DEPLASMANDA ATTIĞI İY GOLLER", "DEP TAKIMI", venue_own_values(away_history, away_team_name, "away", "teamGoalsHT")),
-            ("HAKEMİN MAÇLARINDA DEPLASMAN İY GOLLERİ", "HAKEM", side_values(ref_history, "halfTimeScore", "away"))
-        ],
+            ("EV TAKIMIN MAÇLARINDA DEPLASMAN İY GOLLERİ", "EV TAKIMI", values_from(home_history, "halfTimeScore", "away")),
+            ("EV TAKIMIN KENDİ SAHASINDA YEDİĞİ İY GOLLER", "EV TAKIMI", venue_values(home_history, home_name, "home", "opponentGoalsHT")),
+            ("DEP TAKIMIN MAÇLARINDA DEPLASMAN İY GOLLERİ", "DEP TAKIMI", values_from(away_history, "halfTimeScore", "away")),
+            ("DEP TAKIMIN DEPLASMANDA ATTIĞI İY GOLLER", "DEP TAKIMI", venue_values(away_history, away_name, "away", "teamGoalsHT")),
+            ("HAKEMİN MAÇLARINDA DEPLASMAN İY GOLLERİ", "HAKEM", values_from(ref_history, "halfTimeScore", "away"))],
         "MS": [
-            ("EV TAKIMIN MAÇLARINDA TOPLAM MS GOL", "EV TAKIMI", total_values(home_history, "finalScore")),
-            ("DEP TAKIMIN MAÇLARINDA TOPLAM MS GOL", "DEP TAKIMI", total_values(away_history, "finalScore")),
-            ("HAKEMİN MAÇLARINDA TOPLAM MS GOL", "HAKEM", total_values(ref_history, "finalScore"))
-        ],
+            ("EV TAKIMIN MAÇLARINDA TOPLAM MS GOL", "EV TAKIMI", values_from(home_history, "finalScore", "total")),
+            ("DEP TAKIMIN MAÇLARINDA TOPLAM MS GOL", "DEP TAKIMI", values_from(away_history, "finalScore", "total")),
+            ("HAKEMİN MAÇLARINDA TOPLAM MS GOL", "HAKEM", values_from(ref_history, "finalScore", "total"))],
         "MS EV": [
-            ("EV TAKIMIN MAÇLARINDA EV SAHİBİ MS GOLLERİ", "EV TAKIMI", side_values(home_history, "finalScore", "home")),
-            ("EV TAKIMIN KENDİ SAHASINDA ATTIĞI MS GOLLER", "EV TAKIMI", venue_own_values(home_history, home_team_name, "home", "teamGoalsFT")),
-            ("DEP TAKIMIN MAÇLARINDA EV SAHİBİ MS GOLLERİ", "DEP TAKIMI", side_values(away_history, "finalScore", "home")),
-            ("DEP TAKIMIN DEPLASMANDA YEDİĞİ MS GOLLER", "DEP TAKIMI", venue_own_values(away_history, away_team_name, "away", "opponentGoalsFT")),
-            ("HAKEMİN MAÇLARINDA EV SAHİBİ MS GOLLERİ", "HAKEM", side_values(ref_history, "finalScore", "home"))
-        ],
+            ("EV TAKIMIN MAÇLARINDA EV SAHİBİ MS GOLLERİ", "EV TAKIMI", values_from(home_history, "finalScore", "home")),
+            ("EV TAKIMIN KENDİ SAHASINDA ATTIĞI MS GOLLER", "EV TAKIMI", venue_values(home_history, home_name, "home", "teamGoalsFT")),
+            ("DEP TAKIMIN MAÇLARINDA EV SAHİBİ MS GOLLERİ", "DEP TAKIMI", values_from(away_history, "finalScore", "home")),
+            ("DEP TAKIMIN DEPLASMANDA YEDİĞİ MS GOLLER", "DEP TAKIMI", venue_values(away_history, away_name, "away", "opponentGoalsFT")),
+            ("HAKEMİN MAÇLARINDA EV SAHİBİ MS GOLLERİ", "HAKEM", values_from(ref_history, "finalScore", "home"))],
         "MS DEP": [
-            ("EV TAKIMIN MAÇLARINDA DEPLASMAN MS GOLLERİ", "EV TAKIMI", side_values(home_history, "finalScore", "away")),
-            ("EV TAKIMIN KENDİ SAHASINDA YEDİĞİ MS GOLLER", "EV TAKIMI", venue_own_values(home_history, home_team_name, "home", "opponentGoalsFT")),
-            ("DEP TAKIMIN MAÇLARINDA DEPLASMAN MS GOLLERİ", "DEP TAKIMI", side_values(away_history, "finalScore", "away")),
-            ("DEP TAKIMIN DEPLASMANDA ATTIĞI MS GOLLER", "DEP TAKIMI", venue_own_values(away_history, away_team_name, "away", "teamGoalsFT")),
-            ("HAKEMİN MAÇLARINDA DEPLASMAN MS GOLLERİ", "HAKEM", side_values(ref_history, "finalScore", "away"))
-        ]
+            ("EV TAKIMIN MAÇLARINDA DEPLASMAN MS GOLLERİ", "EV TAKIMI", values_from(home_history, "finalScore", "away")),
+            ("EV TAKIMIN KENDİ SAHASINDA YEDİĞİ MS GOLLER", "EV TAKIMI", venue_values(home_history, home_name, "home", "opponentGoalsFT")),
+            ("DEP TAKIMIN MAÇLARINDA DEPLASMAN MS GOLLERİ", "DEP TAKIMI", values_from(away_history, "finalScore", "away")),
+            ("DEP TAKIMIN DEPLASMANDA ATTIĞI MS GOLLER", "DEP TAKIMI", venue_values(away_history, away_name, "away", "teamGoalsFT")),
+            ("HAKEMİN MAÇLARINDA DEPLASMAN MS GOLLERİ", "HAKEM", values_from(ref_history, "finalScore", "away"))]
     }
     expectations, details = {}, {}
     for market, sources in markets.items():
-        group_votes = {name: {"TEK": 0, "ÇİFT": 0} for name in ("EV TAKIMI", "DEP TAKIMI", "HAKEM")}
+        group_votes = {g: {"TEK": 0, "ÇİFT": 0} for g in ("EV TAKIMI", "DEP TAKIMI", "HAKEM")}
         source_details = []
-        for source_name, group, values in sources:
-            observation = source_observation(source_name, values, group)
-            source_details.append(observation)
-            expected, weight = observation["expected"], observation["weight"]
-            if expected and weight > group_votes[group][expected]:
-                group_votes[group][expected] = weight
-        votes = {"TEK": 0, "ÇİFT": 0}
-        for group_vote in group_votes.values():
-            votes["TEK"] += group_vote["TEK"]
-            votes["ÇİFT"] += group_vote["ÇİFT"]
-        if votes["TEK"] > votes["ÇİFT"]:
-            decision = "TEK"
-        elif votes["ÇİFT"] > votes["TEK"]:
-            decision = "ÇİFT"
-        else:
-            decision = "DEĞİŞKEN"
-        support_count = 0
-        if decision != "DEĞİŞKEN":
-            opposite = "ÇİFT" if decision == "TEK" else "TEK"
-            support_count = sum(
-                1 for group_vote in group_votes.values()
-                if group_vote[decision] > group_vote[opposite] and group_vote[decision] > 0
-            )
+        for source_name, group, vals in sources:
+            obs = source_observation(source_name, vals, group)
+            source_details.append(obs)
+            if obs["expected"]:
+                group_votes[group][obs["expected"]] = max(
+                    group_votes[group][obs["expected"]], obs["weight"]
+                )
+        votes = {
+            parity_name: sum(gv[parity_name] for gv in group_votes.values())
+            for parity_name in ("TEK", "ÇİFT")
+        }
+        decision = "TEK" if votes["TEK"] > votes["ÇİFT"] else (
+            "ÇİFT" if votes["ÇİFT"] > votes["TEK"] else "DEĞİŞKEN")
+        support_count = sum(
+            1 for gv in group_votes.values()
+            if decision in ("TEK", "ÇİFT") and gv[decision] > gv["ÇİFT" if decision == "TEK" else "TEK"] and gv[decision] > 0
+        )
         expectations[market] = decision
         details[market] = {
             "decision": decision, "votes": votes, "groupVotes": group_votes,
@@ -390,53 +345,76 @@ def build_expectations(home_history, away_history, ref_history, home_team_name, 
     return expectations, details
 
 
-# ============================================================
-# SADECE PARITEYLE UYUMLU SKOR KOMBİNASYONLARI
-# ============================================================
-
-def score_markets(ht_home, ht_away, ft_home, ft_away):
+def score_market_parities(ht_home, ht_away, ft_home, ft_away):
     return {
-        "İY": ht_home + ht_away, "İY EV": ht_home, "İY DEP": ht_away,
-        "MS": ft_home + ft_away, "MS EV": ft_home, "MS DEP": ft_away
+        "İY": parity(ht_home + ht_away), "İY EV": parity(ht_home),
+        "İY DEP": parity(ht_away), "MS": parity(ft_home + ft_away),
+        "MS EV": parity(ft_home), "MS DEP": parity(ft_away)
     }
 
 
-def generate_score_scenarios(expectations):
-    fixed = {market: value for market, value in expectations.items() if value in ("TEK", "ÇİFT")}
-    if not fixed:
-        return [], {"available": False, "compatibleCount": 0,
-                     "reason": "Altı pazarda da kesin TEK/ÇİFT kararı yok; skor senaryosu üretilmedi."}
-    scenarios = []
-    # Bu aralık yalnızca olası parite kombinasyonlarını listelemek içindir;
-    # skor olasılığı, gol beklentisi veya sıralama hesabı yapılmaz.
-    for ht_home in range(MAX_SCORE_GOALS + 1):
-        for ht_away in range(MAX_SCORE_GOALS + 1):
-            for ft_home in range(ht_home, MAX_SCORE_GOALS + 1):
-                for ft_away in range(ht_away, MAX_SCORE_GOALS + 1):
-                    values = score_markets(ht_home, ht_away, ft_home, ft_away)
-                    if any(parity(values[market]) != expected for market, expected in fixed.items()):
-                        continue
-                    scenarios.append({
-                        "halfTimeScore": f"{ht_home}-{ht_away}",
-                        "finalScore": f"{ft_home}-{ft_away}",
-                        "source": "PARİTE UYUMLU KOMBİNASYON",
-                        "matchedMarkets": len(fixed),
-                        "checkedMarkets": list(fixed.keys())
+def build_score_candidates(details):
+    """
+    Her skor adayı altı pazarın tamamıyla matematiksel olarak tutarlıdır.
+    Sıralama sadece mevcut seri/örüntü kural oylarının toplam desteğiyle yapılır.
+    Gol ortalaması, favori, oran, form, Poisson veya takım gücü kullanılmaz.
+    """
+    ranked = []
+    for hth in range(MAX_SCORE_GOALS + 1):
+        for hta in range(MAX_SCORE_GOALS + 1):
+            for fth in range(hth, MAX_SCORE_GOALS + 1):
+                for fta in range(hta, MAX_SCORE_GOALS + 1):
+                    p = score_market_parities(hth, hta, fth, fta)
+                    total_vote = 0
+                    supported = 0
+                    group_support = 0
+                    for market in MARKETS:
+                        detail = details.get(market) or {}
+                        votes = detail.get("votes") or {}
+                        chosen = p[market]
+                        weight = int(votes.get(chosen) or 0)
+                        total_vote += weight
+                        supported += int(weight > 0)
+                        groups = detail.get("groupVotes") or {}
+                        opposite = "ÇİFT" if chosen == "TEK" else "TEK"
+                        group_support += sum(
+                            1 for g in groups.values()
+                            if int(g.get(chosen) or 0) > int(g.get(opposite) or 0)
+                            and int(g.get(chosen) or 0) > 0
+                        )
+                    ranked.append({
+                        "halfTimeScore": f"{hth}-{hta}",
+                        "finalScore": f"{fth}-{fta}",
+                        "parities": p, "ruleSupport": total_vote,
+                        "supportedMarkets": supported, "groupSupport": group_support
                     })
-    return scenarios, {
-        "available": bool(scenarios), "compatibleCount": len(scenarios),
-        "fixedMarketCount": len(fixed), "maximumGoalsPerTeam": MAX_SCORE_GOALS,
+    ranked.sort(
+        key=lambda x: (x["ruleSupport"], x["supportedMarkets"], x["groupSupport"]),
+        reverse=True
+    )
+    best = ranked[0]
+    best_key = (best["ruleSupport"], best["supportedMarkets"], best["groupSupport"])
+    tied = [x for x in ranked if (
+        x["ruleSupport"], x["supportedMarkets"], x["groupSupport"]
+    ) == best_key]
+    # Eşit destekli skorlar arasından yalnızca birkaç örnek gösterilir.
+    scenarios = [{
+        "halfTimeScore": x["halfTimeScore"], "finalScore": x["finalScore"],
+        "parities": x["parities"], "ruleSupport": x["ruleSupport"],
+        "matchedMarkets": x["supportedMarkets"], "checkedMarkets": list(MARKETS)
+    } for x in tied[:6]]
+    return best["parities"], scenarios, {
+        "available": True, "compatibleCount": len(ranked),
+        "topTieCount": len(scenarios), "fixedMarketCount": 6,
+        "maximumGoalsPerTeam": MAX_SCORE_GOALS,
+        "ruleScore": best["ruleSupport"],
+        "supportedMarkets": best["supportedMarkets"],
         "reason": (
-            "Listelenenler kesin TEK/ÇİFT kararlarıyla uyumlu skor kombinasyonlarıdır; "
-            "olasılık tahmini veya sıralaması değildir. Aralık 0-6 gol ile sınırlıdır."
-            if scenarios else "Belirlenen altı pazar kararlarıyla 0-6 gol aralığında uyumlu skor bulunamadı."
+            "Skorlar, altı pazarın matematiksel tutarlılığı korunarak yalnızca seri/örüntü "
+            "kural oylarının desteğine göre sıralandı. Bu bir yüzde veya garanti değildir."
         )
     }
 
-
-# ============================================================
-# KURAL TARAMASI
-# ============================================================
 
 def analyze_match(match):
     home_history = match.get("homeMatches") or []
@@ -444,39 +422,45 @@ def analyze_match(match):
     ref_history = match.get("refMatches") or []
     signals = []
 
-    # A1-A3: ilk yarı takım geçmişi
     for side, history in (("EV", home_history), ("DEP", away_history)):
-        add_pattern(signals, f"A1_{side}", f"İY TOPLAM ÖRÜNTÜ ({side})", total_values(history, "halfTimeScore"))
+        add_pattern(signals, f"A1_{side}", f"İY TOPLAM ÖRÜNTÜ ({side})",
+                    values_from(history, "halfTimeScore", "total"))
     for side, history in (("EV", home_history), ("DEP", away_history)):
-        add_analysis(signals, f"A2_{side}", f"İY TAKIM GOLÜ ({side})", own_values(history, "teamGoalsHT"))
+        add_analysis(signals, f"A2_{side}", f"İY TAKIM GOLÜ ({side})",
+                     own_values(history, "teamGoalsHT"))
     for side, history in (("EV", home_history), ("DEP", away_history)):
-        add_streak(signals, f"A3_{side}", f"İY TOPLAM SERİ ({side})", total_values(history, "halfTimeScore"))
+        add_streak(signals, f"A3_{side}", f"İY TOPLAM SERİ ({side})",
+                   values_from(history, "halfTimeScore", "total"))
 
-    # B1-B2: maç sonu takım geçmişi
     for side, history in (("EV", home_history), ("DEP", away_history)):
-        add_pattern(signals, f"B1_{side}", f"MS TOPLAM ÖRÜNTÜ ({side})", total_values(history, "finalScore"))
+        add_pattern(signals, f"B1_{side}", f"MS TOPLAM ÖRÜNTÜ ({side})",
+                    values_from(history, "finalScore", "total"))
     for side, history in (("EV", home_history), ("DEP", away_history)):
-        add_analysis(signals, f"B2_{side}", f"MS TAKIM GOLÜ ({side})", own_values(history, "teamGoalsFT"))
+        add_analysis(signals, f"B2_{side}", f"MS TAKIM GOLÜ ({side})",
+                     own_values(history, "teamGoalsFT"))
 
-    # C1-C7: hakem geçmişi
-    ref_ht = total_values(ref_history, "halfTimeScore")
-    ref_ft = total_values(ref_history, "finalScore")
+    ref_ht = values_from(ref_history, "halfTimeScore", "total")
+    ref_ft = values_from(ref_history, "finalScore", "total")
     add_analysis(signals, "C1", "HAKEM İY TOPLAM", ref_ht)
     add_analysis(signals, "C2", "HAKEM MS TOPLAM", ref_ft)
-    add_analysis(signals, "C3", "HAKEM EV SAHİBİ İY GOL", side_values(ref_history, "halfTimeScore", "home"))
-    add_analysis(signals, "C4", "HAKEM EV SAHİBİ MS GOL", side_values(ref_history, "finalScore", "home"))
-    add_analysis(signals, "C5", "HAKEM DEPLASMAN İY GOL", side_values(ref_history, "halfTimeScore", "away"))
-    add_analysis(signals, "C6", "HAKEM DEPLASMAN MS GOL", side_values(ref_history, "finalScore", "away"))
+    add_analysis(signals, "C3", "HAKEM EV SAHİBİ İY GOL",
+                 values_from(ref_history, "halfTimeScore", "home"))
+    add_analysis(signals, "C4", "HAKEM EV SAHİBİ MS GOL",
+                 values_from(ref_history, "finalScore", "home"))
+    add_analysis(signals, "C5", "HAKEM DEPLASMAN İY GOL",
+                 values_from(ref_history, "halfTimeScore", "away"))
+    add_analysis(signals, "C6", "HAKEM DEPLASMAN MS GOL",
+                 values_from(ref_history, "finalScore", "away"))
     add_pattern(signals, "C7", "HAKEM İY İKİLİ BLOK", ref_ht, pair=True)
 
-    expectations, expectation_details = build_expectations(
+    raw_expectations, details = build_expectations(
         home_history, away_history, ref_history, match.get("home"), match.get("away")
     )
-    scenarios, scenario_meta = generate_score_scenarios(expectations)
+    coherent_expectations, scenarios, scenario_meta = build_score_candidates(details)
     special = collect_special_series(home_history, away_history)
     return {
-        "signals": signals, "expectations": expectations,
-        "expectationDetails": expectation_details,
+        "signals": signals, "expectations": coherent_expectations,
+        "rawExpectations": raw_expectations, "expectationDetails": details,
         "scoreScenarios": scenarios, "scenarioAnalysis": scenario_meta,
         "specialSeries": special,
         "dataQuality": {
@@ -486,75 +470,64 @@ def analyze_match(match):
     }
 
 
-# ============================================================
-# 3x3 SISTEM SECIMI: YALNIZCA KURAL/PARITE CIKTILARI
-# ============================================================
-
 def build_system_predictions(matches, target_date):
     candidates = []
-    turkey_timezone = timezone(timedelta(hours=3))
+    tz_tr = timezone(timedelta(hours=3))
     for match in matches:
-        match_datetime = parse_date(match.get("date"))
-        if match_datetime is None:
+        dt = parse_date(match.get("date"))
+        if dt is None:
             continue
-        if match_datetime.tzinfo is None:
-            match_datetime = match_datetime.replace(tzinfo=timezone.utc)
-        if match_datetime.astimezone(turkey_timezone).date() != target_date:
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        if dt.astimezone(tz_tr).date() != target_date:
             continue
-        expectations = match.get("expectations") or {}
-        fixed = [value for value in expectations.values() if value in ("TEK", "ÇİFT")]
         scenarios = match.get("scoreScenarios") or []
-        if not fixed or not scenarios:
+        if not scenarios:
             continue
-        details = match.get("expectationDetails") or {}
-        support = sum(int((details.get(market) or {}).get("supportCount") or 0)
-                      for market, value in expectations.items() if value in ("TEK", "ÇİFT"))
-        signal_count = len(match.get("signals") or [])
-        # Puan sadece kullanıcının seri/örüntü sinyali ve altı parite kararından oluşur.
-        # Bu bir olasılık yüzdesi değildir.
+        signals = match.get("signals") or []
+        best = scenarios[0]
         candidates.append({
             "id": match.get("id"), "date": match.get("date"),
             "country": match.get("country"), "league": match.get("league"),
             "home": match.get("home"), "away": match.get("away"),
-            "fixedMarketCount": len(fixed), "signalCount": signal_count,
-            "supportCount": support,
-            "selectionBasis": "Yalnızca seri/örüntü sinyali ve kesin TEK/ÇİFT pazar sayısı",
-            "reason": f"{signal_count} seri/örüntü sinyali ve 6 pazardan {len(fixed)} kesin karar."
+            "signalCount": len(signals),
+            "maxSeriesLength": max([s.get("length", 0) for s in signals if s.get("kind") == "SERİ"] + [0]),
+            "maxPatternLength": max([s.get("length", 0) for s in signals if s.get("kind") == "ÖRÜNTÜ"] + [0]),
+            "ruleScore": best.get("ruleSupport", 0),
+            "featuredScore": best.get("finalScore"),
+            "featuredHalfTimeScore": best.get("halfTimeScore")
         })
-    candidates.sort(key=lambda item: (
-        item["fixedMarketCount"], item["signalCount"], item["supportCount"], item.get("date") or ""
+    candidates.sort(key=lambda x: (
+        x["ruleScore"], x["signalCount"], x["maxSeriesLength"], x["maxPatternLength"]
     ), reverse=True)
-    maximum = SYSTEM_PREDICTION_GROUPS * SYSTEM_PICKS_PER_GROUP
-    selected = candidates[:maximum]
+    selected = candidates[:SYSTEM_PREDICTION_GROUPS * SYSTEM_PICKS_PER_GROUP]
     groups = []
-    for index in range(SYSTEM_PREDICTION_GROUPS):
-        picks = selected[index * SYSTEM_PICKS_PER_GROUP:(index + 1) * SYSTEM_PICKS_PER_GROUP]
+    for i in range(SYSTEM_PREDICTION_GROUPS):
+        picks = selected[i * SYSTEM_PICKS_PER_GROUP:(i + 1) * SYSTEM_PICKS_PER_GROUP]
         if picks:
-            groups.append({"group": index + 1, "title": f"Grup {index + 1}", "matches": picks})
+            groups.append({"group": i + 1, "title": f"Grup {i + 1}", "matches": picks})
     return {
-        "date": target_date.isoformat(), "targetCount": maximum,
-        "selectedCount": len(selected), "groupCount": len(groups), "groups": groups,
-        "note": "Seçim sıralaması yalnızca kullanıcının seri/örüntü sinyalleri ve kesin TEK/ÇİFT kararlarıyla yapılır; yüzde veya kazanma olasılığı değildir. Yeterli maç yoksa gruplar eksik kalır."
+        "date": target_date.isoformat(), "targetCount": 9,
+        "selectedCount": len(selected), "groupCount": len(groups),
+        "groups": groups,
+        "note": "Öne çıkan sıralaması yalnızca seri/örüntü kuralları ve bunların altı pazara verdiği oy desteğine dayanır."
     }
 
 
-# ============================================================
-# ANA PROGRAM
-# ============================================================
-
 def main():
     if not SOURCE.exists():
-        raise SystemExit("HATA: bulten.json bulunamadi.")
+        raise SystemExit("HATA: bulten.json bulunamadı.")
     try:
-        with SOURCE.open("r", encoding="utf-8") as file:
-            matches = json.load(file)
-    except json.JSONDecodeError as error:
-        raise SystemExit(f"HATA: bulten.json JSON formati gecersiz: {error}")
+        with SOURCE.open("r", encoding="utf-8") as f:
+            matches = json.load(f)
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"HATA: bulten.json JSON biçimi geçersiz: {e}")
     if not isinstance(matches, list):
-        raise SystemExit("HATA: bulten.json liste formatinda degil.")
+        raise SystemExit("HATA: bulten.json liste biçiminde değil.")
 
     now = datetime.now(timezone.utc)
-    results, upcoming_count, finished_count = [], 0, 0
+    results = []
+    finished_count = upcoming_count = 0
     for match in matches:
         if not isinstance(match, dict):
             continue
@@ -567,41 +540,33 @@ def main():
         analysis = analyze_match(match)
         signals = analysis["signals"]
         special = analysis["specialSeries"]
-        expectations = analysis["expectations"]
-        has_expectation = any(value in ("TEK", "ÇİFT") for value in expectations.values())
-        if not signals and not special and not has_expectation:
+        if not signals and not special:
             continue
-        series_signals = [item for item in signals if item.get("kind") == "SERİ"]
-        pattern_signals = [item for item in signals if item.get("kind") == "ÖRÜNTÜ"]
-        signal_count = len(signals)  # 6+ özel seriler karar/sinyal puanına dahil değildir.
+        series = [s for s in signals if s.get("kind") == "SERİ"]
+        patterns = [s for s in signals if s.get("kind") == "ÖRÜNTÜ"]
         results.append({
             "id": match.get("id"), "date": match.get("date"),
             "country": match.get("country"), "league": match.get("league"),
             "home": match.get("home"), "away": match.get("away"),
             "referee": match.get("referee"),
-            "expectations": expectations,
-            "expectationDetails": analysis["expectationDetails"],
-            "scoreScenarios": analysis["scoreScenarios"],
-            "scenarioAnalysis": analysis["scenarioAnalysis"],
-            "signals": signals, "specialSeries": special,
-            "signalCount": signal_count,
-            "seriesCount": len(series_signals), "patternCount": len(pattern_signals),
-            "maxSeriesLength": max([item.get("length", 0) for item in series_signals] + [0]),
-            "maxPatternLength": max([item.get("length", 0) for item in pattern_signals] + [0]),
+            **analysis,
+            "signalCount": len(signals),
+            "seriesCount": len(series), "patternCount": len(patterns),
+            "maxSeriesLength": max([s.get("length", 0) for s in series] + [0]),
+            "maxPatternLength": max([s.get("length", 0) for s in patterns] + [0]),
             "summary": (
-                f"{signal_count} seri/örüntü sinyali tespit edildi. "
-                f"{len(series_signals)} seri ve {len(pattern_signals)} örüntü bulgusu var. "
-                f"Altı pazardan {sum(v in ('TEK', 'ÇİFT') for v in expectations.values())} tanesi kesin."
-            ),
-            "dataQuality": analysis["dataQuality"]
+                f"{len(signals)} seri/örüntü sinyali: {len(series)} seri, "
+                f"{len(patterns)} örüntü. En güçlü skor adayı: "
+                f"{analysis['scoreScenarios'][0]['finalScore'] if analysis['scoreScenarios'] else 'yok'}."
+            )
         })
 
-    results.sort(key=lambda item: (
-        item["signalCount"], item["maxSeriesLength"], item["maxPatternLength"], item.get("date") or ""
+    results.sort(key=lambda x: (
+        x["signalCount"], x["maxSeriesLength"], x["maxPatternLength"]
     ), reverse=True)
-    turkey_timezone = timezone(timedelta(hours=3))
-    target_date = now.astimezone(turkey_timezone).date()
-    system_predictions = build_system_predictions(results, target_date)
+    tz_tr = timezone(timedelta(hours=3))
+    target_date = now.astimezone(tz_tr).date()
+    predictions = build_system_predictions(results, target_date)
     output = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "source": "SportStatsAPI",
@@ -610,39 +575,31 @@ def main():
             "patternLength": PATTERN_LENGTH,
             "minimumSpecialStreak": SPECIAL_STREAK,
             "ruleFamilyCount": 12,
-            "scoreScenarioMethod": "Yalnızca altı pazarın kesin TEK/ÇİFT kararlarına uyan kombinasyonlar; gol ortalaması/Poisson/olasılık puanı yok.",
+            "scoreScenarioMethod": "Altı pazarın seri/örüntü oylarıyla matematiksel olarak tutarlı skor adaylarının sıralanması.",
             "scoreScenarioGoalLimit": MAX_SCORE_GOALS,
-            "systemGroups": SYSTEM_PREDICTION_GROUPS,
-            "picksPerGroup": SYSTEM_PICKS_PER_GROUP,
             "excludedFactors": [
-                "favori/deplasman üstünlüğü", "takım gücü", "puan durumu", "form puanı",
-                "oranlar", "gol ortalaması", "Poisson", "beklenen gol", "skor olasılığı"
+                "favori/deplasman üstünlüğü", "takım gücü", "puan durumu",
+                "oranlar", "gol ortalaması", "Poisson", "beklenen gol"
             ],
-            "note": "Karar mekanizması yalnızca mevcut seri/örüntü kuralları ile altı TEK/ÇİFT pazarından oluşur. 6+ özel seriler ayrı bilgi olarak gösterilir ve seçim puanına katılmaz. DEĞİŞKEN sonuç zorla TEK/ÇİFT'e çevrilmez."
+            "note": "6+ özel seriler yalnızca ayrı bilgi olarak gösterilir; skor sıralamasına katılmaz."
         },
         "summary": {
             "sourceMatches": len(matches), "finishedMatches": finished_count,
             "upcomingMatches": upcoming_count, "matchesWithSignals": len(results),
-            "totalSignals": sum(item["signalCount"] for item in results),
-            "systemPredictionCount": system_predictions["selectedCount"]
+            "totalSignals": sum(x["signalCount"] for x in results),
+            "systemPredictionCount": predictions["selectedCount"]
         },
-        "systemPredictions": system_predictions,
+        "systemPredictions": predictions,
         "matches": results
     }
     temp = OUTPUT.with_suffix(".tmp")
-    with temp.open("w", encoding="utf-8") as file:
-        json.dump(output, file, ensure_ascii=False, indent=2)
+    with temp.open("w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
     temp.replace(OUTPUT)
-    print("=" * 60)
-    print("ANALIZ MOTORU TAMAMLANDI")
-    print(f"Kaynak mac: {len(matches)}")
-    print(f"Tamamlanan mac: {finished_count}")
-    print(f"Gelecek mac: {upcoming_count}")
-    print(f"Sinyal bulunan mac: {len(results)}")
-    print(f"Toplam sinyal: {output['summary']['totalSignals']}")
-    print(f"3x3 sistem secimi: {system_predictions['selectedCount']}/9")
+    print("ANALİZ TAMAMLANDI")
+    print(f"Kaynak maç: {len(matches)} | Gelecek: {upcoming_count}")
+    print(f"Analiz kaydı: {len(results)} | Öne çıkan: {predictions['selectedCount']}/9")
     print("analiz.json kaydedildi.")
-    print("=" * 60)
 
 
 if __name__ == "__main__":
