@@ -41,19 +41,17 @@ h2{font-size:14px;margin:2px 0 12px;padding-bottom:9px;border-bottom:1px solid #
 .main-score{font-size:18px;color:#ffe2a1;font-weight:bold;margin:7px 0;line-height:1.5}
 .pill{display:inline-block;background:#352253;color:#dfceff;padding:5px 8px;border-radius:20px;font-size:9px;margin:2px}
 .pill.green{background:#125b50;color:#a8ffe1}
+.pill.conflict{background:#762e3d;color:#ffe0e5}
+.pill.uncertain{background:#66501f;color:#ffe6a6}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .empty{color:#c2b4df;text-align:center;border:1px dashed #62458c;border-radius:12px;padding:17px;font-size:12px}
 .sequence{display:flex;gap:4px;flex-wrap:wrap;margin:7px 0}
 .sequence span{padding:5px 7px;border-radius:7px;font-size:9px;background:#145b75}
-
-/* ANA SAYFA KATEGORİ KARTLARI */
 .section-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 .section-menu{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;min-height:88px;padding:14px;background:linear-gradient(145deg,#281943,#17102d);border:1px solid #674b91;border-radius:13px}
 .section-menu:hover{border-color:#b18aff;transform:translateY(-1px)}
 .section-menu strong{font-size:12px}
 .section-menu span{font-size:10px;font-weight:normal;color:#c8bce0;line-height:1.5}
-
-/* MAÇ DETAYI */
 .detail-screen{position:fixed;inset:0;z-index:60;background:#090611f7;display:none;overflow:auto}
 .detail-screen.open{display:block}
 .detail-wrap{max-width:1600px;margin:auto;padding:10px}
@@ -71,18 +69,18 @@ h2{font-size:14px;margin:2px 0 12px;padding-bottom:9px;border-bottom:1px solid #
 .score-card strong{font-size:20px;display:block;margin:7px}
 .signal p,.special p{font-size:10px;color:#c8bce0;line-height:1.5}
 .source{border-top:1px solid #382750;padding:7px 0;font-size:10px;color:#c8bce0}
-
-/* KATEGORİLER ANA SAYFADA AÇIK */
+.match-indicators{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+.match-indicators .pill{font-size:10px;padding:5px 8px}
+.consistency-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.consistency-box{border:1px solid #49316f;background:#211735;border-radius:9px;padding:10px;text-align:center}
+.consistency-box b{display:block;font-size:10px;color:#cdb4ff;margin-bottom:5px}
+.consistency-box strong{font-size:20px}
+.signal-status{margin:7px 0}
+.signal-market{font-size:10px;color:#cdb4ff;margin-top:6px}
 .screen-section:not(#featured){display:block;scroll-margin-top:14px;margin:14px 0}
 .screen-section.screen-open{display:block}
 .screen-back{display:none}
-
-/* SERİ / ÖRÜNTÜ / SİNYAL ROZETLERİ */
-.match-indicators{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
-.match-indicators .pill{font-size:10px;padding:5px 8px}
-
 footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
-
 @media(max-width:900px){
  .groups{grid-template-columns:1fr}
  .detail-layout{grid-template-columns:1fr}
@@ -106,7 +104,6 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
 </style>
 </head>
 <body>
-
 <header>
  <div style="font-size:10px;color:#c4a2ff;letter-spacing:2px">FOOTBALL DATA & ANALYTICS</div>
  <h1>⚽ TEK / ÇİFT ANALİZ MOTORU (25 LİG)</h1>
@@ -124,17 +121,12 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
    <option value="next7">Önümüzdeki 7 gün</option>
   </select>
  </div>
-
  <div class="toolbar">
   <input id="search" placeholder="Takım veya lig ara...">
   <select id="league"><option value="">Tüm ligler</option></select>
-  <select id="sort">
-   <option value="priority">Öncelik: Tarih → Seri/Örüntü → Sinyal</option>
-  </select>
+  <select id="sort"><option value="priority">Öncelik: Tarih → Seri/Örüntü → Sinyal</option></select>
  </div>
-
  <div class="info"><span id="summary">Veriler yükleniyor...</span><span id="updated"></span></div>
-
  <section class="stats">
   <div class="stat"><strong id="statMatches">0</strong><span>Toplam maç</span></div>
   <div class="stat"><strong id="statUpcoming">0</strong><span>Gelecek maç</span></div>
@@ -142,71 +134,27 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
   <div class="stat"><strong id="statSpecial">0</strong><span>Özel seri</span></div>
  </section>
 
- <!-- ÖNE ÇIKAN MAÇLAR -->
  <section class="system-predictions screen-section" id="featured">
   <h2>⭐ ÖNE ÇIKAN MAÇLAR (<span id="featuredCount">0</span>)</h2>
   <div id="featuredNote" class="note"></div>
   <div id="featuredGroups" class="groups"></div>
  </section>
 
- <!-- KATEGORİ KARTLARI -->
  <section class="section-menu-grid" aria-label="Analiz kategorileri">
-  <button class="section-menu" onclick="scrollToCategory('combined')">
-   <strong>🔥 Seri + Örüntü</strong>
-   <span>İki mekanizmanın birlikte sinyal verdiği maçlar</span>
-  </button>
-  <button class="section-menu" onclick="scrollToCategory('series')">
-   <strong>📈 Sadece Seriler</strong>
-   <span>Seri sinyali bulunan maçlar</span>
-  </button>
-  <button class="section-menu" onclick="scrollToCategory('patterns')">
-   <strong>🔁 Sadece Örüntüler</strong>
-   <span>Örüntü sinyali bulunan maçlar</span>
-  </button>
-  <button class="section-menu" onclick="scrollToCategory('special')">
-   <strong>🔥 6+ Özel Seriler</strong>
-   <span>Özel seri eşikleri bulunan maçlar</span>
-  </button>
-  <button class="section-menu" onclick="scrollToCategory('half')">
-   <strong>⏱️ İlk Yarı</strong>
-   <span>İlk yarı sinyallerini incele</span>
-  </button>
-  <button class="section-menu" onclick="scrollToCategory('all')">
-   <strong>⚽ Tüm Maçlar</strong>
-   <span>Bültendeki bütün maçları görüntüle</span>
-  </button>
+  <button class="section-menu" onclick="scrollToCategory('combined')"><strong>🔥 Seri + Örüntü</strong><span>İki mekanizmanın birlikte sinyal verdiği maçlar</span></button>
+  <button class="section-menu" onclick="scrollToCategory('series')"><strong>📈 Sadece Seriler</strong><span>Seri sinyali bulunan maçlar</span></button>
+  <button class="section-menu" onclick="scrollToCategory('patterns')"><strong>🔁 Sadece Örüntüler</strong><span>Örüntü sinyali bulunan maçlar</span></button>
+  <button class="section-menu" onclick="scrollToCategory('special')"><strong>🔥 6+ Özel Seriler</strong><span>Özel seri eşikleri bulunan maçlar</span></button>
+  <button class="section-menu" onclick="scrollToCategory('half')"><strong>⏱️ İlk Yarı</strong><span>İlk yarı sinyallerini incele</span></button>
+  <button class="section-menu" onclick="scrollToCategory('all')"><strong>⚽ Tüm Maçlar</strong><span>Bültendeki bütün maçları görüntüle</span></button>
  </section>
 
- <!-- TÜM KATEGORİLER ANA SAYFADA AÇIK -->
- <section class="category screen-section" id="combined">
-  <h2>🔥 SERİ + ÖRÜNTÜ <span id="countCombined"></span></h2>
-  <div id="combinedList"></div>
- </section>
-
- <section class="category screen-section" id="series">
-  <h2>📈 SADECE SERİLER <span id="countSeries"></span></h2>
-  <div id="seriesList"></div>
- </section>
-
- <section class="category screen-section" id="patterns">
-  <h2>🔁 SADECE ÖRÜNTÜLER <span id="countPatterns"></span></h2>
-  <div id="patternsList"></div>
- </section>
-
- <section class="category screen-section" id="special">
-  <h2>🔥 6+ ÖZEL SERİLER <span id="countSpecial"></span></h2>
-  <div id="specialList"></div>
- </section>
-
- <section class="category screen-section" id="half">
-  <h2>⏱️ İLK YARI SİNYALLERİ <span id="countHalf"></span></h2>
-  <div id="halfList"></div>
- </section>
-
- <section class="category screen-section" id="all">
-  <h2>⚽ TÜM MAÇLAR <span id="allCount"></span></h2>
-  <div id="allList"></div>
- </section>
+ <section class="category screen-section" id="combined"><h2>🔥 SERİ + ÖRÜNTÜ <span id="countCombined"></span></h2><div id="combinedList"></div></section>
+ <section class="category screen-section" id="series"><h2>📈 SADECE SERİLER <span id="countSeries"></span></h2><div id="seriesList"></div></section>
+ <section class="category screen-section" id="patterns"><h2>🔁 SADECE ÖRÜNTÜLER <span id="countPatterns"></span></h2><div id="patternsList"></div></section>
+ <section class="category screen-section" id="special"><h2>🔥 6+ ÖZEL SERİLER <span id="countSpecial"></span></h2><div id="specialList"></div></section>
+ <section class="category screen-section" id="half"><h2>⏱️ İLK YARI SİNYALLERİ <span id="countHalf"></span></h2><div id="halfList"></div></section>
+ <section class="category screen-section" id="all"><h2>⚽ TÜM MAÇLAR <span id="allCount"></span></h2><div id="allList"></div></section>
 </main>
 
 <footer>Skor adayları seri/örüntü kural oylarına göre sıralanır; kesin sonuç veya bahis garantisi değildir.</footer>
@@ -234,14 +182,11 @@ function dateVal(v){
  let d=new Date(s);
  return isNaN(d)?null:d;
 }
-
 function dateText(v){
  let d=dateVal(v);
  return d?d.toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}):"Tarih bilinmiyor";
 }
-
 function startDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
-
 function dateMatches(m){
  let f=$("dateFilter").value;
  if(f==="all")return true;
@@ -250,92 +195,61 @@ function dateMatches(m){
  let n=Math.round((startDay(d)-startDay(new Date()))/86400000);
  return f==="today"?n===0:f==="tomorrow"?n===1:f==="next7"?n>=0&&n<7:true;
 }
-
 function isFinished(m){
  let s=String(m.status||m.statusShort||m.statusCode||"").toUpperCase();
  return ["1H","HT","2H","ET","BT","P","LIVE","IN PLAY","IN_PLAY","PLAYING","PAUSED","FT","AET","PEN","FINISHED","ENDED"].includes(s)||(dateVal(m.date)?.getTime()||Infinity)<=Date.now();
 }
-
 function getA(m){return analysisById.get(String(m.id))||null}
 function signals(m){return getA(m)?.signals||[]}
 function specials(m){return getA(m)?.specialSeries||[]}
 function countSignals(m){return getA(m)?.signalCount??signals(m).length}
-
-/* Seri ve örüntü adetleri */
 function countKind(m,kind){
  return signals(m).filter(s=>String(s.kind||"").toLocaleUpperCase("tr")===kind).length;
 }
-
-/* Maç kartlarında gösterilecek üç bilgi */
 function matchIndicators(m){
+ let conflict=signals(m).filter(s=>s.consistency==="CELISEN").length;
  return `<div class="match-indicators">
   <span class="pill green">📈 Seri: ${countKind(m,"SERİ")}</span>
   <span class="pill">🔁 Örüntü: ${countKind(m,"ÖRÜNTÜ")}</span>
   <span class="pill">🎯 Sinyal: ${countSignals(m)}</span>
+  ${conflict?`<span class="pill conflict">⚠ Çelişen: ${conflict}</span>`:""}
  </div>`;
 }
-
-/* Kategori kartlarına basınca ilgili bölüme kaydır */
 function scrollToCategory(id){
  let el=$(id);
  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
 }
-
 function maxLen(m,k){
  return Math.max(0,...signals(m).filter(s=>s.kind===k).map(s=>Number(s.length)||0));
 }
-
-/* Bütün adaylar detay ekranında kullanılır. */
-function scoreCandidates(m){
- return getA(m)?.scoreScenarios||[];
-}
-
-/* Listelerde yalnızca ilk sıradaki aday kullanılır. */
-function scoreCandidate(m){
- return scoreCandidates(m)[0]||null;
-}
-
-/* İlk yarı skoru / maç sonu skoru */
+function scoreCandidates(m){return getA(m)?.scoreScenarios||[]}
+function scoreCandidate(m){return scoreCandidates(m)[0]||null}
 function scorePair(s){
  return s&&s.halfTimeScore&&s.finalScore
   ?safe(s.halfTimeScore)+" / "+safe(s.finalScore)
   :"Skor adayı yok";
 }
-
-/* TÜM LİSTELERDE ORTAK SIRALAMA */
 function sortList(list){
  return [...list].sort((a,b)=>{
-  /* 1. En yakın maç tarihi önce */
   let da=dateVal(a.date)?.getTime()??Infinity;
   let db=dateVal(b.date)?.getTime()??Infinity;
   if(da!==db)return da-db;
-
-  /* 2. Aynı tarihte seri + örüntü toplamı yüksek olan önce */
   let mechanismsA=countKind(a,"SERİ")+countKind(a,"ÖRÜNTÜ");
   let mechanismsB=countKind(b,"SERİ")+countKind(b,"ÖRÜNTÜ");
   if(mechanismsA!==mechanismsB)return mechanismsB-mechanismsA;
-
-  /* Eşitlikte seri sayısı, sonra örüntü sayısı */
   let seriesDiff=countKind(b,"SERİ")-countKind(a,"SERİ");
   if(seriesDiff!==0)return seriesDiff;
   let patternDiff=countKind(b,"ÖRÜNTÜ")-countKind(a,"ÖRÜNTÜ");
   if(patternDiff!==0)return patternDiff;
-
-  /* 3. Sinyal sayısı yüksek olan önce */
   let signalDiff=countSignals(b)-countSignals(a);
   if(signalDiff!==0)return signalDiff;
-
-  /* Son eşitlik bozucu: skor adayının kural desteği */
   let sa=scoreCandidate(a),sb=scoreCandidate(b);
   return (sb?.ruleSupport||0)-(sa?.ruleSupport||0);
  });
 }
-
 function sequenceHTML(seq){
  return Array.isArray(seq)&&seq.length?`<div class="sequence">${seq.map(v=>`<span>${safe(v)}</span>`).join("")}</div>`:"";
 }
-
-/* Kategori ve tüm maç listelerinde ilk skor adayı */
 function matchCard(m){
  let top=scoreCandidate(m);
  return `<article class="match" onclick="openDetail('${safe(m.id)}')">
@@ -346,19 +260,16 @@ function matchCard(m){
   <div class="meta">İlk yarı / Maç sonu</div>
  </article>`;
 }
-
 function renderList(id,countId,list,empty){
  let ordered=sortList(list);
  $(countId).textContent=ordered.length;
  $(id).innerHTML=ordered.length?ordered.map(matchCard).join(""):`<div class="empty">${empty}</div>`;
 }
-
 function toggleFinished(){
  showFinished=!showFinished;
  $("finishedBtn").textContent=showFinished?"🟢 Gelecek maçları göster":"🏁 Başlamış maçları göster";
  render();
 }
-
 function detailMarkets(a){
  let e=a?.expectations||{};
  let keys=["İY","İY EV","İY DEP","MS","MS EV","MS DEP"];
@@ -369,15 +280,46 @@ function detailMarkets(a){
   ${keys.map(k=>`<div class="market"><b>${k}</b><strong>${safe(ok?e[k]||"-":"Kontrol gerekli")}</strong></div>`).join("")}
  </div>${ok?"":'<p class="meta">Altı pazar arasında matematiksel tutarsızlık bulunduğu için tahminler gizlendi.</p>'}`;
 }
+function consistencyPanel(a){
+ let c=a.consistencySummary||{};
+ return `<section class="panel">
+  <h3>🔎 Sinyal tutarlılık kontrolü</h3>
+  <div class="consistency-grid">
+   <div class="consistency-box"><b>UYUMLU</b><strong>${Number(c.compatible)||0}</strong></div>
+   <div class="consistency-box"><b>ÇELİŞEN</b><strong>${Number(c.conflicting)||0}</strong></div>
+   <div class="consistency-box"><b>BELİRSİZ</b><strong>${Number(c.uncertain)||0}</strong></div>
+  </div>
+  <p class="meta">Çelişen sinyaller silinmez. İlgili pazarın ana kararıyla ters yönde oldukları için ayrıca işaretlenir.</p>
+ </section>`;
+}
+function signalCard(s){
+ let status=s.consistency;
+ let badge=status==="UYUMLU"
+  ?'<span class="pill green">✓ UYUMLU</span>'
+  :status==="CELISEN"
+   ?'<span class="pill conflict">⚠ ÇELİŞEN SİNYAL</span>'
+   :'<span class="pill uncertain">? BELİRSİZ</span>';
 
+ let market=s.market||"Pazar eşleştirmesi yok";
+ let decision=s.marketDecision||"DEĞİŞKEN";
+
+ return `<div class="signal">
+  <b>${safe(s.rule)} · ${safe(s.kind)} · ${safe(s.length)} maç</b>
+  <div class="signal-market">İlgili pazar: ${safe(market)}</div>
+  <div class="signal-status">${badge}</div>
+  ${sequenceHTML(s.sequence)}
+  <p>${safe(s.explanation||"")}</p>
+  <p><b>Sinyal beklentisi:</b> ${safe(s.expected||"-")}<br>
+  <b>Ana pazar kararı:</b> ${safe(decision)}</p>
+  <p>${safe(s.consistencyText||"Bu sinyal için tutarlılık bilgisi henüz üretilmemiş.")}</p>
+ </div>`;
+}
 function openDetail(id){
  let m=allMatches.find(x=>String(x.id)===String(id));
  if(!m)return;
-
  let a=getA(m)||{},ss=a.scoreScenarios||[],sigs=a.signals||[],sp=a.specialSeries||[];
  $("detailTitle").textContent=`${m.home||""} – ${m.away||""}`;
 
- /* Detayda bütün skor adayları korunur. */
  let scoreHTML=ss.length?`<div class="score-grid">
   ${ss.map((s,i)=>`<div class="score-card">
    <span class="pill green">Kural adayı #${i+1}</span>
@@ -386,11 +328,7 @@ function openDetail(id){
   </div>`).join("")}
  </div>`:`<div class="empty">Skor adayı üretilemedi.</div>`;
 
- let signalHTML=sigs.map(s=>`<div class="signal">
-  <b>${safe(s.rule)} · ${safe(s.kind)} · ${safe(s.length)} maç</b>
-  ${sequenceHTML(s.sequence)}
-  <p>${safe(s.explanation||"")}<br>Beklenti: ${safe(s.expected||"-")}</p>
- </div>`).join("")||'<div class="empty">Sinyal yok.</div>';
+ let signalHTML=sigs.map(signalCard).join("")||'<div class="empty">Sinyal yok.</div>';
 
  let specialHTML=sp.map(s=>`<div class="special">
   <b>${safe(s.name)} · ${safe(s.side)} · ${safe(s.length)} maç</b>
@@ -412,6 +350,7 @@ function openDetail(id){
     <h3>Altı pazarın tutarlı skor karşılığı</h3>
     ${detailMarkets(a)}
    </section>
+   ${consistencyPanel(a)}
    <section class="panel"><h3>Seri / örüntü sinyalleri (${sigs.length})</h3>${signalHTML}</section>
    <section class="panel"><h3>6+ özel seriler</h3>${specialHTML}</section>
   </div>
@@ -432,13 +371,11 @@ function openDetail(id){
  document.body.style.overflow="hidden";
  try{screen.orientation?.lock?.("landscape").catch(()=>{})}catch(e){}
 }
-
 function closeDetail(){
  $("detailScreen").classList.remove("open");
  try{screen.orientation?.unlock?.()}catch(e){}
  document.body.style.overflow="";
 }
-
 function render(){
  let q=$("search").value.toLocaleLowerCase("tr"),lg=$("league").value;
  let list=allMatches.filter(m=>{
@@ -446,7 +383,6 @@ function render(){
   return(!q||t.includes(q))&&(!lg||m.league===lg)&&dateMatches(m)&&(showFinished?isFinished(m):!isFinished(m));
  });
  list=sortList(list);
-
  $("summary").textContent=`${list.length} maç gösteriliyor · ${allMatches.length} toplam kayıt`;
  $("allCount").textContent=list.length;
  $("allList").innerHTML=list.length?list.map(matchCard).join(""):'<div class="empty">Maç bulunamadı.</div>';
@@ -468,21 +404,17 @@ function render(){
  $("statUpcoming").textContent=allMatches.filter(m=>!isFinished(m)).length;
  $("statSignals").textContent=analysisMatches.length;
  $("statSpecial").textContent=analysisMatches.reduce((n,m)=>n+(m.specialSeries||[]).length,0);
-
  renderFeatured();
 }
-
 function renderFeatured(){
  let groups=predictions?.groups||[];
  let filtered=groups.map(g=>({...g,matches:(g.matches||[]).filter(m=>{
   let t=[m.home,m.away,m.league,m.country].join(" ").toLocaleLowerCase("tr");
   return(!$("search").value||t.includes($("search").value.toLocaleLowerCase("tr")))&&(!$("league").value||m.league===$("league").value)&&dateMatches(m)&&(showFinished?isFinished(m):!isFinished(m));
  })})).filter(g=>g.matches.length).map(g=>({...g,matches:sortList(g.matches)}));
-
  let n=filtered.reduce((x,g)=>x+g.matches.length,0);
  $("featuredCount").textContent=n;
  $("featuredNote").textContent=predictions?.note||"Öne çıkan sıralaması seri/örüntü kural oylarına dayanır.";
-
  $("featuredGroups").innerHTML=n?filtered.map(g=>`<div class="group">
   <h3>${safe(g.title)}</h3>
   ${g.matches.map(m=>{
@@ -498,7 +430,6 @@ function renderFeatured(){
   }).join("")}
  </div>`).join(""):'<div class="empty">Bu filtrede öne çıkan maç bulunamadı.</div>';
 }
-
 async function loadData(){
  let b=$("refreshBtn");
  b.disabled=true;
@@ -509,24 +440,19 @@ async function loadData(){
    fetch("./bulten.json?v="+stamp,{cache:"no-store"}),
    fetch("./analiz.json?v="+stamp,{cache:"no-store"})
   ]);
-
   if(!br.ok)throw Error("Bülten HTTP "+br.status);
   let bulletin=await br.json();
   if(!Array.isArray(bulletin))throw Error("bulten.json liste değil");
   allMatches=bulletin;
-
   if(!ar.ok)throw Error("analiz.json HTTP "+ar.status);
   let data=await ar.json();
-
   analysisMatches=data.matches||[];
   analysisById=new Map(analysisMatches.map(m=>[String(m.id),m]));
   predictions=data.systemPredictions||null;
-
   let leagues=[...new Set(allMatches.map(m=>m.league).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
   let old=$("league").value;
   $("league").innerHTML='<option value="">Tüm ligler</option>'+leagues.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");
   if(leagues.includes(old))$("league").value=old;
-
   $("updated").textContent="Son analiz: "+(data.generatedAt?dateText(data.generatedAt):"bilinmiyor");
   render();
   $("summary").textContent=`${allMatches.length} bülten maçı · ${analysisMatches.length} analiz kaydı`;
@@ -538,16 +464,13 @@ async function loadData(){
   b.textContent="🔄 Verileri yenile";
  }
 }
-
 $("search").addEventListener("input",render);
 $("league").addEventListener("change",render);
 $("sort").addEventListener("change",render);
 $("dateFilter").addEventListener("change",render);
-
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeDetail();
 });
-
 loadData();
 </script>
 </body>
