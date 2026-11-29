@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T10:23:40.464912+00:00",
+  "updatedAt": "2026-11-29T10:44:27.486787+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
@@ -486820,7 +486820,7 @@
       "home": "Orenburg",
       "away": "Rodina Moscow",
       "referee": "Matvey Zaika, Russia",
-      "status": "18",
+      "status": "38",
       "statusCode": "live",
       "finalScore": "0-0",
       "halfTimeScore": "0-0",
@@ -487139,10 +487139,10 @@
       "home": "Çorum",
       "away": "Kocaelispor",
       "referee": "Erdem Mertoglu, Türkiye",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "status": "8",
+      "statusCode": "live",
+      "finalScore": "0-0",
+      "halfTimeScore": "0-0",
       "homeMatches": [
         {
           "date": "2026-11-23T17:00:00Z",
@@ -487458,10 +487458,10 @@
       "home": "Pendikspor",
       "away": "Iğdır FK",
       "referee": "Dogukan Yildirim, Türkiye",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "status": "9",
+      "statusCode": "live",
+      "finalScore": "0-0",
+      "halfTimeScore": "0-0",
       "homeMatches": [
         {
           "date": "2026-11-22T13:00:00Z",
@@ -487803,10 +487803,10 @@
       "home": "Shamakhi",
       "away": "Gabala",
       "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "status": "13",
+      "statusCode": "live",
+      "finalScore": "1-0",
+      "halfTimeScore": "1-0",
       "homeMatches": [
         {
           "date": "2026-11-21T10:30:00Z",
