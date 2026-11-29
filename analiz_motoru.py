@@ -127,8 +127,9 @@ def alternating(values):
 
     length = periodic_suffix_length(values, 2)
 
-    # TEK - ÇİFT - TEK - ÇİFT -> sonraki TEK
-    expected = "ÇİFT" if tail[-1] == "TEK" else "TEK"
+    # ÖRÜNTÜ KIRILIR: son gelenin aynısı beklenir.
+    # TEK - ÇİFT - TEK - ÇİFT - TEK -> TEK
+    expected = tail[-1]
 
     return {
         "pattern": "DÖNÜŞÜMLÜ",
@@ -153,12 +154,12 @@ def paired(values):
 
     length = periodic_suffix_length(values, 4)
 
-    # TEK - TEK - ÇİFT - ÇİFT -> sonraki TEK
+    # İKİLİ BLOK ÖRÜNTÜSÜ KIRILIR: son gelenin aynısı beklenir.
     return {
         "pattern": "İKİLİ BLOK",
         "length": length,
         "sequence": values[-min(length, MAX_SEQUENCE_DISPLAY):],
-        "expected": tail[0]
+        "expected": tail[-1]
     }
 
 
