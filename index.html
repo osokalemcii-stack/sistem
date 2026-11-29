@@ -241,10 +241,31 @@ function dateMatches(m){
  let n=Math.round((startDay(d)-startDay(new Date()))/86400000);
  return f==="today"?n===0:f==="tomorrow"?n===1:f==="next7"?n>=0&&n<7:true;
 }
+
+/* AVRUPA KUPALARI DAHİL MAÇ DURUMU KONTROLÜ
+   API maçı henüz başlamamış olarak işaretlediyse tarih/saat
+   farkı nedeniyle yanlışlıkla gizlenmesine izin verme.
+*/
 function isFinished(m){
- let s=String(m.status||m.statusShort||m.statusCode||"").toUpperCase();
- return ["1H","HT","2H","ET","BT","P","LIVE","IN PLAY","IN_PLAY","PLAYING","PAUSED","FT","AET","PEN","FINISHED","ENDED"].includes(s)||(dateVal(m.date)?.getTime()||Infinity)<=Date.now();
+ const s=String(m.status||m.statusShort||m.statusCode||"").trim().toUpperCase();
+
+ const upcomingStatuses=[
+  "NS","NOT STARTED","NOT_STARTED","SCHEDULED","FIXTURE",
+  "TIMED","TBD","TO BE DETERMINED","WAITING"
+ ];
+ if(upcomingStatuses.includes(s))return false;
+
+ const finishedOrLiveStatuses=[
+  "1H","HT","2H","ET","BT","P","LIVE","IN PLAY","IN_PLAY",
+  "PLAYING","PAUSED","FT","AET","PEN","FINISHED","ENDED",
+  "FINAL","COMPLETED","AFTER EXTRA TIME","AFTER PENALTIES"
+ ];
+ if(finishedOrLiveStatuses.includes(s))return true;
+
+ const d=dateVal(m.date);
+ return !!d&&d.getTime()<=Date.now();
 }
+
 function getA(m){return analysisById.get(String(m.id))||null}
 function signals(m){return getA(m)?.signals||[]}
 function specials(m){return getA(m)?.specialSeries||[]}
