@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -244,22 +243,43 @@ let n=Math.round((startDay(d)-startDay(new Date()))/86400000);
 return f==="today"?n===0:f==="tomorrow"?n===1:f==="next7"?n>=0&&n<7:true;
 }
 
-/* MAÇ DURUMU: statusCode öncelikli, status ikinci sırada */
+/* MAÇ DURUMU: Açık durum kodları esas alınır.
+   Bilinmeyen statüler yalnızca tarih geçmiş diye başlamış sayılmaz. */
 function isFinished(m){
-const code=String(m.statusCode||"").trim().toLowerCase().replace(/[ -]+/g,"_");
-const raw=String(m.status||m.statusShort||"").trim().toLowerCase().replace(/[ -]+/g,"_");
-const states=[code,raw].filter(Boolean);
-const upcoming=["ns","not_started","scheduled","fixture","timed","tbd","to_be_determined","waiting","postponed","delayed","suspended"];
-const live=["1h","ht","2h","et","bt","p","live","in_play","playing","paused","halftime","half_time","in_progress"];
-const finished=["ft","aet","pen","final","finished","ended","completed","after_extra_time","after_penalties","full_time","closed"];
-for(const value of states){
+const normalizeStatus=v=>String(v||"")
+.trim().toLowerCase().replace(/[ -]+/g,"_");
+
+const code=normalizeStatus(m.statusCode);
+const raw=normalizeStatus(m.status||m.statusShort);
+
+const upcoming=[
+"ns","not_started","scheduled","fixture","timed",
+"tbd","to_be_determined","waiting","postponed",
+"delayed","cancelled","canceled"
+];
+
+const started=[
+"1h","ht","2h","et","bt","p","live","in_play",
+"playing","paused","halftime","half_time",
+"in_progress","suspended","interrupted"
+];
+
+const finished=[
+"ft","aet","pen","final","finished","ended",
+"completed","after_extra_time","after_penalties",
+"full_time","closed","awarded","abandoned"
+];
+
+for(const value of [code,raw]){
+if(!value)continue;
 if(upcoming.includes(value))return false;
-if(live.includes(value)||finished.includes(value))return true;
+if(started.includes(value)||finished.includes(value))return true;
 }
-if(String(m.finalScore||"").trim())return true;
-const d=dateVal(m.date);
-return !!d&&d.getTime()<=Date.now();
+
+if(tournamentScore(m.finalScore))return true;
+return false;
 }
+
 function getA(m){return analysisById.get(String(m.id))||null}
 function signals(m){return getA(m)?.signals||[]}
 function specials(m){return getA(m)?.specialSeries||[]}
@@ -384,12 +404,15 @@ ${sequenceHTML(s.sequence)}
 const TOURNAMENT_SEASON_START="2026-07-01",TOURNAMENT_SEASON_END="2027-06-30";
 const tournamentSelections={home:"",away:""};
 let activeDetailMatchId=null;
+let tournamentToolsOpen=false;
+
 const tournamentFilters=[
 {key:"iyTek",label:"İY TEK",period:"ht",parity:1},
 {key:"iyCift",label:"İY ÇİFT",period:"ht",parity:0},
 {key:"msTek",label:"MS TEK",period:"ft",parity:1},
 {key:"msCift",label:"MS ÇİFT",period:"ft",parity:0}
 ];
+
 function tournamentCode(m){
 const c=String(m?.leagueCode||"").toLowerCase();
 if(["l3","l4","laz"].includes(c))return c;
@@ -427,7 +450,9 @@ function tournamentTeamPanel(team,side,c){
 const hist=tournamentTeamHistory(team,c);
 const selected=tournamentSelections[side];
 const filter=tournamentFilters.find(x=>x.key===selected);
-const eligible=selected?hist.filter(m=>!!tournamentScore(filter.period==="ht"?m.halfTimeScore:m.finalScore)):hist;
+const eligible=selected
+?hist.filter(m=>!!tournamentScore(filter.period==="ht"?m.halfTimeScore:m.finalScore))
+:hist;
 const hits=selected?eligible.filter(m=>tournamentParityMatch(m,selected)):[];
 const pct=eligible.length?Math.round(hits.length/eligible.length*100):0;
 const rows=(selected?hits:hist).slice(0,10).map(m=>
@@ -445,15 +470,38 @@ tournamentFilters.map(f=>'<button type="button" class="tournament-filter '+(sele
 'Bir filtre seç; yalnızca bu takımın bu turnuvadaki maçları incelensin.')+
 '</div>'+(rows||'<div class="empty">Bu filtreye uygun skor kaydı bulunamadı.</div>')+'</div>';
 }
+function toggleTournamentTools(){
+tournamentToolsOpen=!tournamentToolsOpen;
+if(activeDetailMatchId)openDetail(activeDetailMatchId);
+}
 function tournamentFilterPanel(m){
 const c=tournamentCode(m);
 if(!c)return "";
-const labels={l3:"Şampiyonlar Ligi",l4:"Avrupa Ligi",laz:"Konferans Ligi"};
+
+const labels={
+l3:"Şampiyonlar Ligi",
+l4:"Avrupa Ligi",
+laz:"Konferans Ligi"
+};
+
+if(!tournamentToolsOpen){
+return `
+<section class="tournament-tools">
+<button type="button" class="secondary" onclick="toggleTournamentTools()">
+🏆 Turnuva filtrelerini aç
+</button>
+<div class="meta" style="margin-top:8px">
+${labels[c]} özel analizleri isteğe bağlıdır.
+</div>
+</section>`;
+}
+
 const hh=tournamentTeamHistory(m.home,c);
 const ah=tournamentTeamHistory(m.away,c);
 const hf=tournamentFilters.find(x=>x.key===tournamentSelections.home);
 const af=tournamentFilters.find(x=>x.key===tournamentSelections.away);
 let summary="İki takım için filtre seçerek turnuva içi verilerini karşılaştır.";
+
 if(hf&&af){
 const hm=hh.filter(x=>tournamentParityMatch(x,tournamentSelections.home));
 const am=ah.filter(x=>tournamentParityMatch(x,tournamentSelections.away));
@@ -463,21 +511,30 @@ summary='<b>Turnuva içi karşılaştırma:</b> '+safe(m.home)+' '+hf.label+' '+
 ' (%'+(hd?Math.round(hm.length/hd*100):0)+') · '+safe(m.away)+' '+af.label+' '+am.length+'/'+ad+
 ' (%'+(ad?Math.round(am.length/ad*100):0)+').';
 }
-return '<section class="tournament-tools"><h3>🏆 TURNUVA VERİSİ FİLTRELERİ</h3>'+
+
+return '<section class="tournament-tools"><h3>🏆 '+labels[c]+' ÖZEL FİLTRELERİ</h3>'+
 '<div class="meta">Yalnızca '+labels[c]+' · 2026/27 sezonu · Arşivdeki tamamlanmış turnuva maçları. Diğer lig ve kupalar dahil değildir.</div>'+
 tournamentTeamPanel(m.home,"home",c)+
 tournamentTeamPanel(m.away,"away",c)+
-'<div class="tournament-summary">'+summary+'</div></section>';
+'<div class="tournament-summary">'+summary+'</div>'+
+'<button type="button" class="secondary" onclick="toggleTournamentTools()">Filtreleri kapat</button>'+
+'</section>';
 }
 function setTournamentFilter(side,key){
 tournamentSelections[side]=tournamentSelections[side]===key?"":key;
 if(activeDetailMatchId)openDetail(activeDetailMatchId);
-}
-
-function openDetail(id){
+}function openDetail(id){
 let m=allMatches.find(x=>String(x.id)===String(id));
 if(!m)return;
-activeDetailMatchId=String(id);
+
+const nextId=String(id);
+if(activeDetailMatchId!==nextId){
+tournamentSelections.home="";
+tournamentSelections.away="";
+tournamentToolsOpen=false;
+}
+activeDetailMatchId=nextId;
+
 let a=getA(m)||{},ss=a.scoreScenarios||[],sigs=a.signals||[],sp=a.specialSeries||[];
 $("detailTitle").textContent=`${m.home||""} – ${m.away||""}`;
 let scoreHTML=ss.length?`<div class="score-grid">
@@ -529,6 +586,10 @@ try{screen.orientation?.lock?.("landscape").catch(()=>{})}catch(e){}
 }
 function closeDetail(){
 $("detailScreen").classList.remove("open");
+activeDetailMatchId=null;
+tournamentToolsOpen=false;
+tournamentSelections.home="";
+tournamentSelections.away="";
 try{screen.orientation?.unlock?.()}catch(e){}
 document.body.style.overflow="";
 }
@@ -681,6 +742,7 @@ if(!confirm("Bütün skor takip geçmişi silinsin mi? Bu işlem geri alınamaz.
 localStorage.removeItem(SCORE_TRACKER_KEY);
 renderScoreTracker();
 }
+
 function render(){
 let q=$("search").value.toLocaleLowerCase("tr"),lg=$("league").value;
 let list=allMatches.filter(m=>{
