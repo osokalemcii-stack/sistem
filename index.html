@@ -80,7 +80,24 @@ h2{font-size:14px;margin:2px 0 12px;padding-bottom:9px;border-bottom:1px solid #
 .screen-section:not(#featured){display:block;scroll-margin-top:14px;margin:14px 0}
 .screen-section.screen-open{display:block}
 .screen-back{display:none}
-footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
+
+/* SKOR TAHMİN TAKİP MERKEZİ */
+.tracker-wrap{border:1px solid #8c6a29;border-radius:15px;padding:13px;margin:14px 0;background:linear-gradient(150deg,#302515dd,#17102d 75%)}
+.tracker-wrap h2{color:#ffe2a1;border-color:#8c6a29}
+.tracker-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.tracker-stat{background:#211735;border:1px solid #604b2c;border-radius:10px;padding:10px;text-align:center}
+.tracker-stat strong{display:block;font-size:21px;color:#ffe2a1}
+.tracker-stat span{font-size:10px;color:#c8bce0}
+.tracker-card{background:#17102d;border:1px solid #49316f;border-radius:10px;padding:11px;margin:8px 0}
+.tracker-card .teams{margin:5px 0}
+.tracker-card .tracker-line{font-size:11px;line-height:1.8;color:#d8cbed}
+.tracker-badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:bold;margin:3px}
+.tracker-badge.pending{background:#66501f;color:#ffe6a6}
+.tracker-badge.exact{background:#125b50;color:#a8ffe1}
+.tracker-badge.partial{background:#244e79;color:#c4e3ff}
+.tracker-badge.miss{background:#762e3d;color:#ffe0e5}
+.tracker-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tracker-actions button{font-size:10px}
 @media(max-width:900px){
  .groups{grid-template-columns:1fr}
  .detail-layout{grid-template-columns:1fr}
@@ -96,6 +113,7 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
  .section-menu{min-height:84px;padding:11px}
  .match-indicators{gap:3px}
  .match-indicators .pill{font-size:9px;padding:5px 6px}
+ .tracker-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(orientation:landscape) and (max-height:600px){
  .detail-layout{grid-template-columns:minmax(230px,.75fr) minmax(0,2fr)}
@@ -138,6 +156,22 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
   <h2>⭐ ÖNE ÇIKAN MAÇLAR (<span id="featuredCount">0</span>)</h2>
   <div id="featuredNote" class="note"></div>
   <div id="featuredGroups" class="groups"></div>
+ </section>
+
+ <section class="tracker-wrap" id="scoreTracker">
+  <h2>📊 SKOR TAHMİN TAKİP MERKEZİ</h2>
+  <div class="note">Sistemin ürettiği ilk yarı ve maç sonu skor adayları kaydedilir. Gerçekleşen skorlar bültenden kontrol edilir.</div>
+  <div class="tracker-stats">
+   <div class="tracker-stat"><strong id="trackerTotal">0</strong><span>Takip edilen</span></div>
+   <div class="tracker-stat"><strong id="trackerPending">0</strong><span>Sonuç bekleyen</span></div>
+   <div class="tracker-stat"><strong id="trackerExact">0</strong><span>Tam isabet</span></div>
+   <div class="tracker-stat"><strong id="trackerRate">-%</strong><span>İsabet oranı</span></div>
+  </div>
+  <div class="tracker-actions">
+   <button class="secondary" onclick="renderScoreTracker()">🔄 Takibi yenile</button>
+   <button class="secondary" onclick="clearScoreTracker()">🗑️ Takip geçmişini temizle</button>
+  </div>
+  <div id="trackerList"><div class="empty">Tahminler yükleniyor...</div></div>
  </section>
 
  <section class="section-menu-grid" aria-label="Analiz kategorileri">
@@ -230,7 +264,7 @@ function scorePair(s){
   :"Skor adayı yok";
 }
 
-/* YENİ SIRALAMA:
+/* SIRALAMA:
    1. Seri + örüntü toplamı
    2. Seri sayısı
    3. Örüntü sayısı
@@ -394,6 +428,168 @@ function closeDetail(){
  try{screen.orientation?.unlock?.()}catch(e){}
  document.body.style.overflow="";
 }
+
+/* =========================================================
+   SKOR TAHMİN TAKİP MERKEZİ
+   Tahminler ilk görüldüğünde saklanır; sonraki yenilemeler
+   eski tahminin üzerine yazmaz.
+   ========================================================= */
+const SCORE_TRACKER_KEY="tek_cift_score_tracker_v1";
+
+function readScoreTracker(){
+ try{
+  const raw=localStorage.getItem(SCORE_TRACKER_KEY);
+  const parsed=raw?JSON.parse(raw):[];
+  return Array.isArray(parsed)?parsed:[];
+ }catch(e){
+  console.warn("Skor takip kaydı okunamadı:",e);
+  return [];
+ }
+}
+function writeScoreTracker(items){
+ try{
+  localStorage.setItem(SCORE_TRACKER_KEY,JSON.stringify(items));
+  return true;
+ }catch(e){
+  console.warn("Skor takip kaydı yazılamadı:",e);
+  return false;
+ }
+}
+function cleanScore(value){
+ if(value===null||value===undefined)return "";
+ if(typeof value==="object"){
+  const h=value.home??value.homeScore??value.goalsHome;
+  const a=value.away??value.awayScore??value.goalsAway;
+  if(h!==undefined&&a!==undefined)value=`${h}-${a}`;
+  else return "";
+ }
+ const s=String(value).trim().replace(/\s+/g,"");
+ const match=s.match(/^(\d+)[-:](\d+)$/);
+ return match?`${Number(match[1])}-${Number(match[2])}`:"";
+}
+function scoreIsExact(predicted,actual){
+ const p=cleanScore(predicted),a=cleanScore(actual);
+ return !!p&&!!a&&p===a;
+}
+function captureSystemPredictions(){
+ const groups=predictions?.groups||[];
+ if(!groups.length)return;
+
+ const saved=readScoreTracker();
+ const known=new Set(saved.map(x=>String(x.id)));
+ let added=0;
+
+ groups.forEach(group=>{
+  (group.matches||[]).forEach(m=>{
+   const id=String(m.id??"");
+   if(!id||known.has(id))return;
+
+   const ht=cleanScore(m.featuredHalfTimeScore);
+   const ft=cleanScore(m.featuredScore);
+   if(!ht&&!ft)return;
+
+   saved.push({
+    id,
+    home:m.home||"Ev sahibi",
+    away:m.away||"Deplasman",
+    league:m.league||group.title||"",
+    country:m.country||"",
+    date:m.date||"",
+    predictedHalfTime:ht,
+    predictedFullTime:ft,
+    savedAt:new Date().toISOString()
+   });
+   known.add(id);
+   added++;
+  });
+ });
+
+ if(added)writeScoreTracker(saved);
+}
+function actualScoreFor(match,key){
+ if(!match)return "";
+ if(key==="ht")return cleanScore(match.halfTimeScore??match.halftimeScore??match.scoreHT);
+ return cleanScore(match.finalScore??match.fullTimeScore??match.scoreFT);
+}
+function trackerOutcome(item){
+ const match=allMatches.find(m=>String(m.id)===String(item.id));
+ const actualHT=actualScoreFor(match,"ht");
+ const actualFT=actualScoreFor(match,"ft");
+ const hasPredHT=!!cleanScore(item.predictedHalfTime);
+ const hasPredFT=!!cleanScore(item.predictedFullTime);
+ const hasActualHT=!!actualHT;
+ const hasActualFT=!!actualFT;
+
+ if(!hasActualHT||!hasActualFT){
+  return {status:"pending",label:"SONUÇ BEKLİYOR",actualHT,actualFT,match};
+ }
+
+ const htExact=hasPredHT&&scoreIsExact(item.predictedHalfTime,actualHT);
+ const ftExact=hasPredFT&&scoreIsExact(item.predictedFullTime,actualFT);
+
+ if((hasPredHT&&htExact)&&(hasPredFT&&ftExact)){
+  return {status:"exact",label:"İKİSİ DE TAM İSABET",actualHT,actualFT,match,htExact,ftExact};
+ }
+ if(htExact||ftExact){
+  return {status:"partial",label:"KISMİ İSABET",actualHT,actualFT,match,htExact,ftExact};
+ }
+ return {status:"miss",label:"İSABET YOK",actualHT,actualFT,match,htExact,ftExact};
+}
+function renderScoreTracker(){
+ const items=readScoreTracker();
+ const outcomes=items.map(item=>({item,result:trackerOutcome(item)}));
+ const pending=outcomes.filter(x=>x.result.status==="pending").length;
+ const completed=outcomes.length-pending;
+ const exact=outcomes.filter(x=>x.result.status==="exact").length;
+ const partial=outcomes.filter(x=>x.result.status==="partial").length;
+ const hitRate=completed?Math.round(((exact+partial)/completed)*100):null;
+
+ $("trackerTotal").textContent=items.length;
+ $("trackerPending").textContent=pending;
+ $("trackerExact").textContent=exact;
+ $("trackerRate").textContent=hitRate===null?"-%":`%${hitRate}`;
+
+ if(!items.length){
+  $("trackerList").innerHTML='<div class="empty">Henüz takip edilecek skor tahmini yok. Yeni analiz yüklendiğinde sistem tahminleri buraya kaydedilecek.</div>';
+  return;
+ }
+
+ outcomes.sort((a,b)=>{
+  const order={pending:0,exact:1,partial:2,miss:3};
+  return order[a.result.status]-order[b.result.status]||
+   (dateVal(b.item.date)?.getTime()||0)-(dateVal(a.item.date)?.getTime()||0);
+ });
+
+ $("trackerList").innerHTML=outcomes.map(({item,result})=>{
+  const htPred=item.predictedHalfTime||"Tahmin yok";
+  const ftPred=item.predictedFullTime||"Tahmin yok";
+  const htActual=result.actualHT||"Henüz yok";
+  const ftActual=result.actualFT||"Henüz yok";
+  const badge=`<span class="tracker-badge ${result.status}">${result.label}</span>`;
+  const htMark=result.status==="pending"?"":(result.htExact?" ✓":" ✕");
+  const ftMark=result.status==="pending"?"":(result.ftExact?" ✓":" ✕");
+
+  return `<article class="tracker-card">
+   <div class="meta">${safe(item.country)} · ${safe(item.league)} · ${dateText(item.date)}</div>
+   <div class="teams">${safe(item.home)} – ${safe(item.away)}</div>
+   ${badge}
+   <div class="tracker-line"><b>İlk yarı:</b> Tahmin ${safe(htPred)} · Gerçek ${safe(htActual)}${htMark}</div>
+   <div class="tracker-line"><b>Maç sonu:</b> Tahmin ${safe(ftPred)} · Gerçek ${safe(ftActual)}${ftMark}</div>
+  </article>`;
+ }).join("");
+
+ const summary=document.createElement("div");
+ summary.className="meta";
+ summary.style.margin="8px 2px";
+ summary.textContent=`Tam isabet: ${exact} · Kısmi isabet: ${partial} · Sonuçlanmış: ${completed} · Bekleyen: ${pending}. İsabet oranı, sonuçlanan maçlarda en az bir skorun tam tutmasına göre hesaplanır.`;
+ $("trackerList").prepend(summary);
+}
+function clearScoreTracker(){
+ if(!confirm("Bütün skor takip geçmişi silinsin mi? Bu işlem geri alınamaz."))return;
+ localStorage.removeItem(SCORE_TRACKER_KEY);
+ renderScoreTracker();
+}
+
 function render(){
  let q=$("search").value.toLocaleLowerCase("tr"),lg=$("league").value;
  let list=allMatches.filter(m=>{
@@ -423,6 +619,7 @@ function render(){
  $("statSignals").textContent=analysisMatches.length;
  $("statSpecial").textContent=analysisMatches.reduce((n,m)=>n+(m.specialSeries||[]).length,0);
  renderFeatured();
+ renderScoreTracker();
 }
 function renderFeatured(){
  let groups=predictions?.groups||[];
@@ -467,6 +664,10 @@ async function loadData(){
   analysisMatches=data.matches||[];
   analysisById=new Map(analysisMatches.map(m=>[String(m.id),m]));
   predictions=data.systemPredictions||null;
+
+  /* Yeni tahminleri geçmişe ekle; kayıtlı tahminleri değiştirme. */
+  captureSystemPredictions();
+
   let leagues=[...new Set(allMatches.map(m=>m.league).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
   let old=$("league").value;
   $("league").innerHTML='<option value="">Tüm ligler</option>'+leagues.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");
@@ -477,6 +678,7 @@ async function loadData(){
  }catch(e){
   $("summary").textContent="Veri yükleme hatası: "+e.message;
   $("allList").innerHTML=`<div class="empty">${safe(e.message)}</div>`;
+  renderScoreTracker();
  }finally{
   b.disabled=false;
   b.textContent="🔄 Verileri yenile";
