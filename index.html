@@ -124,7 +124,7 @@ footer{text-align:center;color:#9483b8;font-size:10px;padding:20px}
  <div class="toolbar">
   <input id="search" placeholder="Takım veya lig ara...">
   <select id="league"><option value="">Tüm ligler</option></select>
-  <select id="sort"><option value="priority">Öncelik: Tarih → Seri/Örüntü → Sinyal</option></select>
+  <select id="sort"><option value="priority">Öncelik: Seri + Örüntü sayısı</option></select>
  </div>
  <div class="info"><span id="summary">Veriler yükleniyor...</span><span id="updated"></span></div>
  <section class="stats">
@@ -229,22 +229,37 @@ function scorePair(s){
   ?safe(s.halfTimeScore)+" / "+safe(s.finalScore)
   :"Skor adayı yok";
 }
+
+/* YENİ SIRALAMA:
+   1. Seri + örüntü toplamı
+   2. Seri sayısı
+   3. Örüntü sayısı
+   4. Toplam sinyal
+   5. Kural desteği
+   6. Maç saati
+*/
 function sortList(list){
  return [...list].sort((a,b)=>{
-  let da=dateVal(a.date)?.getTime()??Infinity;
-  let db=dateVal(b.date)?.getTime()??Infinity;
-  if(da!==db)return da-db;
   let mechanismsA=countKind(a,"SERİ")+countKind(a,"ÖRÜNTÜ");
   let mechanismsB=countKind(b,"SERİ")+countKind(b,"ÖRÜNTÜ");
   if(mechanismsA!==mechanismsB)return mechanismsB-mechanismsA;
+
   let seriesDiff=countKind(b,"SERİ")-countKind(a,"SERİ");
   if(seriesDiff!==0)return seriesDiff;
+
   let patternDiff=countKind(b,"ÖRÜNTÜ")-countKind(a,"ÖRÜNTÜ");
   if(patternDiff!==0)return patternDiff;
+
   let signalDiff=countSignals(b)-countSignals(a);
   if(signalDiff!==0)return signalDiff;
+
   let sa=scoreCandidate(a),sb=scoreCandidate(b);
-  return (sb?.ruleSupport||0)-(sa?.ruleSupport||0);
+  let supportDiff=(sb?.ruleSupport||0)-(sa?.ruleSupport||0);
+  if(supportDiff!==0)return supportDiff;
+
+  let da=dateVal(a.date)?.getTime()??Infinity;
+  let db=dateVal(b.date)?.getTime()??Infinity;
+  return da-db;
  });
 }
 function sequenceHTML(seq){
