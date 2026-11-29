@@ -220,7 +220,7 @@ h1{font-size:19px}
 </div>
 <script>
 const $=id=>document.getElementById(id);
-let allMatches=[],analysisMatches=[],analysisById=new Map(),predictions=null,showFinished=false;
+let allMatches=[],analysisMatches=[],analysisById=new Map(),predictions=null,showFinished=false,historyMatches=[];
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function dateVal(v){
 if(!v)return null;
@@ -433,18 +433,56 @@ return d>=TOURNAMENT_SEASON_START&&d<=TOURNAMENT_SEASON_END;
 }
 function tournamentTeamHistory(team,c){
 const n=String(team||"").trim().toLocaleLowerCase("tr");
-return allMatches.filter(m=>{
-if(!tournamentSeasonMatch(m,c))return false;
+const unique=new Map();
+[...(historyMatches||[]),...(allMatches||[])].forEach(m=>{
+if(!m||!m.id||!tournamentSeasonMatch(m,c))return;
 const h=String(m.home||"").trim().toLocaleLowerCase("tr");
 const a=String(m.away||"").trim().toLocaleLowerCase("tr");
-return(h===n||a===n)&&!!tournamentScore(m.finalScore);
-}).sort((a,b)=>(dateVal(b.date)?.getTime()||0)-(dateVal(a.date)?.getTime()||0));
+if((h===n||a===n)&&tournamentScore(m.finalScore))unique.set(String(m.id),m);
+});
+return [...unique.values()].sort((a,b)=>
+(dateVal(b.date)?.getTime()||0)-(dateVal(a.date)?.getTime()||0)
+);
+}
+function tournamentSequence(matches,period){
+return [...matches].sort((a,b)=>
+(dateVal(a.date)?.getTime()||0)-(dateVal(b.date)?.getTime()||0)
+).map(m=>{
+const score=tournamentScore(period==="ht"?m.halfTimeScore:m.finalScore);
+return score?(score.home+score.away)%2:null;
+}).filter(v=>v!==null).slice(-12);
+}
+function tournamentRun(seq){
+if(!seq.length)return {length:0,last:null,next:null};
+const last=seq[seq.length-1];
+let length=0;
+for(let i=seq.length-1;i>=0&&seq[i]===last;i--)length++;
+return {length,last,next:last===1?0:1};
+}
+function tournamentPattern(seq){
+if(seq.length<4)return null;
+const tail=seq.slice(-4);
+if(tail[0]!==tail[2]||tail[1]!==tail[3]||tail[0]===tail[1])return null;
+return {name:"DÖNÜŞÜMLÜ",sequence:tail};
+}
+function tournamentScoreCandidates(matches){
+const counts=new Map();
+matches.forEach(m=>{
+const ht=tournamentScore(m.halfTimeScore);
+const ft=tournamentScore(m.finalScore);
+if(!ht||!ft)return;
+const pair=ht.home+"-"+ht.away+" / "+ft.home+"-"+ft.away;
+counts.set(pair,(counts.get(pair)||0)+1);
+});
+return [...counts.entries()]
+.sort((a,b)=>b[1]-a[1])
+.slice(0,3);
 }
 function tournamentParityMatch(m,k){
 const f=tournamentFilters.find(x=>x.key===k);
 if(!f)return false;
-const s=tournamentScore(f.period==="ht"?m.halfTimeScore:m.finalScore);
-return !!s&&((s.home+s.away)%2)===f.parity;
+const score=tournamentScore(f.period==="ht"?m.halfTimeScore:m.finalScore);
+return !!score&&((score.home+score.away)%2)===f.parity;
 }
 function tournamentTeamPanel(team,side,c){
 const hist=tournamentTeamHistory(team,c);
@@ -455,20 +493,47 @@ const eligible=selected
 :hist;
 const hits=selected?eligible.filter(m=>tournamentParityMatch(m,selected)):[];
 const pct=eligible.length?Math.round(hits.length/eligible.length*100):0;
+const seq=selected?tournamentSequence(eligible,filter.period):[];
+const run=tournamentRun(seq);
+const pattern=tournamentPattern(seq);
+const candidates=selected?tournamentScoreCandidates(hits):[];
+const parityName=v=>v===1?"TEK":"ÇİFT";
 const rows=(selected?hits:hist).slice(0,10).map(m=>
-'<div class="tournament-match"><b>'+safe(m.home)+' – '+safe(m.away)+'</b> · '+dateText(m.date)+
+'<div class="tournament-match"><b>'+
+safe(m.home)+' – '+safe(m.away)+'</b> · '+dateText(m.date)+
 '<br>İY '+safe(tournamentScore(m.halfTimeScore)?m.halfTimeScore:"-")+
 ' · MS '+safe(m.finalScore)+'</div>'
 ).join("");
-return '<div class="tournament-team"><div class="tournament-team-title">'+safe(team)+
-' · '+hist.length+' tamamlanmış turnuva maçı</div><div class="tournament-filters">'+
-tournamentFilters.map(f=>'<button type="button" class="tournament-filter '+(selected===f.key?"active":"")+
-'" onclick="setTournamentFilter(\''+side+'\',\''+f.key+'\')">'+f.label+'</button>').join("")+
-'</div><div class="tournament-result">'+
-(selected?'<b>'+filter.label+'</b>: '+hits.length+'/'+eligible.length+' uygun skor kaydı (%'+pct+').'+
-(eligible.length<hist.length?' Eksik skor kayıtları hesap dışında.':''):
-'Bir filtre seç; yalnızca bu takımın bu turnuvadaki maçları incelensin.')+
-'</div>'+(rows||'<div class="empty">Bu filtreye uygun skor kaydı bulunamadı.</div>')+'</div>';
+let result="Bir filtre seç; yalnızca bu takımın bu turnuvadaki geçmiş maçları incelensin.";
+if(selected){
+result=
+'<b>'+filter.label+'</b><br>'+
+'Uygun sonuç: '+hits.length+'/'+eligible.length+' (%'+pct+')'+
+'<br>Son 12 sonuç: '+
+(seq.length?seq.map(parityName).join(" → "):"Yeterli veri yok")+
+'<br>Mevcut seri: '+
+(run.length?run.length+' maç '+parityName(run.last):"Seri yok")+
+(run.length>=3?' · Tersine dönüş adayı: '+parityName(run.next):"")+
+'<br>Örüntü: '+
+(pattern?pattern.sequence.map(parityName).join(" → "):"Belirgin dönüşümlü örüntü yok")+
+'<br><br><b>En sık geçmiş skor çiftleri:</b><br>'+
+(candidates.length
+?candidates.map(x=>safe(x[0])+' · '+x[1]+' kez').join("<br>")
+:"Yeterli tekrarlı skor verisi yok");
+}
+return '<div class="tournament-team">'+
+'<div class="tournament-team-title">'+safe(team)+
+' · '+hist.length+' tamamlanmış turnuva maçı</div>'+
+'<div class="tournament-filters">'+
+tournamentFilters.map(f=>
+'<button type="button" class="tournament-filter '+
+(selected===f.key?"active":"")+
+'" onclick="setTournamentFilter(\''+side+'\',\''+f.key+'\')">'+
+f.label+'</button>'
+).join("")+
+'</div><div class="tournament-result">'+result+'</div>'+
+(rows||'<div class="empty">Arşivde uygun maç bulunamadı.</div>')+
+'</div>';
 }
 function toggleTournamentTools(){
 tournamentToolsOpen=!tournamentToolsOpen;
@@ -507,8 +572,10 @@ const hm=hh.filter(x=>tournamentParityMatch(x,tournamentSelections.home));
 const am=ah.filter(x=>tournamentParityMatch(x,tournamentSelections.away));
 const hd=hh.filter(x=>!!tournamentScore(hf.period==="ht"?x.halfTimeScore:x.finalScore)).length;
 const ad=ah.filter(x=>!!tournamentScore(af.period==="ht"?x.halfTimeScore:x.finalScore)).length;
-summary='<b>Turnuva içi karşılaştırma:</b> '+safe(m.home)+' '+hf.label+' '+hm.length+'/'+hd+
-' (%'+(hd?Math.round(hm.length/hd*100):0)+') · '+safe(m.away)+' '+af.label+' '+am.length+'/'+ad+
+summary='<b>Turnuva içi karşılaştırma:</b> '+
+safe(m.home)+' '+hf.label+' '+hm.length+'/'+hd+
+' (%'+(hd?Math.round(hm.length/hd*100):0)+') · '+
+safe(m.away)+' '+af.label+' '+am.length+'/'+ad+
 ' (%'+(ad?Math.round(am.length/ad*100):0)+').';
 }
 
@@ -523,7 +590,8 @@ tournamentTeamPanel(m.away,"away",c)+
 function setTournamentFilter(side,key){
 tournamentSelections[side]=tournamentSelections[side]===key?"":key;
 if(activeDetailMatchId)openDetail(activeDetailMatchId);
-}function openDetail(id){
+}
+function openDetail(id){
 let m=allMatches.find(x=>String(x.id)===String(id));
 if(!m)return;
 
@@ -801,14 +869,26 @@ b.disabled=true;
 b.textContent="Yükleniyor...";
 try{
 let stamp=Date.now();
-let [br,ar]=await Promise.all([
+let [br,ar,hr]=await Promise.all([
 fetch("./bulten.json?v="+stamp,{cache:"no-store"}),
-fetch("./analiz.json?v="+stamp,{cache:"no-store"})
+fetch("./analiz.json?v="+stamp,{cache:"no-store"}),
+fetch("./bulten_history.json?v="+stamp,{cache:"no-store"}).catch(()=>null)
 ]);
 if(!br.ok)throw Error("Bülten HTTP "+br.status);
 let bulletin=await br.json();
 if(!Array.isArray(bulletin))throw Error("bulten.json liste değil");
 allMatches=bulletin;
+historyMatches=[];
+if(hr&&hr.ok){
+try{
+const archive=await hr.json();
+historyMatches=Array.isArray(archive)
+?archive
+:(Array.isArray(archive.matches)?archive.matches:[]);
+}catch(e){
+console.warn("Turnuva arşivi okunamadı:",e);
+}
+}
 if(!ar.ok)throw Error("analiz.json HTTP "+ar.status);
 let data=await ar.json();
 analysisMatches=data.matches||[];
