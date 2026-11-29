@@ -98,6 +98,9 @@ h2{font-size:14px;margin:2px 0 12px;padding-bottom:9px;border-bottom:1px solid #
 .tracker-badge.miss{background:#762e3d;color:#ffe0e5}
 .tracker-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .tracker-actions button{font-size:10px}
+.tracker-hit-section{border:1px solid #277c61;border-radius:12px;padding:12px;margin:12px 0;background:linear-gradient(145deg,#102c27,#17102d)}
+.tracker-hit-section h3{color:#a8ffe1;font-size:13px;margin:2px 0 10px}
+.tracker-other-section h3{color:#d8cbed;font-size:13px;margin:18px 0 10px}
 @media(max-width:900px){
  .groups{grid-template-columns:1fr}
  .detail-layout{grid-template-columns:1fr}
@@ -171,7 +174,16 @@ h2{font-size:14px;margin:2px 0 12px;padding-bottom:9px;border-bottom:1px solid #
    <button class="secondary" onclick="renderScoreTracker()">🔄 Takibi yenile</button>
    <button class="secondary" onclick="clearScoreTracker()">🗑️ Takip geçmişini temizle</button>
   </div>
-  <div id="trackerList"><div class="empty">Tahminler yükleniyor...</div></div>
+
+  <section class="tracker-hit-section">
+   <h3>🏆 TUTAN MAÇLAR</h3>
+   <div id="trackerHitList"><div class="empty">Henüz tam isabetli maç yok.</div></div>
+  </section>
+
+  <section class="tracker-other-section">
+   <h3>📋 DİĞER TAKİP EDİLEN MAÇLAR</h3>
+   <div id="trackerList"><div class="empty">Tahminler yükleniyor...</div></div>
+  </section>
  </section>
 
  <section class="section-menu-grid" aria-label="Analiz kategorileri">
@@ -549,18 +561,7 @@ function renderScoreTracker(){
  $("trackerExact").textContent=exact;
  $("trackerRate").textContent=hitRate===null?"-%":`%${hitRate}`;
 
- if(!items.length){
-  $("trackerList").innerHTML='<div class="empty">Henüz takip edilecek skor tahmini yok. Yeni analiz yüklendiğinde sistem tahminleri buraya kaydedilecek.</div>';
-  return;
- }
-
- outcomes.sort((a,b)=>{
-  const order={pending:0,exact:1,partial:2,miss:3};
-  return order[a.result.status]-order[b.result.status]||
-   (dateVal(b.item.date)?.getTime()||0)-(dateVal(a.item.date)?.getTime()||0);
- });
-
- $("trackerList").innerHTML=outcomes.map(({item,result})=>{
+ function trackerCard(item,result){
   const htPred=item.predictedHalfTime||"Tahmin yok";
   const ftPred=item.predictedFullTime||"Tahmin yok";
   const htActual=result.actualHT||"Henüz yok";
@@ -576,7 +577,23 @@ function renderScoreTracker(){
    <div class="tracker-line"><b>İlk yarı:</b> Tahmin ${safe(htPred)} · Gerçek ${safe(htActual)}${htMark}</div>
    <div class="tracker-line"><b>Maç sonu:</b> Tahmin ${safe(ftPred)} · Gerçek ${safe(ftActual)}${ftMark}</div>
   </article>`;
- }).join("");
+ }
+
+ const hitItems=outcomes.filter(x=>x.result.status==="exact");
+ const otherItems=outcomes.filter(x=>x.result.status!=="exact");
+
+ $("trackerHitList").innerHTML=hitItems.length
+  ?hitItems.map(x=>trackerCard(x.item,x.result)).join("")
+  :'<div class="empty">Henüz ilk yarı ve maç sonu skorları birlikte tam tutan maç yok.</div>';
+
+ if(!items.length){
+  $("trackerList").innerHTML='<div class="empty">Henüz takip edilecek skor tahmini yok. Yeni analiz yüklendiğinde sistem tahminleri buraya kaydedilecek.</div>';
+  return;
+ }
+
+ $("trackerList").innerHTML=otherItems.length
+  ?otherItems.map(x=>trackerCard(x.item,x.result)).join("")
+  :'<div class="empty">Diğer takip edilen maç bulunmuyor.</div>';
 
  const summary=document.createElement("div");
  summary.className="meta";
