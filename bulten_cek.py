@@ -45,9 +45,14 @@ api_call_count = 0
 
 # ============================================================
 # 25 LIG
+# ÖNCELİK: AVRUPA KUPALARI
 # ============================================================
 
 LEAGUES = [
+    {"code":"l3","country":"Avrupa","league":"Şampiyonlar Ligi","api_name":"Europe: Champions League - League Phase"},
+    {"code":"l4","country":"Avrupa","league":"Avrupa Ligi","api_name":"Europe: Europa League - League Phase"},
+    {"code":"laz","country":"Avrupa","league":"Konferans Ligi","api_name":"Europe: Conference League - League Phase"},
+
     {"code":"l7c","country":"Türkiye","league":"Süper Lig","api_name":"Turkey: Super Lig"},
     {"code":"l79","country":"Türkiye","league":"1. Lig","api_name":"Turkey: 1. Lig"},
     {"code":"l30","country":"İngiltere","league":"Premier League","api_name":"England: Premier League"},
@@ -69,10 +74,7 @@ LEAGUES = [
     {"code":"l67","country":"İskoçya","league":"Premiership","api_name":"Scotland: Premiership"},
     {"code":"l12","country":"Avusturya","league":"Bundesliga","api_name":"Austria: Bundesliga"},
     {"code":"l13","country":"Azerbaycan","league":"Premier League","api_name":"Azerbaijan: Premier League"},
-    {"code":"l7k","country":"ABD","league":"MLS","api_name":"USA: Mls"},
-    {"code":"l3","country":"Avrupa","league":"Şampiyonlar Ligi","api_name":"Europe: Champions League - League Phase"},
-    {"code":"l4","country":"Avrupa","league":"Avrupa Ligi","api_name":"Europe: Europa League - League Phase"},
-    {"code":"laz","country":"Avrupa","league":"Konferans Ligi","api_name":"Europe: Conference League - League Phase"}
+    {"code":"l7k","country":"ABD","league":"MLS","api_name":"USA: Mls"}
 ]
 
 # ============================================================
