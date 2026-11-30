@@ -1,33 +1,11 @@
 {
-  "updatedAt": "2026-11-29T15:30:54.374467+00:00",
+  "updatedAt": "2026-11-30T05:15:46.860992+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
-    "cycleDateFrom": "2026-11-22",
-    "cycleDateTo": "2026-12-13",
-    "completedLeagues": [
-      "l19",
-      "l3",
-      "l30",
-      "l31",
-      "l3a",
-      "l3d",
-      "l3g",
-      "l3k",
-      "l3n",
-      "l4",
-      "l4a",
-      "l4b",
-      "l58",
-      "l5u",
-      "l66",
-      "l6s",
-      "l6t",
-      "l79",
-      "l7c",
-      "l7x",
-      "laz"
-    ],
+    "cycleDateFrom": "2026-11-23",
+    "cycleDateTo": "2026-12-14",
+    "completedLeagues": [],
     "nextOffsets": {},
     "failedLeagues": []
   },
@@ -493479,10 +493457,10 @@
       "home": "Qarabag",
       "away": "Sumqayit",
       "referee": "",
-      "status": "45",
-      "statusCode": "live",
-      "finalScore": "1-1",
-      "halfTimeScore": "1-1",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "4-2",
+      "halfTimeScore": "2-1",
       "homeMatches": [
         {
           "date": "2026-11-22T13:00:00Z",
@@ -494630,8 +494608,8 @@
       "home": "Ried",
       "away": "Hartberg",
       "referee": "Stefan Macanovic, Austria",
-      "status": "17",
-      "statusCode": "live",
+      "status": "FT",
+      "statusCode": "final",
       "finalScore": "0-0",
       "halfTimeScore": "0-0",
       "homeMatches": [
@@ -494897,10 +494875,10 @@
       "home": "Sturm Graz",
       "away": "Tirol",
       "referee": "Stefan Ebner, Austria",
-      "status": "19",
-      "statusCode": "live",
-      "finalScore": "0-0",
-      "halfTimeScore": "0-0",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "1-2",
+      "halfTimeScore": "0-2",
       "homeMatches": [
         {
           "date": "2026-11-26T20:00:00Z",
@@ -500292,10 +500270,10 @@
       "home": "Hearts",
       "away": "Celtic",
       "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "3-1",
+      "halfTimeScore": "0-0",
       "homeMatches": [
         {
           "date": "2026-11-26T17:45:00Z",
@@ -503042,10 +503020,10 @@
       "home": "Salzburg",
       "away": "LASK",
       "referee": "Christian-Petru Ciochirca, Austria",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "1-1",
+      "halfTimeScore": "0-0",
       "homeMatches": [
         {
           "date": "2026-11-26T17:45:00Z",
@@ -517932,6 +517910,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-11-29T15:00:00Z",
+          "home": "Hearts",
+          "away": "Celtic",
+          "halfTimeScore": "0-0",
+          "finalScore": "3-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 3,
+          "league": "Premiership",
+          "referee": ""
+        },
+        {
           "date": "2026-11-26T20:00:00Z",
           "home": "Torreense",
           "away": "Celtic",
@@ -518526,6 +518517,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-11-29T15:00:00Z",
+          "home": "Hearts",
+          "away": "Celtic",
+          "halfTimeScore": "0-0",
+          "finalScore": "3-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 1,
+          "league": "Premiership",
+          "referee": ""
+        },
         {
           "date": "2026-11-26T17:45:00Z",
           "home": "Hearts",
@@ -525563,6 +525567,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-11-29T16:00:00Z",
+          "home": "Salzburg",
+          "away": "LASK",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "Bundesliga",
+          "referee": "Christian-Petru Ciochirca, Austria"
+        },
         {
           "date": "2026-11-26T17:45:00Z",
           "home": "Salzburg",
@@ -543787,6 +543804,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-11-29T15:00:00Z",
+          "home": "Hearts",
+          "away": "Celtic",
+          "halfTimeScore": "0-0",
+          "finalScore": "3-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 3,
+          "league": "Premiership",
+          "referee": ""
+        },
+        {
           "date": "2026-11-26T20:00:00Z",
           "home": "Torreense",
           "away": "Celtic",
@@ -546590,6 +546620,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-11-29T13:30:00Z",
+          "home": "Ried",
+          "away": "Hartberg",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 0,
+          "league": "Bundesliga",
+          "referee": "Stefan Macanovic, Austria"
+        },
         {
           "date": "2026-11-21T16:00:00Z",
           "home": "LASK",
@@ -549475,6 +549518,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-11-29T15:00:00Z",
+          "home": "Hearts",
+          "away": "Celtic",
+          "halfTimeScore": "0-0",
+          "finalScore": "3-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 1,
+          "league": "Premiership",
+          "referee": ""
+        },
+        {
           "date": "2026-11-26T17:45:00Z",
           "home": "Hearts",
           "away": "Monaco",
@@ -551259,6 +551315,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-11-29T16:00:00Z",
+          "home": "Salzburg",
+          "away": "LASK",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "Bundesliga",
+          "referee": "Christian-Petru Ciochirca, Austria"
+        },
         {
           "date": "2026-11-24T17:45:00Z",
           "home": "Bodø/Glimt",
@@ -561350,6 +561419,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-11-29T13:30:00Z",
+          "home": "Ried",
+          "away": "Hartberg",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 0,
+          "league": "Bundesliga",
+          "referee": "Stefan Macanovic, Austria"
+        },
+        {
           "date": "2026-11-22T13:30:00Z",
           "home": "Wolfsberger AC",
           "away": "Ried",
@@ -561468,6 +561550,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-11-29T13:30:00Z",
+          "home": "Sturm Graz",
+          "away": "Tirol",
+          "halfTimeScore": "0-2",
+          "finalScore": "1-2",
+          "teamGoalsHT": 2,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 1,
+          "league": "Bundesliga",
+          "referee": "Stefan Ebner, Austria"
+        },
         {
           "date": "2026-11-21T16:00:00Z",
           "home": "Tirol",
@@ -564490,6 +564585,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-11-29T13:00:00Z",
+          "home": "Qarabag",
+          "away": "Sumqayit",
+          "halfTimeScore": "2-1",
+          "finalScore": "4-2",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 2,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 4,
+          "league": "Premier League",
+          "referee": ""
+        },
         {
           "date": "2026-11-20T15:00:00Z",
           "home": "Sumqayit",
@@ -567709,6 +567817,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-11-29T13:30:00Z",
+          "home": "Sturm Graz",
+          "away": "Tirol",
+          "halfTimeScore": "0-2",
+          "finalScore": "1-2",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 2,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 2,
+          "league": "Bundesliga",
+          "referee": "Stefan Ebner, Austria"
+        },
         {
           "date": "2026-11-26T20:00:00Z",
           "home": "Hoffenheim",
@@ -572975,6 +573096,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-11-29T13:00:00Z",
+          "home": "Qarabag",
+          "away": "Sumqayit",
+          "halfTimeScore": "2-1",
+          "finalScore": "4-2",
+          "teamGoalsHT": 2,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 4,
+          "opponentGoalsFT": 2,
+          "league": "Premier League",
+          "referee": ""
+        },
         {
           "date": "2026-11-22T13:00:00Z",
           "home": "Kapaz",
@@ -587937,6 +588071,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-11-29T13:00:00Z",
+          "home": "Qarabag",
+          "away": "Sumqayit",
+          "halfTimeScore": "2-1",
+          "finalScore": "4-2",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 2,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 4,
+          "league": "Premier League",
+          "referee": ""
+        },
+        {
           "date": "2026-11-20T15:00:00Z",
           "home": "Sumqayit",
           "away": "Sabah FC",
@@ -590577,6 +590724,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-11-29T13:30:00Z",
+          "home": "Ried",
+          "away": "Hartberg",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 0,
+          "league": "Bundesliga",
+          "referee": "Stefan Macanovic, Austria"
+        },
         {
           "date": "2026-11-21T16:00:00Z",
           "home": "LASK",
@@ -609287,6 +609447,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-11-29T13:30:00Z",
+          "home": "Sturm Graz",
+          "away": "Tirol",
+          "halfTimeScore": "0-2",
+          "finalScore": "1-2",
+          "teamGoalsHT": 2,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 1,
+          "league": "Bundesliga",
+          "referee": "Stefan Ebner, Austria"
+        },
+        {
           "date": "2026-11-21T16:00:00Z",
           "home": "Tirol",
           "away": "A. Lustenau",
@@ -613435,6 +613608,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-11-29T13:30:00Z",
+          "home": "Ried",
+          "away": "Hartberg",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 0,
+          "league": "Bundesliga",
+          "referee": "Stefan Macanovic, Austria"
+        },
         {
           "date": "2026-11-22T13:30:00Z",
           "home": "Wolfsberger AC",
@@ -639052,6 +639238,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-11-29T15:00:00Z",
+          "home": "Hearts",
+          "away": "Celtic",
+          "halfTimeScore": "0-0",
+          "finalScore": "3-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 1,
+          "league": "Premiership",
+          "referee": ""
+        },
+        {
           "date": "2026-11-26T17:45:00Z",
           "home": "Hearts",
           "away": "Monaco",
@@ -639567,6 +639766,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-11-29T13:30:00Z",
+          "home": "Sturm Graz",
+          "away": "Tirol",
+          "halfTimeScore": "0-2",
+          "finalScore": "1-2",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 2,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 2,
+          "league": "Bundesliga",
+          "referee": "Stefan Ebner, Austria"
+        },
+        {
           "date": "2026-11-26T20:00:00Z",
           "home": "Hoffenheim",
           "away": "Sturm Graz",
@@ -639765,6 +639977,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-11-29T16:00:00Z",
+          "home": "Salzburg",
+          "away": "LASK",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "Bundesliga",
+          "referee": "Christian-Petru Ciochirca, Austria"
+        },
         {
           "date": "2026-11-26T17:45:00Z",
           "home": "Salzburg",
@@ -640123,6 +640348,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-11-29T16:00:00Z",
+          "home": "Salzburg",
+          "away": "LASK",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "Bundesliga",
+          "referee": "Christian-Petru Ciochirca, Austria"
+        },
+        {
           "date": "2026-11-24T17:45:00Z",
           "home": "Bodø/Glimt",
           "away": "LASK",
@@ -640479,6 +640717,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-11-29T13:00:00Z",
+          "home": "Qarabag",
+          "away": "Sumqayit",
+          "halfTimeScore": "2-1",
+          "finalScore": "4-2",
+          "teamGoalsHT": 2,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 4,
+          "opponentGoalsFT": 2,
+          "league": "Premier League",
+          "referee": ""
+        },
         {
           "date": "2026-11-22T13:00:00Z",
           "home": "Kapaz",
