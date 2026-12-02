@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T06:10:41.512811+00:00",
+  "generatedAt": "2026-12-02T11:46:29.646348+00:00",
   "source": "SportStatsAPI",
   "method": {
     "minimumStreak": 4,
@@ -28,11 +28,11 @@
     "note": "Seri kırılma beklentisi istatistiksel garanti değildir. Veri yetersizse pazar DEĞİŞKEN bırakılır."
   },
   "summary": {
-    "sourceMatches": 3000,
+    "sourceMatches": 3004,
     "finishedMatches": 2592,
-    "upcomingMatches": 407,
-    "matchesWithSignals": 370,
-    "totalSignals": 809,
+    "upcomingMatches": 411,
+    "matchesWithSignals": 374,
+    "totalSignals": 818,
     "systemPredictionCount": 9
   },
   "systemPredictions": {
@@ -13952,6 +13952,598 @@
       "maxSeriesLength": 8,
       "maxPatternLength": 0,
       "summary": "4 sinyal: 4 seri, 0 örüntü. En güçlü skor adayı: 1-1."
+    },
+    {
+      "id": "m9mf1",
+      "date": "2026-12-16T17:30:00Z",
+      "country": "Suudi Arabistan",
+      "league": "Saudi Professional League",
+      "home": "Al Fayha",
+      "away": "Al Nassr",
+      "referee": "",
+      "signals": [
+        {
+          "ruleId": "A3_EV",
+          "rule": "İY TOPLAM SERİ (EV)",
+          "kind": "SERİ",
+          "length": 5,
+          "last": "ÇİFT",
+          "sequence": [
+            "ÇİFT",
+            "ÇİFT",
+            "ÇİFT",
+            "ÇİFT",
+            "ÇİFT"
+          ],
+          "expected": "TEK",
+          "explanation": "Son 5 maçta aralıksız ÇİFT oluştu. Serinin kırılma senaryosu TEK.",
+          "market": "İY",
+          "marketDecision": "TEK",
+          "consistency": "UYUMLU",
+          "consistencyText": "Sinyal ve İY pazarı aynı sonucu gösteriyor: TEK."
+        },
+        {
+          "ruleId": "B1_EV",
+          "rule": "MS TOPLAM ÖRÜNTÜ (EV)",
+          "kind": "ÖRÜNTÜ",
+          "length": 5,
+          "pattern": "DÖNÜŞÜMLÜ",
+          "sequence": [
+            "ÇİFT",
+            "TEK",
+            "ÇİFT",
+            "TEK",
+            "ÇİFT"
+          ],
+          "expected": "ÇİFT",
+          "explanation": "5 maçlık dönüşümlü örüntüsü: ÇİFT - TEK - ÇİFT - TEK - ÇİFT. Sonraki değer beklentisi ÇİFT.",
+          "market": "MS",
+          "marketDecision": "ÇİFT",
+          "consistency": "UYUMLU",
+          "consistencyText": "Sinyal ve MS pazarı aynı sonucu gösteriyor: ÇİFT."
+        },
+        {
+          "ruleId": "B2_EV",
+          "rule": "MS TAKIM GOLÜ (EV)",
+          "kind": "SERİ",
+          "length": 5,
+          "last": "ÇİFT",
+          "sequence": [
+            "ÇİFT",
+            "ÇİFT",
+            "ÇİFT",
+            "ÇİFT",
+            "ÇİFT"
+          ],
+          "expected": "TEK",
+          "explanation": "Son 5 maçta aralıksız ÇİFT oluştu. Serinin kırılma senaryosu TEK.",
+          "market": "MS EV",
+          "marketDecision": "TEK",
+          "consistency": "UYUMLU",
+          "consistencyText": "Sinyal ve MS EV pazarı aynı sonucu gösteriyor: TEK."
+        },
+        {
+          "ruleId": "B2_DEP",
+          "rule": "MS TAKIM GOLÜ (DEP)",
+          "kind": "SERİ",
+          "length": 7,
+          "last": "TEK",
+          "sequence": [
+            "TEK",
+            "TEK",
+            "TEK",
+            "TEK",
+            "TEK",
+            "TEK",
+            "TEK"
+          ],
+          "expected": "ÇİFT",
+          "explanation": "Son 7 maçta aralıksız TEK oluştu. Serinin kırılma senaryosu ÇİFT.",
+          "market": "MS DEP",
+          "marketDecision": "ÇİFT",
+          "consistency": "UYUMLU",
+          "consistencyText": "Sinyal ve MS DEP pazarı aynı sonucu gösteriyor: ÇİFT."
+        }
+      ],
+      "expectations": {
+        "İY": "TEK",
+        "İY EV": "DEĞİŞKEN",
+        "İY DEP": "DEĞİŞKEN",
+        "MS": "ÇİFT",
+        "MS EV": "TEK",
+        "MS DEP": "ÇİFT"
+      },
+      "rawExpectations": {
+        "İY": "TEK",
+        "İY EV": "DEĞİŞKEN",
+        "İY DEP": "DEĞİŞKEN",
+        "MS": "ÇİFT",
+        "MS EV": "TEK",
+        "MS DEP": "ÇİFT"
+      },
+      "expectationDetails": {
+        "İY": {
+          "decision": "TEK",
+          "votes": {
+            "TEK": 5,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "EV TAKIMI": {
+              "TEK": 5,
+              "ÇİFT": 0
+            },
+            "DEP TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "HAKEM": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının maçları - toplam İY gol",
+              "group": "EV TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 1,
+              "evenCount": 8,
+              "expected": "TEK",
+              "kind": "SERİ",
+              "length": 5,
+              "weight": 5,
+              "sequence": [
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT"
+              ],
+              "summary": "Son 5 maçlık seri̇ çıktısı: TEK."
+            },
+            {
+              "source": "DEP takımının maçları - toplam İY gol",
+              "group": "DEP TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 5,
+              "evenCount": 4,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 9 maçta 5 TEK, 4 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "Hakem maçları - toplam İY gol",
+              "group": "HAKEM",
+              "sampleCount": 0,
+              "totalSampleCount": 0,
+              "expected": null,
+              "weight": 0,
+              "summary": "Kullanılabilir geçmiş veri yok."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "İY EV": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının kendi attığı İY golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 6,
+              "evenCount": 3,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT"
+              ],
+              "summary": "Son 9 maçta 6 TEK, 3 ÇİFT; yeterli seri veya örüntü yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "İY DEP": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "DEP takımının kendi attığı İY golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 5,
+              "evenCount": 4,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK"
+              ],
+              "summary": "Son 9 maçta 5 TEK, 4 ÇİFT; yeterli seri veya örüntü yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "MS": {
+          "decision": "ÇİFT",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 5
+          },
+          "groupVotes": {
+            "EV TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 5
+            },
+            "DEP TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "HAKEM": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının maçları - toplam MS gol",
+              "group": "EV TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 3,
+              "evenCount": 6,
+              "expected": "ÇİFT",
+              "kind": "ÖRÜNTÜ",
+              "length": 5,
+              "weight": 5,
+              "sequence": [
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT"
+              ],
+              "summary": "Son 5 maçlık örüntü çıktısı: ÇİFT."
+            },
+            {
+              "source": "DEP takımının maçları - toplam MS gol",
+              "group": "DEP TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 5,
+              "evenCount": 4,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 9 maçta 5 TEK, 4 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "Hakem maçları - toplam MS gol",
+              "group": "HAKEM",
+              "sampleCount": 0,
+              "totalSampleCount": 0,
+              "expected": null,
+              "weight": 0,
+              "summary": "Kullanılabilir geçmiş veri yok."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "MS EV": {
+          "decision": "TEK",
+          "votes": {
+            "TEK": 5,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 5,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının kendi attığı MS golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 2,
+              "evenCount": 7,
+              "expected": "TEK",
+              "kind": "SERİ",
+              "length": 5,
+              "weight": 5,
+              "sequence": [
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT"
+              ],
+              "summary": "Son 5 maçlık seri̇ çıktısı: TEK."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "MS DEP": {
+          "decision": "ÇİFT",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 7
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 7
+            }
+          },
+          "sources": [
+            {
+              "source": "DEP takımının kendi attığı MS golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 8,
+              "evenCount": 1,
+              "expected": "ÇİFT",
+              "kind": "SERİ",
+              "length": 7,
+              "weight": 7,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK"
+              ],
+              "summary": "Son 7 maçlık seri̇ çıktısı: ÇİFT."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        }
+      },
+      "scoreScenarios": [
+        {
+          "halfTimeScore": "0-1",
+          "finalScore": "0-2",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "ÇİFT",
+            "İY DEP": "TEK",
+            "MS": "ÇİFT",
+            "MS EV": "ÇİFT",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 17,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY",
+            "MS",
+            "MS DEP"
+          ]
+        },
+        {
+          "halfTimeScore": "0-1",
+          "finalScore": "0-4",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "ÇİFT",
+            "İY DEP": "TEK",
+            "MS": "ÇİFT",
+            "MS EV": "ÇİFT",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 17,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY",
+            "MS",
+            "MS DEP"
+          ]
+        },
+        {
+          "halfTimeScore": "0-1",
+          "finalScore": "0-6",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "ÇİFT",
+            "İY DEP": "TEK",
+            "MS": "ÇİFT",
+            "MS EV": "ÇİFT",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 17,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY",
+            "MS",
+            "MS DEP"
+          ]
+        },
+        {
+          "halfTimeScore": "0-1",
+          "finalScore": "1-2",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "ÇİFT",
+            "İY DEP": "TEK",
+            "MS": "TEK",
+            "MS EV": "TEK",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 17,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY",
+            "MS EV",
+            "MS DEP"
+          ]
+        },
+        {
+          "halfTimeScore": "0-1",
+          "finalScore": "1-4",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "ÇİFT",
+            "İY DEP": "TEK",
+            "MS": "TEK",
+            "MS EV": "TEK",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 17,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY",
+            "MS EV",
+            "MS DEP"
+          ]
+        },
+        {
+          "halfTimeScore": "0-1",
+          "finalScore": "1-6",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "ÇİFT",
+            "İY DEP": "TEK",
+            "MS": "TEK",
+            "MS EV": "TEK",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 17,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY",
+            "MS EV",
+            "MS DEP"
+          ]
+        }
+      ],
+      "scenarioAnalysis": {
+        "available": true,
+        "compatibleCount": 6,
+        "fixedMarketCount": 4,
+        "selectedParities": {
+          "İY": "TEK",
+          "İY EV": "DEĞİŞKEN",
+          "İY DEP": "DEĞİŞKEN",
+          "MS": "ÇİFT",
+          "MS EV": "TEK",
+          "MS DEP": "ÇİFT"
+        },
+        "reason": "Skor adayları bağımsız pazar beklentileriyle karşılaştırılır. Pazar beklentileri skor adaylarından türetilmez. Tüm beklentiler aynı anda sağlanamıyorsa en fazla pazarı eşleştiren adaylar gösterilir."
+      },
+      "consistencySummary": {
+        "compatible": 4,
+        "conflicting": 0,
+        "uncertain": 0
+      },
+      "specialSeries": [],
+      "dataQuality": {
+        "homeHistory": 9,
+        "awayHistory": 9,
+        "refereeHistory": 0
+      },
+      "signalCount": 4,
+      "seriesCount": 3,
+      "patternCount": 1,
+      "maxSeriesLength": 7,
+      "maxPatternLength": 5,
+      "summary": "4 sinyal: 3 seri, 1 örüntü. En güçlü skor adayı: 0-2."
     },
     {
       "id": "m98da",
@@ -89747,6 +90339,560 @@
       "summary": "2 sinyal: 2 seri, 0 örüntü. En güçlü skor adayı: 1-1."
     },
     {
+      "id": "m9mf6",
+      "date": "2026-12-16T14:45:00Z",
+      "country": "Suudi Arabistan",
+      "league": "Saudi Professional League",
+      "home": "Al Shabab",
+      "away": "Neom SC",
+      "referee": "",
+      "signals": [
+        {
+          "ruleId": "B2_EV",
+          "rule": "MS TAKIM GOLÜ (EV)",
+          "kind": "ÖRÜNTÜ",
+          "length": 9,
+          "pattern": "DÖNÜŞÜMLÜ",
+          "sequence": [
+            "TEK",
+            "ÇİFT",
+            "TEK",
+            "ÇİFT",
+            "TEK",
+            "ÇİFT",
+            "TEK",
+            "ÇİFT",
+            "TEK"
+          ],
+          "expected": "TEK",
+          "explanation": "9 maçlık dönüşümlü örüntüsü: TEK - ÇİFT - TEK - ÇİFT - TEK - ÇİFT - TEK - ÇİFT - TEK. Sonraki değer beklentisi TEK.",
+          "market": "MS EV",
+          "marketDecision": "TEK",
+          "consistency": "UYUMLU",
+          "consistencyText": "Sinyal ve MS EV pazarı aynı sonucu gösteriyor: TEK."
+        },
+        {
+          "ruleId": "B2_DEP",
+          "rule": "MS TAKIM GOLÜ (DEP)",
+          "kind": "SERİ",
+          "length": 5,
+          "last": "ÇİFT",
+          "sequence": [
+            "ÇİFT",
+            "ÇİFT",
+            "ÇİFT",
+            "ÇİFT",
+            "ÇİFT"
+          ],
+          "expected": "TEK",
+          "explanation": "Son 5 maçta aralıksız ÇİFT oluştu. Serinin kırılma senaryosu TEK.",
+          "market": "MS DEP",
+          "marketDecision": "TEK",
+          "consistency": "UYUMLU",
+          "consistencyText": "Sinyal ve MS DEP pazarı aynı sonucu gösteriyor: TEK."
+        }
+      ],
+      "expectations": {
+        "İY": "DEĞİŞKEN",
+        "İY EV": "TEK",
+        "İY DEP": "DEĞİŞKEN",
+        "MS": "TEK",
+        "MS EV": "TEK",
+        "MS DEP": "TEK"
+      },
+      "rawExpectations": {
+        "İY": "DEĞİŞKEN",
+        "İY EV": "TEK",
+        "İY DEP": "DEĞİŞKEN",
+        "MS": "TEK",
+        "MS EV": "TEK",
+        "MS DEP": "TEK"
+      },
+      "expectationDetails": {
+        "İY": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "EV TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "DEP TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "HAKEM": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının maçları - toplam İY gol",
+              "group": "EV TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 3,
+              "evenCount": 6,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 9 maçta 3 TEK, 6 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "DEP takımının maçları - toplam İY gol",
+              "group": "DEP TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 3,
+              "evenCount": 6,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT"
+              ],
+              "summary": "Son 9 maçta 3 TEK, 6 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "Hakem maçları - toplam İY gol",
+              "group": "HAKEM",
+              "sampleCount": 0,
+              "totalSampleCount": 0,
+              "expected": null,
+              "weight": 0,
+              "summary": "Kullanılabilir geçmiş veri yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "İY EV": {
+          "decision": "TEK",
+          "votes": {
+            "TEK": 4,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 4,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının kendi attığı İY golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 3,
+              "evenCount": 6,
+              "expected": "TEK",
+              "kind": "ÖRÜNTÜ",
+              "length": 4,
+              "weight": 4,
+              "sequence": [
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "TEK"
+              ],
+              "summary": "Son 4 maçlık örüntü çıktısı: TEK."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "İY DEP": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "DEP takımının kendi attığı İY golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 4,
+              "evenCount": 5,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "ÇİFT"
+              ],
+              "summary": "Son 9 maçta 4 TEK, 5 ÇİFT; yeterli seri veya örüntü yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "MS": {
+          "decision": "TEK",
+          "votes": {
+            "TEK": 5,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "EV TAKIMI": {
+              "TEK": 5,
+              "ÇİFT": 0
+            },
+            "DEP TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "HAKEM": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının maçları - toplam MS gol",
+              "group": "EV TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 4,
+              "evenCount": 5,
+              "expected": "TEK",
+              "kind": "ÖRÜNTÜ",
+              "length": 5,
+              "weight": 5,
+              "sequence": [
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "TEK"
+              ],
+              "summary": "Son 5 maçlık örüntü çıktısı: TEK."
+            },
+            {
+              "source": "DEP takımının maçları - toplam MS gol",
+              "group": "DEP TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 5,
+              "evenCount": 4,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK"
+              ],
+              "summary": "Son 9 maçta 5 TEK, 4 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "Hakem maçları - toplam MS gol",
+              "group": "HAKEM",
+              "sampleCount": 0,
+              "totalSampleCount": 0,
+              "expected": null,
+              "weight": 0,
+              "summary": "Kullanılabilir geçmiş veri yok."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "MS EV": {
+          "decision": "TEK",
+          "votes": {
+            "TEK": 9,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 9,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının kendi attığı MS golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 5,
+              "evenCount": 4,
+              "expected": "TEK",
+              "kind": "ÖRÜNTÜ",
+              "length": 9,
+              "weight": 9,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 9 maçlık örüntü çıktısı: TEK."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "MS DEP": {
+          "decision": "TEK",
+          "votes": {
+            "TEK": 5,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 5,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "DEP takımının kendi attığı MS golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 2,
+              "evenCount": 7,
+              "expected": "TEK",
+              "kind": "SERİ",
+              "length": 5,
+              "weight": 5,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT"
+              ],
+              "summary": "Son 5 maçlık seri̇ çıktısı: TEK."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        }
+      },
+      "scoreScenarios": [
+        {
+          "halfTimeScore": "1-0",
+          "finalScore": "1-0",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "TEK",
+            "İY DEP": "ÇİFT",
+            "MS": "TEK",
+            "MS EV": "TEK",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 18,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "1-0",
+          "finalScore": "1-1",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "TEK",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "TEK",
+            "MS DEP": "TEK"
+          },
+          "ruleSupport": 18,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS EV",
+            "MS DEP"
+          ]
+        },
+        {
+          "halfTimeScore": "1-0",
+          "finalScore": "1-2",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "TEK",
+            "İY DEP": "ÇİFT",
+            "MS": "TEK",
+            "MS EV": "TEK",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 18,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "1-0",
+          "finalScore": "1-3",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "TEK",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "TEK",
+            "MS DEP": "TEK"
+          },
+          "ruleSupport": 18,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS EV",
+            "MS DEP"
+          ]
+        },
+        {
+          "halfTimeScore": "1-0",
+          "finalScore": "1-4",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "TEK",
+            "İY DEP": "ÇİFT",
+            "MS": "TEK",
+            "MS EV": "TEK",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 18,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "1-0",
+          "finalScore": "1-5",
+          "parities": {
+            "İY": "TEK",
+            "İY EV": "TEK",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "TEK",
+            "MS DEP": "TEK"
+          },
+          "ruleSupport": 18,
+          "matchedMarkets": 3,
+          "checkedMarkets": 4,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS EV",
+            "MS DEP"
+          ]
+        }
+      ],
+      "scenarioAnalysis": {
+        "available": true,
+        "compatibleCount": 6,
+        "fixedMarketCount": 4,
+        "selectedParities": {
+          "İY": "DEĞİŞKEN",
+          "İY EV": "TEK",
+          "İY DEP": "DEĞİŞKEN",
+          "MS": "TEK",
+          "MS EV": "TEK",
+          "MS DEP": "TEK"
+        },
+        "reason": "Skor adayları bağımsız pazar beklentileriyle karşılaştırılır. Pazar beklentileri skor adaylarından türetilmez. Tüm beklentiler aynı anda sağlanamıyorsa en fazla pazarı eşleştiren adaylar gösterilir."
+      },
+      "consistencySummary": {
+        "compatible": 2,
+        "conflicting": 0,
+        "uncertain": 0
+      },
+      "specialSeries": [],
+      "dataQuality": {
+        "homeHistory": 9,
+        "awayHistory": 9,
+        "refereeHistory": 0
+      },
+      "signalCount": 2,
+      "seriesCount": 1,
+      "patternCount": 1,
+      "maxSeriesLength": 5,
+      "maxPatternLength": 9,
+      "summary": "2 sinyal: 1 seri, 1 örüntü. En güçlü skor adayı: 1-0."
+    },
+    {
       "id": "m908t",
       "date": "2026-12-06T16:30:00Z",
       "country": "İngiltere",
@@ -150323,6 +151469,556 @@
       "summary": "2 sinyal: 0 seri, 2 örüntü. En güçlü skor adayı: 0-1."
     },
     {
+      "id": "m2j5m",
+      "date": "2026-12-16T17:00:00Z",
+      "country": "Yunanistan",
+      "league": "Super League",
+      "home": "Atromitos",
+      "away": "AEK Athens",
+      "referee": "",
+      "signals": [
+        {
+          "ruleId": "B2_EV",
+          "rule": "MS TAKIM GOLÜ (EV)",
+          "kind": "ÖRÜNTÜ",
+          "length": 4,
+          "pattern": "DÖNÜŞÜMLÜ",
+          "sequence": [
+            "TEK",
+            "ÇİFT",
+            "TEK",
+            "ÇİFT"
+          ],
+          "expected": "ÇİFT",
+          "explanation": "4 maçlık dönüşümlü örüntüsü: TEK - ÇİFT - TEK - ÇİFT. Sonraki değer beklentisi ÇİFT.",
+          "market": "MS EV",
+          "marketDecision": "ÇİFT",
+          "consistency": "UYUMLU",
+          "consistencyText": "Sinyal ve MS EV pazarı aynı sonucu gösteriyor: ÇİFT."
+        },
+        {
+          "ruleId": "B2_DEP",
+          "rule": "MS TAKIM GOLÜ (DEP)",
+          "kind": "ÖRÜNTÜ",
+          "length": 4,
+          "pattern": "DÖNÜŞÜMLÜ",
+          "sequence": [
+            "ÇİFT",
+            "TEK",
+            "ÇİFT",
+            "TEK"
+          ],
+          "expected": "TEK",
+          "explanation": "4 maçlık dönüşümlü örüntüsü: ÇİFT - TEK - ÇİFT - TEK. Sonraki değer beklentisi TEK.",
+          "market": "MS DEP",
+          "marketDecision": "TEK",
+          "consistency": "UYUMLU",
+          "consistencyText": "Sinyal ve MS DEP pazarı aynı sonucu gösteriyor: TEK."
+        }
+      ],
+      "expectations": {
+        "İY": "DEĞİŞKEN",
+        "İY EV": "DEĞİŞKEN",
+        "İY DEP": "DEĞİŞKEN",
+        "MS": "ÇİFT",
+        "MS EV": "ÇİFT",
+        "MS DEP": "TEK"
+      },
+      "rawExpectations": {
+        "İY": "DEĞİŞKEN",
+        "İY EV": "DEĞİŞKEN",
+        "İY DEP": "DEĞİŞKEN",
+        "MS": "ÇİFT",
+        "MS EV": "ÇİFT",
+        "MS DEP": "TEK"
+      },
+      "expectationDetails": {
+        "İY": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "EV TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "DEP TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "HAKEM": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının maçları - toplam İY gol",
+              "group": "EV TAKIMI",
+              "sampleCount": 10,
+              "totalSampleCount": 10,
+              "oddCount": 6,
+              "evenCount": 4,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK"
+              ],
+              "summary": "Son 10 maçta 6 TEK, 4 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "DEP takımının maçları - toplam İY gol",
+              "group": "DEP TAKIMI",
+              "sampleCount": 12,
+              "totalSampleCount": 15,
+              "oddCount": 5,
+              "evenCount": 7,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 12 maçta 5 TEK, 7 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "Hakem maçları - toplam İY gol",
+              "group": "HAKEM",
+              "sampleCount": 0,
+              "totalSampleCount": 0,
+              "expected": null,
+              "weight": 0,
+              "summary": "Kullanılabilir geçmiş veri yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "İY EV": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının kendi attığı İY golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 10,
+              "totalSampleCount": 10,
+              "oddCount": 6,
+              "evenCount": 4,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT"
+              ],
+              "summary": "Son 10 maçta 6 TEK, 4 ÇİFT; yeterli seri veya örüntü yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "İY DEP": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "DEP takımının kendi attığı İY golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 12,
+              "totalSampleCount": 15,
+              "oddCount": 6,
+              "evenCount": 6,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 12 maçta 6 TEK, 6 ÇİFT; yeterli seri veya örüntü yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "MS": {
+          "decision": "ÇİFT",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 5
+          },
+          "groupVotes": {
+            "EV TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "DEP TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 5
+            },
+            "HAKEM": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının maçları - toplam MS gol",
+              "group": "EV TAKIMI",
+              "sampleCount": 10,
+              "totalSampleCount": 10,
+              "oddCount": 4,
+              "evenCount": 6,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT"
+              ],
+              "summary": "Son 10 maçta 4 TEK, 6 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "DEP takımının maçları - toplam MS gol",
+              "group": "DEP TAKIMI",
+              "sampleCount": 12,
+              "totalSampleCount": 15,
+              "oddCount": 8,
+              "evenCount": 4,
+              "expected": "ÇİFT",
+              "kind": "SERİ",
+              "length": 5,
+              "weight": 5,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK"
+              ],
+              "summary": "Son 5 maçlık seri̇ çıktısı: ÇİFT."
+            },
+            {
+              "source": "Hakem maçları - toplam MS gol",
+              "group": "HAKEM",
+              "sampleCount": 0,
+              "totalSampleCount": 0,
+              "expected": null,
+              "weight": 0,
+              "summary": "Kullanılabilir geçmiş veri yok."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "MS EV": {
+          "decision": "ÇİFT",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 4
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 4
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının kendi attığı MS golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 10,
+              "totalSampleCount": 10,
+              "oddCount": 8,
+              "evenCount": 2,
+              "expected": "ÇİFT",
+              "kind": "ÖRÜNTÜ",
+              "length": 4,
+              "weight": 4,
+              "sequence": [
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT"
+              ],
+              "summary": "Son 4 maçlık örüntü çıktısı: ÇİFT."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "MS DEP": {
+          "decision": "TEK",
+          "votes": {
+            "TEK": 4,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 4,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "DEP takımının kendi attığı MS golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 12,
+              "totalSampleCount": 15,
+              "oddCount": 7,
+              "evenCount": 5,
+              "expected": "TEK",
+              "kind": "ÖRÜNTÜ",
+              "length": 4,
+              "weight": 4,
+              "sequence": [
+                "TEK",
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 4 maçlık örüntü çıktısı: TEK."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        }
+      },
+      "scoreScenarios": [
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "ÇİFT",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 9,
+          "matchedMarkets": 2,
+          "checkedMarkets": 3,
+          "matchingMarketNames": [
+            "MS",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "0-2",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "ÇİFT",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 9,
+          "matchedMarkets": 2,
+          "checkedMarkets": 3,
+          "matchingMarketNames": [
+            "MS",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "0-4",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "ÇİFT",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 9,
+          "matchedMarkets": 2,
+          "checkedMarkets": 3,
+          "matchingMarketNames": [
+            "MS",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "0-6",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "ÇİFT",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 9,
+          "matchedMarkets": 2,
+          "checkedMarkets": 3,
+          "matchingMarketNames": [
+            "MS",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "TEK",
+            "MS DEP": "TEK"
+          },
+          "ruleSupport": 9,
+          "matchedMarkets": 2,
+          "checkedMarkets": 3,
+          "matchingMarketNames": [
+            "MS",
+            "MS DEP"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "1-3",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "TEK",
+            "MS DEP": "TEK"
+          },
+          "ruleSupport": 9,
+          "matchedMarkets": 2,
+          "checkedMarkets": 3,
+          "matchingMarketNames": [
+            "MS",
+            "MS DEP"
+          ]
+        }
+      ],
+      "scenarioAnalysis": {
+        "available": true,
+        "compatibleCount": 6,
+        "fixedMarketCount": 3,
+        "selectedParities": {
+          "İY": "DEĞİŞKEN",
+          "İY EV": "DEĞİŞKEN",
+          "İY DEP": "DEĞİŞKEN",
+          "MS": "ÇİFT",
+          "MS EV": "ÇİFT",
+          "MS DEP": "TEK"
+        },
+        "reason": "Skor adayları bağımsız pazar beklentileriyle karşılaştırılır. Pazar beklentileri skor adaylarından türetilmez. Tüm beklentiler aynı anda sağlanamıyorsa en fazla pazarı eşleştiren adaylar gösterilir."
+      },
+      "consistencySummary": {
+        "compatible": 2,
+        "conflicting": 0,
+        "uncertain": 0
+      },
+      "specialSeries": [],
+      "dataQuality": {
+        "homeHistory": 10,
+        "awayHistory": 15,
+        "refereeHistory": 0
+      },
+      "signalCount": 2,
+      "seriesCount": 0,
+      "patternCount": 2,
+      "maxSeriesLength": 0,
+      "maxPatternLength": 4,
+      "summary": "2 sinyal: 0 seri, 2 örüntü. En güçlü skor adayı: 0-0."
+    },
+    {
       "id": "m98df",
       "date": "2026-12-13T18:30:00Z",
       "country": "Almanya",
@@ -185543,6 +187239,535 @@
       "dataQuality": {
         "homeHistory": 12,
         "awayHistory": 13,
+        "refereeHistory": 0
+      },
+      "signalCount": 1,
+      "seriesCount": 0,
+      "patternCount": 1,
+      "maxSeriesLength": 0,
+      "maxPatternLength": 6,
+      "summary": "1 sinyal: 0 seri, 1 örüntü. En güçlü skor adayı: 1-0."
+    },
+    {
+      "id": "m9mf0",
+      "date": "2026-12-16T14:30:00Z",
+      "country": "Suudi Arabistan",
+      "league": "Saudi Professional League",
+      "home": "Al Fateh",
+      "away": "Al Kholood",
+      "referee": "",
+      "signals": [
+        {
+          "ruleId": "B2_EV",
+          "rule": "MS TAKIM GOLÜ (EV)",
+          "kind": "ÖRÜNTÜ",
+          "length": 6,
+          "pattern": "DÖNÜŞÜMLÜ",
+          "sequence": [
+            "ÇİFT",
+            "TEK",
+            "ÇİFT",
+            "TEK",
+            "ÇİFT",
+            "TEK"
+          ],
+          "expected": "TEK",
+          "explanation": "6 maçlık dönüşümlü örüntüsü: ÇİFT - TEK - ÇİFT - TEK - ÇİFT - TEK. Sonraki değer beklentisi TEK.",
+          "market": "MS EV",
+          "marketDecision": "TEK",
+          "consistency": "UYUMLU",
+          "consistencyText": "Sinyal ve MS EV pazarı aynı sonucu gösteriyor: TEK."
+        }
+      ],
+      "expectations": {
+        "İY": "DEĞİŞKEN",
+        "İY EV": "ÇİFT",
+        "İY DEP": "DEĞİŞKEN",
+        "MS": "DEĞİŞKEN",
+        "MS EV": "TEK",
+        "MS DEP": "DEĞİŞKEN"
+      },
+      "rawExpectations": {
+        "İY": "DEĞİŞKEN",
+        "İY EV": "ÇİFT",
+        "İY DEP": "DEĞİŞKEN",
+        "MS": "DEĞİŞKEN",
+        "MS EV": "TEK",
+        "MS DEP": "DEĞİŞKEN"
+      },
+      "expectationDetails": {
+        "İY": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "EV TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "DEP TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "HAKEM": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının maçları - toplam İY gol",
+              "group": "EV TAKIMI",
+              "sampleCount": 10,
+              "totalSampleCount": 10,
+              "oddCount": 5,
+              "evenCount": 5,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT"
+              ],
+              "summary": "Son 10 maçta 5 TEK, 5 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "DEP takımının maçları - toplam İY gol",
+              "group": "DEP TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 3,
+              "evenCount": 6,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT"
+              ],
+              "summary": "Son 9 maçta 3 TEK, 6 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "Hakem maçları - toplam İY gol",
+              "group": "HAKEM",
+              "sampleCount": 0,
+              "totalSampleCount": 0,
+              "expected": null,
+              "weight": 0,
+              "summary": "Kullanılabilir geçmiş veri yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "İY EV": {
+          "decision": "ÇİFT",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 4
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 4
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının kendi attığı İY golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 10,
+              "totalSampleCount": 10,
+              "oddCount": 5,
+              "evenCount": 5,
+              "expected": "ÇİFT",
+              "kind": "ÖRÜNTÜ",
+              "length": 4,
+              "weight": 4,
+              "sequence": [
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT"
+              ],
+              "summary": "Son 4 maçlık örüntü çıktısı: ÇİFT."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "İY DEP": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "DEP takımının kendi attığı İY golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 4,
+              "evenCount": 5,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 9 maçta 4 TEK, 5 ÇİFT; yeterli seri veya örüntü yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "MS": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "EV TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "DEP TAKIMI": {
+              "TEK": 0,
+              "ÇİFT": 0
+            },
+            "HAKEM": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının maçları - toplam MS gol",
+              "group": "EV TAKIMI",
+              "sampleCount": 10,
+              "totalSampleCount": 10,
+              "oddCount": 4,
+              "evenCount": 6,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 10 maçta 4 TEK, 6 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "DEP takımının maçları - toplam MS gol",
+              "group": "DEP TAKIMI",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 5,
+              "evenCount": 4,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "TEK",
+                "TEK",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 9 maçta 5 TEK, 4 ÇİFT; yeterli seri veya örüntü yok."
+            },
+            {
+              "source": "Hakem maçları - toplam MS gol",
+              "group": "HAKEM",
+              "sampleCount": 0,
+              "totalSampleCount": 0,
+              "expected": null,
+              "weight": 0,
+              "summary": "Kullanılabilir geçmiş veri yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        },
+        "MS EV": {
+          "decision": "TEK",
+          "votes": {
+            "TEK": 6,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 6,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "EV takımının kendi attığı MS golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 10,
+              "totalSampleCount": 10,
+              "oddCount": 4,
+              "evenCount": 6,
+              "expected": "TEK",
+              "kind": "ÖRÜNTÜ",
+              "length": 6,
+              "weight": 6,
+              "sequence": [
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT",
+                "TEK"
+              ],
+              "summary": "Son 6 maçlık örüntü çıktısı: TEK."
+            }
+          ],
+          "supportCount": 1,
+          "conflict": false
+        },
+        "MS DEP": {
+          "decision": "DEĞİŞKEN",
+          "votes": {
+            "TEK": 0,
+            "ÇİFT": 0
+          },
+          "groupVotes": {
+            "DOĞRUDAN": {
+              "TEK": 0,
+              "ÇİFT": 0
+            }
+          },
+          "sources": [
+            {
+              "source": "DEP takımının kendi attığı MS golleri",
+              "group": "DOĞRUDAN",
+              "sampleCount": 9,
+              "totalSampleCount": 9,
+              "oddCount": 2,
+              "evenCount": 7,
+              "expected": null,
+              "kind": null,
+              "length": 0,
+              "weight": 0,
+              "sequence": [
+                "TEK",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "ÇİFT",
+                "TEK",
+                "ÇİFT"
+              ],
+              "summary": "Son 9 maçta 2 TEK, 7 ÇİFT; yeterli seri veya örüntü yok."
+            }
+          ],
+          "supportCount": 0,
+          "conflict": false
+        }
+      },
+      "scoreScenarios": [
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "1-0",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "TEK",
+            "MS EV": "TEK",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 10,
+          "matchedMarkets": 2,
+          "checkedMarkets": 2,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "TEK",
+            "MS DEP": "TEK"
+          },
+          "ruleSupport": 10,
+          "matchedMarkets": 2,
+          "checkedMarkets": 2,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "1-2",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "TEK",
+            "MS EV": "TEK",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 10,
+          "matchedMarkets": 2,
+          "checkedMarkets": 2,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "1-3",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "TEK",
+            "MS DEP": "TEK"
+          },
+          "ruleSupport": 10,
+          "matchedMarkets": 2,
+          "checkedMarkets": 2,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "1-4",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "TEK",
+            "MS EV": "TEK",
+            "MS DEP": "ÇİFT"
+          },
+          "ruleSupport": 10,
+          "matchedMarkets": 2,
+          "checkedMarkets": 2,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS EV"
+          ]
+        },
+        {
+          "halfTimeScore": "0-0",
+          "finalScore": "1-5",
+          "parities": {
+            "İY": "ÇİFT",
+            "İY EV": "ÇİFT",
+            "İY DEP": "ÇİFT",
+            "MS": "ÇİFT",
+            "MS EV": "TEK",
+            "MS DEP": "TEK"
+          },
+          "ruleSupport": 10,
+          "matchedMarkets": 2,
+          "checkedMarkets": 2,
+          "matchingMarketNames": [
+            "İY EV",
+            "MS EV"
+          ]
+        }
+      ],
+      "scenarioAnalysis": {
+        "available": true,
+        "compatibleCount": 6,
+        "fixedMarketCount": 2,
+        "selectedParities": {
+          "İY": "DEĞİŞKEN",
+          "İY EV": "ÇİFT",
+          "İY DEP": "DEĞİŞKEN",
+          "MS": "DEĞİŞKEN",
+          "MS EV": "TEK",
+          "MS DEP": "DEĞİŞKEN"
+        },
+        "reason": "Skor adayları bağımsız pazar beklentileriyle karşılaştırılır. Pazar beklentileri skor adaylarından türetilmez. Tüm beklentiler aynı anda sağlanamıyorsa en fazla pazarı eşleştiren adaylar gösterilir."
+      },
+      "consistencySummary": {
+        "compatible": 1,
+        "conflicting": 0,
+        "uncertain": 0
+      },
+      "specialSeries": [],
+      "dataQuality": {
+        "homeHistory": 10,
+        "awayHistory": 9,
         "refereeHistory": 0
       },
       "signalCount": 1,
