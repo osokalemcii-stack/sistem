@@ -521307,11 +521307,11 @@
     "date": "2026-12-03T14:40:00Z",
     "home": "Al Shabab",
     "away": "Al Ettifaq",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Ali Al-Qahtani, Saudi Arabia",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-0",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-11-26T15:05:00Z",
@@ -521563,7 +521563,34 @@
         "referee": "Abdullah Al-Owaidan, Saudi Arabia"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-11-27T17:30:00Z",
+        "home": "Al Ittihad",
+        "away": "Neom SC",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Saudi Professional League",
+        "referee": "Ali Al-Qahtani, Saudi Arabia"
+      },
+      {
+        "date": "2026-09-09T15:55:00Z",
+        "home": "Al Kholood",
+        "away": "Al Shabab",
+        "halfTimeScore": "1-1",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Saudi Professional League",
+        "referee": "Ali Al-Qahtani, Saudi Arabia"
+      }
+    ]
   },
   {
     "id": "m9meo",
@@ -521572,11 +521599,11 @@
     "date": "2026-12-03T14:45:00Z",
     "home": "Al Taawon",
     "away": "Abha",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Abdullah Zarban, Saudi Arabia",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "2-1",
+    "halfTimeScore": "1-0",
     "homeMatches": [
       {
         "date": "2026-11-28T17:30:00Z",
@@ -521811,11 +521838,11 @@
     "date": "2026-12-03T17:30:00Z",
     "home": "Al Hilal",
     "away": "Al Diriyah",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Georgi Kabakov, Bulgaria",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "3-0",
+    "halfTimeScore": "1-0",
     "homeMatches": [
       {
         "date": "2026-11-28T14:20:00Z",
@@ -522067,7 +522094,60 @@
         "referee": "Abdullah Al-Owaidan, Saudi Arabia"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-11-26T20:00:00Z",
+        "home": "Sunderland",
+        "away": "Jagiellonia",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Avrupa Ligi",
+        "referee": "Georgi Kabakov, Bulgaria"
+      },
+      {
+        "date": "2026-10-22T19:00:00Z",
+        "home": "Celtic",
+        "away": "Celta Vigo",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Avrupa Ligi",
+        "referee": "Georgi Kabakov, Bulgaria"
+      },
+      {
+        "date": "2026-10-13T19:00:00Z",
+        "home": "Viking",
+        "away": "Bayern Munich",
+        "halfTimeScore": "2-0",
+        "finalScore": "3-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Şampiyonlar Ligi",
+        "referee": "Georgi Kabakov, Bulgaria"
+      },
+      {
+        "date": "2026-09-08T19:00:00Z",
+        "home": "Lille",
+        "away": "Betis",
+        "halfTimeScore": "2-1",
+        "finalScore": "2-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Şampiyonlar Ligi",
+        "referee": "Georgi Kabakov, Bulgaria"
+      }
+    ]
   },
   {
     "id": "m908j",
@@ -522076,11 +522156,11 @@
     "date": "2026-12-03T20:00:00Z",
     "home": "Tottenham",
     "away": "Fulham",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Paul Tierney, England",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-1",
+    "halfTimeScore": "0-1",
     "homeMatches": [
       {
         "date": "2026-11-29T14:05:00Z",
@@ -522371,7 +522451,99 @@
         "referee": "Michael Salisbury, England"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-11-28T15:00:00Z",
+        "home": "Leeds",
+        "away": "Coventry",
+        "halfTimeScore": "2-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-10-25T14:00:00Z",
+        "home": "Crystal Palace",
+        "away": "Newcastle",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-10-17T11:30:00Z",
+        "home": "Everton",
+        "away": "Chelsea",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-10-10T11:30:00Z",
+        "home": "Arsenal",
+        "away": "Leeds",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-09-19T11:30:00Z",
+        "home": "Millwall",
+        "away": "West Ham",
+        "halfTimeScore": "2-0",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-09-05T14:00:00Z",
+        "home": "Manchester City",
+        "away": "Coventry",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-08-29T11:30:00Z",
+        "home": "Middlesbrough",
+        "away": "West Brom",
+        "halfTimeScore": "0-0",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Paul Tierney, England"
+      }
+    ]
   },
   {
     "id": "m9mep",
@@ -564339,6 +564511,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-03T20:00:00Z",
+        "home": "Tottenham",
+        "away": "Fulham",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
         "date": "2026-11-29T14:05:00Z",
         "home": "Fulham",
         "away": "Bournemouth",
@@ -571740,6 +571925,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-03T20:00:00Z",
+        "home": "Tottenham",
+        "away": "Fulham",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
         "date": "2026-11-29T14:05:00Z",
         "home": "Sunderland",
         "away": "Tottenham",
@@ -577357,6 +577555,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-03T14:45:00Z",
+        "home": "Al Taawon",
+        "away": "Abha",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 2,
+        "league": "Saudi Professional League",
+        "referee": "Abdullah Zarban, Saudi Arabia"
+      },
       {
         "date": "2026-11-26T15:05:00Z",
         "home": "Abha",
@@ -599958,6 +600169,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-03T14:45:00Z",
+        "home": "Al Taawon",
+        "away": "Abha",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 2,
+        "league": "Saudi Professional League",
+        "referee": "Abdullah Zarban, Saudi Arabia"
+      },
+      {
         "date": "2026-11-26T15:05:00Z",
         "home": "Abha",
         "away": "Al Shabab",
@@ -600518,6 +600742,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-03T17:30:00Z",
+        "home": "Al Hilal",
+        "away": "Al Diriyah",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 3,
+        "league": "Saudi Professional League",
+        "referee": "Georgi Kabakov, Bulgaria"
+      },
       {
         "date": "2026-11-26T17:30:00Z",
         "home": "Al Faisaly",
@@ -611883,6 +612120,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-03T17:30:00Z",
+        "home": "Al Hilal",
+        "away": "Al Diriyah",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 3,
+        "opponentGoalsFT": 0,
+        "league": "Saudi Professional League",
+        "referee": "Georgi Kabakov, Bulgaria"
+      },
+      {
         "date": "2026-11-28T14:20:00Z",
         "home": "Al Ettifaq",
         "away": "Al Hilal",
@@ -620629,6 +620879,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-03T14:45:00Z",
+        "home": "Al Taawon",
+        "away": "Abha",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 2,
+        "opponentGoalsFT": 1,
+        "league": "Saudi Professional League",
+        "referee": "Abdullah Zarban, Saudi Arabia"
+      },
+      {
         "date": "2026-11-28T17:30:00Z",
         "home": "Al Ahli SC",
         "away": "Al Taawon",
@@ -623628,6 +623891,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-03T14:40:00Z",
+        "home": "Al Shabab",
+        "away": "Al Ettifaq",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 1,
+        "league": "Saudi Professional League",
+        "referee": "Ali Al-Qahtani, Saudi Arabia"
+      },
+      {
         "date": "2026-11-28T14:20:00Z",
         "home": "Al Ettifaq",
         "away": "Al Hilal",
@@ -625303,6 +625579,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-03T20:00:00Z",
+        "home": "Tottenham",
+        "away": "Fulham",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
       {
         "date": "2026-11-29T14:05:00Z",
         "home": "Fulham",
@@ -636115,6 +636404,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-03T14:40:00Z",
+        "home": "Al Shabab",
+        "away": "Al Ettifaq",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 0,
+        "league": "Saudi Professional League",
+        "referee": "Ali Al-Qahtani, Saudi Arabia"
+      },
       {
         "date": "2026-11-26T15:05:00Z",
         "home": "Abha",
@@ -665079,6 +665381,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-03T20:00:00Z",
+        "home": "Tottenham",
+        "away": "Fulham",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
         "date": "2026-11-29T14:05:00Z",
         "home": "Sunderland",
         "away": "Tottenham",
@@ -666464,6 +666779,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-03T14:40:00Z",
+        "home": "Al Shabab",
+        "away": "Al Ettifaq",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 1,
+        "league": "Saudi Professional League",
+        "referee": "Ali Al-Qahtani, Saudi Arabia"
+      },
+      {
         "date": "2026-11-28T14:20:00Z",
         "home": "Al Ettifaq",
         "away": "Al Hilal",
@@ -666874,6 +667202,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-03T14:40:00Z",
+        "home": "Al Shabab",
+        "away": "Al Ettifaq",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 0,
+        "league": "Saudi Professional League",
+        "referee": "Ali Al-Qahtani, Saudi Arabia"
+      },
       {
         "date": "2026-11-26T15:05:00Z",
         "home": "Abha",
@@ -668543,6 +668884,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-03T17:30:00Z",
+        "home": "Al Hilal",
+        "away": "Al Diriyah",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 3,
+        "opponentGoalsFT": 0,
+        "league": "Saudi Professional League",
+        "referee": "Georgi Kabakov, Bulgaria"
+      },
+      {
         "date": "2026-11-28T14:20:00Z",
         "home": "Al Ettifaq",
         "away": "Al Hilal",
@@ -668661,6 +669015,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-03T14:45:00Z",
+        "home": "Al Taawon",
+        "away": "Abha",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 2,
+        "league": "Saudi Professional League",
+        "referee": "Abdullah Zarban, Saudi Arabia"
+      },
       {
         "date": "2026-11-26T15:05:00Z",
         "home": "Abha",
