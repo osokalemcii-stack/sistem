@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T05:33:52.728037+00:00",
+  "updatedAt": "2026-12-09T11:15:40.860294+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
@@ -559675,12 +559675,12 @@
       "country": "Yunanistan",
       "league": "Super League",
       "leagueCode": "l3n",
-      "date": "2026-12-05T18:00:00Z",
+      "date": "2026-12-23T18:00:00Z",
       "home": "Olympiacos Piraeus",
       "away": "AEK Athens",
       "referee": "",
-      "status": "Postp.",
-      "statusCode": "postponed",
+      "status": "NS",
+      "statusCode": "scheduled",
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
@@ -559894,6 +559894,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-12-08T20:00:00Z",
+          "home": "AEK Athens",
+          "away": "Galatasaray",
+          "halfTimeScore": "1-1",
+          "finalScore": "3-3",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 3,
+          "league": "Şampiyonlar Ligi",
+          "referee": "Sandro Schärer, Switzerland"
+        },
         {
           "date": "2026-11-29T19:00:00Z",
           "home": "AEK Athens",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T05:33:54.714287+00:00",
+  "generatedAt": "2026-12-09T11:15:42.370923+00:00",
   "source": "SportStatsAPI",
   "method": {
     "minimumStreak": 4,
@@ -30,7 +30,7 @@
   "summary": {
     "sourceMatches": 3194,
     "finishedMatches": 2807,
-    "upcomingMatches": 385,
+    "upcomingMatches": 386,
     "matchesWithSignals": 332,
     "totalSignals": 671,
     "systemPredictionCount": 9
