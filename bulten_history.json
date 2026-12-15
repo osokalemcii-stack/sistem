@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T21:44:25.655654+00:00",
+  "updatedAt": "2026-12-15T05:43:55.634880+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
-    "cycleDateFrom": "2026-12-07",
-    "cycleDateTo": "2026-12-28",
+    "cycleDateFrom": "2026-12-08",
+    "cycleDateTo": "2026-12-29",
     "completedLeagues": [],
     "nextOffsets": {},
     "failedLeagues": []
@@ -679885,8 +679885,8 @@
       "home": "Hull",
       "away": "Tottenham",
       "referee": "Tony Harrington, England",
-      "status": "80",
-      "statusCode": "live",
+      "status": "FT",
+      "statusCode": "final",
       "finalScore": "2-0",
       "halfTimeScore": "2-0",
       "homeMatches": [
@@ -681388,9 +681388,9 @@
       "home": "Espanyol",
       "away": "Celta Vigo",
       "referee": "César Soto Grado, Spain",
-      "status": "82",
-      "statusCode": "live",
-      "finalScore": "1-0",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "1-1",
       "halfTimeScore": "1-0",
       "homeMatches": [
         {
@@ -682826,9 +682826,9 @@
       "home": "Benfica",
       "away": "Braga",
       "referee": "David Rafael Oliveira da Silva, Portugal",
-      "status": "67",
-      "statusCode": "live",
-      "finalScore": "2-2",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "3-2",
       "halfTimeScore": "1-0",
       "homeMatches": [
         {
@@ -689606,7 +689606,7 @@
       "country": "Suudi Arabistan",
       "league": "Saudi Professional League",
       "leagueCode": "l66",
-      "date": "2026-12-15T17:30:00Z",
+      "date": "2026-12-15T17:00:00Z",
       "home": "Al Ahli SC",
       "away": "Al Ettifaq",
       "referee": "",
@@ -695894,7 +695894,7 @@
       "country": "Suudi Arabistan",
       "league": "Saudi Professional League",
       "leagueCode": "l66",
-      "date": "2026-12-16T17:30:00Z",
+      "date": "2026-12-16T16:00:00Z",
       "home": "Al Fayha",
       "away": "Al Nassr",
       "referee": "",
@@ -708799,7 +708799,7 @@
       "country": "Suudi Arabistan",
       "league": "Saudi Professional League",
       "leagueCode": "l66",
-      "date": "2026-12-17T17:30:00Z",
+      "date": "2026-12-17T16:00:00Z",
       "home": "Al Hilal",
       "away": "Abha",
       "referee": "",
@@ -714980,7 +714980,7 @@
       "country": "Suudi Arabistan",
       "league": "Saudi Professional League",
       "leagueCode": "l66",
-      "date": "2026-12-18T17:30:00Z",
+      "date": "2026-12-18T14:45:00Z",
       "home": "Al Taawon",
       "away": "Al Faisaly",
       "referee": "",
@@ -717868,6 +717868,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-14T20:00:00Z",
+          "home": "Hull",
+          "away": "Tottenham",
+          "halfTimeScore": "2-0",
+          "finalScore": "2-0",
+          "teamGoalsHT": 2,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 0,
+          "league": "Premier League",
+          "referee": "Tony Harrington, England"
+        },
+        {
           "date": "2026-12-05T15:00:00Z",
           "home": "Bournemouth",
           "away": "Hull",
@@ -718315,6 +718328,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-12-14T20:00:00Z",
+          "home": "Hull",
+          "away": "Tottenham",
+          "halfTimeScore": "2-0",
+          "finalScore": "2-0",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 2,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 2,
+          "league": "Premier League",
+          "referee": "Tony Harrington, England"
+        },
         {
           "date": "2026-12-06T16:30:00Z",
           "home": "Tottenham",
@@ -729152,6 +729178,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-12-14T20:00:00Z",
+          "home": "Espanyol",
+          "away": "Celta Vigo",
+          "halfTimeScore": "1-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "LaLiga",
+          "referee": "César Soto Grado, Spain"
+        },
         {
           "date": "2026-12-04T20:00:00Z",
           "home": "Alaves",
@@ -752136,6 +752175,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-12-14T20:00:00Z",
+          "home": "Espanyol",
+          "away": "Celta Vigo",
+          "halfTimeScore": "1-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "LaLiga",
+          "referee": "César Soto Grado, Spain"
+        },
+        {
           "date": "2026-12-10T17:45:00Z",
           "home": "Marseille",
           "away": "Celta Vigo",
@@ -768953,6 +769005,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-14T20:15:00Z",
+          "home": "Benfica",
+          "away": "Braga",
+          "halfTimeScore": "1-0",
+          "finalScore": "3-2",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 2,
+          "league": "Liga Portugal",
+          "referee": "David Rafael Oliveira da Silva, Portugal"
+        },
+        {
           "date": "2026-12-10T20:00:00Z",
           "home": "Benfica",
           "away": "OFI Crete",
@@ -769856,7 +769921,7 @@
       "country": "Suudi Arabistan",
       "league": "Saudi Professional League",
       "leagueCode": "l66",
-      "date": "2026-12-21T17:30:00Z",
+      "date": "2026-12-21T17:00:00Z",
       "home": "Al Ittihad",
       "away": "Al Shabab",
       "referee": "",
@@ -770845,6 +770910,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-12-14T20:15:00Z",
+          "home": "Benfica",
+          "away": "Braga",
+          "halfTimeScore": "1-0",
+          "finalScore": "3-2",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 3,
+          "league": "Liga Portugal",
+          "referee": "David Rafael Oliveira da Silva, Portugal"
+        },
         {
           "date": "2026-12-10T17:45:00Z",
           "home": "Brann",
@@ -772935,6 +773013,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-12-14T20:15:00Z",
+          "home": "Benfica",
+          "away": "Braga",
+          "halfTimeScore": "1-0",
+          "finalScore": "3-2",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 3,
+          "league": "Liga Portugal",
+          "referee": "David Rafael Oliveira da Silva, Portugal"
+        },
         {
           "date": "2026-12-10T17:45:00Z",
           "home": "Brann",
@@ -779302,6 +779393,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-12-14T20:00:00Z",
+          "home": "Hull",
+          "away": "Tottenham",
+          "halfTimeScore": "2-0",
+          "finalScore": "2-0",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 2,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 2,
+          "league": "Premier League",
+          "referee": "Tony Harrington, England"
+        },
+        {
           "date": "2026-12-06T16:30:00Z",
           "home": "Tottenham",
           "away": "Arsenal",
@@ -779749,6 +779853,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-12-14T20:00:00Z",
+          "home": "Hull",
+          "away": "Tottenham",
+          "halfTimeScore": "2-0",
+          "finalScore": "2-0",
+          "teamGoalsHT": 2,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 0,
+          "league": "Premier League",
+          "referee": "Tony Harrington, England"
+        },
         {
           "date": "2026-12-05T15:00:00Z",
           "home": "Bournemouth",
@@ -803488,6 +803605,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-12-14T20:15:00Z",
+          "home": "Benfica",
+          "away": "Braga",
+          "halfTimeScore": "1-0",
+          "finalScore": "3-2",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 3,
+          "league": "Liga Portugal",
+          "referee": "David Rafael Oliveira da Silva, Portugal"
+        },
         {
           "date": "2026-12-10T17:45:00Z",
           "home": "Brann",
