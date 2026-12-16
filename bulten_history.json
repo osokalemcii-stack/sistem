@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T11:09:30.186813+00:00",
+  "updatedAt": "2026-12-16T04:46:48.722566+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
-    "cycleDateFrom": "2026-12-08",
-    "cycleDateTo": "2026-12-29",
+    "cycleDateFrom": "2026-12-09",
+    "cycleDateTo": "2026-12-30",
     "completedLeagues": [],
     "nextOffsets": {},
     "failedLeagues": []
@@ -689278,11 +689278,11 @@
       "date": "2026-12-15T14:50:00Z",
       "home": "Al Hazem",
       "away": "Al Qadsiah",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Shukri Alhunfush, Saudi Arabia",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "1-6",
+      "halfTimeScore": "1-3",
       "homeMatches": [
         {
           "date": "2026-12-12T14:25:00Z",
@@ -689599,7 +689599,73 @@
           "referee": "Majed Mohammed Al-Shamrani, Saudi Arabia"
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-12-12T12:40:00Z",
+          "home": "Neom SC",
+          "away": "Al Taawon",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Shukri Alhunfush, Saudi Arabia"
+        },
+        {
+          "date": "2026-10-24T18:00:00Z",
+          "home": "Al Riyadh",
+          "away": "Al Taawon",
+          "halfTimeScore": "1-0",
+          "finalScore": "2-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Shukri Alhunfush, Saudi Arabia"
+        },
+        {
+          "date": "2026-10-19T15:05:00Z",
+          "home": "Al Fayha",
+          "away": "Al Ahli SC",
+          "halfTimeScore": "1-1",
+          "finalScore": "2-3",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Shukri Alhunfush, Saudi Arabia"
+        },
+        {
+          "date": "2026-09-09T18:00:00Z",
+          "home": "Al Nassr",
+          "away": "Abha",
+          "halfTimeScore": "1-0",
+          "finalScore": "2-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Shukri Alhunfush, Saudi Arabia"
+        },
+        {
+          "date": "2026-08-29T16:05:00Z",
+          "home": "Al Kholood",
+          "away": "Al Ahli SC",
+          "halfTimeScore": "1-0",
+          "finalScore": "3-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Shukri Alhunfush, Saudi Arabia"
+        }
+      ]
     },
     {
       "id": "m9mez",
@@ -689609,11 +689675,11 @@
       "date": "2026-12-15T17:00:00Z",
       "home": "Al Ahli SC",
       "away": "Al Ettifaq",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Ali Al-Qahtani, Saudi Arabia",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "3-1",
+      "halfTimeScore": "2-1",
       "homeMatches": [
         {
           "date": "2026-12-11T17:30:00Z",
@@ -689943,7 +690009,47 @@
           "referee": "Abdullah Al-Owaidan, Saudi Arabia"
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-12-03T14:40:00Z",
+          "home": "Al Shabab",
+          "away": "Al Ettifaq",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Ali Al-Qahtani, Saudi Arabia"
+        },
+        {
+          "date": "2026-11-27T17:30:00Z",
+          "home": "Al Ittihad",
+          "away": "Neom SC",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Ali Al-Qahtani, Saudi Arabia"
+        },
+        {
+          "date": "2026-09-09T15:55:00Z",
+          "home": "Al Kholood",
+          "away": "Al Shabab",
+          "halfTimeScore": "1-1",
+          "finalScore": "2-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Ali Al-Qahtani, Saudi Arabia"
+        }
+      ]
     },
     {
       "id": "ma060",
