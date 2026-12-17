@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T10:22:54.909354+00:00",
+  "updatedAt": "2026-12-17T04:47:16.331541+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
-    "cycleDateFrom": "2026-12-09",
-    "cycleDateTo": "2026-12-30",
+    "cycleDateFrom": "2026-12-10",
+    "cycleDateTo": "2026-12-31",
     "completedLeagues": [],
     "nextOffsets": {},
     "failedLeagues": []
@@ -560065,6 +560065,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-16T17:00:00Z",
+          "home": "Atromitos",
+          "away": "AEK Athens",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-3",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 0,
+          "league": "Super League",
+          "referee": "Alexandros Katsikogiannis, Greece"
+        },
+        {
           "date": "2026-12-13T17:00:00Z",
           "home": "AEK Athens",
           "away": "Volos",
@@ -694971,11 +694984,11 @@
       "date": "2026-12-16T17:00:00Z",
       "home": "Atromitos",
       "away": "AEK Athens",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Alexandros Katsikogiannis, Greece",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "0-3",
+      "halfTimeScore": "0-0",
       "homeMatches": [
         {
           "date": "2026-12-13T15:00:00Z",
@@ -695357,7 +695370,47 @@
           "referee": ""
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-11-02T16:00:00Z",
+          "home": "Atromitos",
+          "away": "Volos",
+          "halfTimeScore": "1-0",
+          "finalScore": "3-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Super League",
+          "referee": "Alexandros Katsikogiannis, Greece"
+        },
+        {
+          "date": "2026-10-12T15:00:00Z",
+          "home": "PAOK",
+          "away": "Kalamata",
+          "halfTimeScore": "1-1",
+          "finalScore": "1-3",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Super League",
+          "referee": "Alexandros Katsikogiannis, Greece"
+        },
+        {
+          "date": "2026-09-06T17:00:00Z",
+          "home": "Levadiakos",
+          "away": "Panetolikos",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Super League",
+          "referee": "Alexandros Katsikogiannis, Greece"
+        }
+      ]
     },
     {
       "id": "m9mf0",
@@ -695367,11 +695420,11 @@
       "date": "2026-12-16T14:30:00Z",
       "home": "Al Fateh",
       "away": "Al Kholood",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Khalid Al-Ahmari, Saudi Arabia",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "1-2",
+      "halfTimeScore": "1-0",
       "homeMatches": [
         {
           "date": "2026-12-11T11:40:00Z",
@@ -695688,7 +695741,47 @@
           "referee": "Shukri Alhunfush, Saudi Arabia"
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-10-24T14:00:00Z",
+          "home": "Neom SC",
+          "away": "Abha",
+          "halfTimeScore": "1-0",
+          "finalScore": "2-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Khalid Al-Ahmari, Saudi Arabia"
+        },
+        {
+          "date": "2026-10-11T18:00:00Z",
+          "home": "Al Shabab",
+          "away": "Al Taawon",
+          "halfTimeScore": "2-0",
+          "finalScore": "3-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Khalid Al-Ahmari, Saudi Arabia"
+        },
+        {
+          "date": "2026-09-05T15:55:00Z",
+          "home": "Al Taawon",
+          "away": "Al Fateh",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Khalid Al-Ahmari, Saudi Arabia"
+        }
+      ]
     },
     {
       "id": "m9mf6",
@@ -695698,11 +695791,11 @@
       "date": "2026-12-16T14:45:00Z",
       "home": "Al Shabab",
       "away": "Neom SC",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Abdullah Al-Kharbosh, Saudi Arabia",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "4-2",
+      "halfTimeScore": "0-1",
       "homeMatches": [
         {
           "date": "2026-12-12T16:00:00Z",
@@ -695993,7 +696086,34 @@
           "referee": "Sultan Al-Harbi, Saudi Arabia"
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-10-16T13:15:00Z",
+          "home": "Al Qadsiah",
+          "away": "Abha",
+          "halfTimeScore": "1-0",
+          "finalScore": "2-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Kharbosh, Saudi Arabia"
+        },
+        {
+          "date": "2026-08-30T16:05:00Z",
+          "home": "Al Hazem",
+          "away": "Al Shabab",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Kharbosh, Saudi Arabia"
+        }
+      ]
     },
     {
       "id": "m9mf1",
@@ -696003,11 +696123,11 @@
       "date": "2026-12-16T16:00:00Z",
       "home": "Al Fayha",
       "away": "Al Nassr",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Abdullah Al-Owaidan, Saudi Arabia",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "2-4",
+      "halfTimeScore": "1-2",
       "homeMatches": [
         {
           "date": "2026-12-10T17:30:00Z",
@@ -696298,7 +696418,99 @@
           "referee": "Khaled Al Teris, Saudi Arabia"
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-12-04T12:55:00Z",
+          "home": "Al Khaleej",
+          "away": "Al Ittihad",
+          "halfTimeScore": "1-1",
+          "finalScore": "2-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Owaidan, Saudi Arabia"
+        },
+        {
+          "date": "2026-11-28T12:15:00Z",
+          "home": "Al Hazem",
+          "away": "Al Nassr",
+          "halfTimeScore": "0-1",
+          "finalScore": "0-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Owaidan, Saudi Arabia"
+        },
+        {
+          "date": "2026-10-23T13:30:00Z",
+          "home": "Al Faisaly",
+          "away": "Al Nassr",
+          "halfTimeScore": "0-1",
+          "finalScore": "1-3",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Owaidan, Saudi Arabia"
+        },
+        {
+          "date": "2026-10-09T14:55:00Z",
+          "home": "Al Fateh",
+          "away": "Al Ahli SC",
+          "halfTimeScore": "0-1",
+          "finalScore": "0-4",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Owaidan, Saudi Arabia"
+        },
+        {
+          "date": "2026-09-12T18:00:00Z",
+          "home": "Al Shabab",
+          "away": "Al Fayha",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Owaidan, Saudi Arabia"
+        },
+        {
+          "date": "2026-09-04T18:00:00Z",
+          "home": "Al Ahli SC",
+          "away": "Al Riyadh",
+          "halfTimeScore": "3-0",
+          "finalScore": "5-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Owaidan, Saudi Arabia"
+        },
+        {
+          "date": "2026-08-29T18:00:00Z",
+          "home": "Al Ettifaq",
+          "away": "Al Diriyah",
+          "halfTimeScore": "0-1",
+          "finalScore": "0-3",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Owaidan, Saudi Arabia"
+        }
+      ]
     },
     {
       "id": "ma0ft",
@@ -739786,6 +739998,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-16T17:00:00Z",
+          "home": "Atromitos",
+          "away": "AEK Athens",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-3",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 3,
+          "league": "Super League",
+          "referee": "Alexandros Katsikogiannis, Greece"
+        },
+        {
           "date": "2026-12-13T15:00:00Z",
           "home": "Atromitos",
           "away": "Olympiacos Piraeus",
@@ -765208,6 +765433,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-16T17:00:00Z",
+          "home": "Atromitos",
+          "away": "AEK Athens",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-3",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 0,
+          "league": "Super League",
+          "referee": "Alexandros Katsikogiannis, Greece"
+        },
+        {
           "date": "2026-12-13T17:00:00Z",
           "home": "AEK Athens",
           "away": "Volos",
@@ -770181,6 +770419,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-12-16T14:45:00Z",
+          "home": "Al Shabab",
+          "away": "Neom SC",
+          "halfTimeScore": "0-1",
+          "finalScore": "4-2",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 4,
+          "opponentGoalsFT": 2,
+          "league": "Saudi Professional League",
+          "referee": "Abdullah Al-Kharbosh, Saudi Arabia"
+        },
         {
           "date": "2026-12-12T16:00:00Z",
           "home": "Al Nassr",
