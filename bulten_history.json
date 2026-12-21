@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-20T20:35:28.268906+00:00",
+  "updatedAt": "2026-12-21T05:01:51.664567+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
-    "cycleDateFrom": "2026-12-13",
-    "cycleDateTo": "2027-01-03",
+    "cycleDateFrom": "2026-12-14",
+    "cycleDateTo": "2027-01-04",
     "completedLeagues": [],
     "nextOffsets": {},
     "failedLeagues": []
@@ -758480,10 +758480,10 @@
       "home": "Atalanta",
       "away": "Napoli",
       "referee": "Maurizio Mariani, Italy",
-      "status": "45",
-      "statusCode": "live",
-      "finalScore": "1-2",
-      "halfTimeScore": "1-1",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "2-2",
+      "halfTimeScore": "1-2",
       "homeMatches": [
         {
           "date": "2026-12-17T20:00:00Z",
@@ -762338,9 +762338,9 @@
       "home": "Dep. A Coruña",
       "away": "Real Madrid",
       "referee": "Javier Alberola Rojas, Spain",
-      "status": "32",
-      "statusCode": "live",
-      "finalScore": "0-1",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "0-3",
       "halfTimeScore": "0-1",
       "homeMatches": [
         {
@@ -768376,9 +768376,9 @@
       "home": "Santa Clara",
       "away": "Vitoria Guimaraes",
       "referee": "Bruno Jose Ribeiro Pires Costa, Portugal",
-      "status": "3",
-      "statusCode": "live",
-      "finalScore": "0-0",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "1-1",
       "halfTimeScore": "0-0",
       "homeMatches": [
         {
@@ -770816,8 +770816,8 @@
       "home": "PSV",
       "away": "Zwolle",
       "referee": "Robin Hensgens, Netherlands",
-      "status": "73",
-      "statusCode": "live",
+      "status": "FT",
+      "statusCode": "final",
       "finalScore": "1-0",
       "halfTimeScore": "0-0",
       "homeMatches": [
@@ -808775,9 +808775,9 @@
       "home": "Castellón",
       "away": "Granada CF",
       "referee": "Salvador Lax Franco, Spain",
-      "status": "31",
-      "statusCode": "live",
-      "finalScore": "0-0",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "1-0",
       "halfTimeScore": "0-0",
       "homeMatches": [
         {
@@ -816475,6 +816475,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-12-20T20:30:00Z",
+          "home": "Santa Clara",
+          "away": "Vitoria Guimaraes",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "Liga Portugal",
+          "referee": "Bruno Jose Ribeiro Pires Costa, Portugal"
+        },
         {
           "date": "2026-12-12T15:30:00Z",
           "home": "Estoril",
@@ -850658,6 +850671,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-20T20:30:00Z",
+          "home": "Santa Clara",
+          "away": "Vitoria Guimaraes",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "Liga Portugal",
+          "referee": "Bruno Jose Ribeiro Pires Costa, Portugal"
+        },
+        {
           "date": "2026-12-12T15:30:00Z",
           "home": "Estoril",
           "away": "Santa Clara",
@@ -859506,6 +859532,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-20T19:45:00Z",
+          "home": "Atalanta",
+          "away": "Napoli",
+          "halfTimeScore": "1-2",
+          "finalScore": "2-2",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 2,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 2,
+          "league": "Serie A",
+          "referee": "Maurizio Mariani, Italy"
+        },
+        {
           "date": "2026-12-17T20:00:00Z",
           "home": "Atalanta",
           "away": "Mjällby",
@@ -859979,6 +860018,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-12-20T19:45:00Z",
+          "home": "Atalanta",
+          "away": "Napoli",
+          "halfTimeScore": "1-2",
+          "finalScore": "2-2",
+          "teamGoalsHT": 2,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 2,
+          "league": "Serie A",
+          "referee": "Maurizio Mariani, Italy"
+        },
         {
           "date": "2026-12-13T19:45:00Z",
           "home": "Napoli",
@@ -861217,6 +861269,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-12-20T20:00:00Z",
+          "home": "Dep. A Coruña",
+          "away": "Real Madrid",
+          "halfTimeScore": "0-1",
+          "finalScore": "0-3",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 0,
+          "league": "LaLiga",
+          "referee": "Javier Alberola Rojas, Spain"
+        },
         {
           "date": "2026-12-13T20:00:00Z",
           "home": "Real Madrid",
@@ -862837,6 +862902,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-20T20:00:00Z",
+          "home": "Dep. A Coruña",
+          "away": "Real Madrid",
+          "halfTimeScore": "0-1",
+          "finalScore": "0-3",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 3,
+          "league": "LaLiga",
+          "referee": "Javier Alberola Rojas, Spain"
+        },
+        {
           "date": "2026-12-13T15:15:00Z",
           "home": "Dep. A Coruña",
           "away": "Ath Bilbao",
@@ -863366,6 +863444,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-12-20T20:30:00Z",
+          "home": "Santa Clara",
+          "away": "Vitoria Guimaraes",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "Liga Portugal",
+          "referee": "Bruno Jose Ribeiro Pires Costa, Portugal"
+        },
         {
           "date": "2026-12-13T18:00:00Z",
           "home": "Vitoria Guimaraes",
