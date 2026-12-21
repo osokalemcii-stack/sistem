@@ -785925,10 +785925,10 @@
     "home": "Imisli FK",
     "away": "Sabah FC",
     "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "0-5",
+    "halfTimeScore": "0-4",
     "homeMatches": [
       {
         "date": "2026-12-14T15:15:00Z",
@@ -786254,11 +786254,11 @@
     "date": "2026-12-21T14:00:00Z",
     "home": "Mardin 1969",
     "away": "Pendikspor",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Oguzhan Aksu, Türkiye",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-1",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-17T14:00:00Z",
@@ -786640,7 +786640,60 @@
         "referee": "Emrullah Baydar, Türkiye"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-11-28T13:00:00Z",
+        "home": "Samsunspor",
+        "away": "Gençlerbirliği",
+        "halfTimeScore": "3-0",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Süper Lig",
+        "referee": "Oguzhan Aksu, Türkiye"
+      },
+      {
+        "date": "2026-10-25T10:30:00Z",
+        "home": "Batman Petrolspor",
+        "away": "Erokspor",
+        "halfTimeScore": "0-0",
+        "finalScore": "3-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "1. Lig",
+        "referee": "Oguzhan Aksu, Türkiye"
+      },
+      {
+        "date": "2026-09-12T14:00:00Z",
+        "home": "Eyüpspor",
+        "away": "Rizespor",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Süper Lig",
+        "referee": "Oguzhan Aksu, Türkiye"
+      },
+      {
+        "date": "2026-08-29T16:00:00Z",
+        "home": "Istanbulspor AS",
+        "away": "Karagümrük",
+        "halfTimeScore": "1-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "1. Lig",
+        "referee": "Oguzhan Aksu, Türkiye"
+      }
+    ]
   },
   {
     "id": "m9lmd",
@@ -786650,10 +786703,10 @@
     "home": "Safa Baku",
     "away": "Qarabag",
     "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "2-2",
+    "halfTimeScore": "1-1",
     "homeMatches": [
       {
         "date": "2026-12-13T14:30:00Z",
@@ -787018,11 +787071,11 @@
     "date": "2026-12-21T14:45:00Z",
     "home": "Al Riyadh",
     "away": "Al Hilal",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Donatas Rumsas, Lithuania",
+    "status": "71",
+    "statusCode": "live",
+    "finalScore": "0-4",
+    "halfTimeScore": "0-3",
     "homeMatches": [
       {
         "date": "2026-12-17T14:45:00Z",
@@ -787326,7 +787379,60 @@
         "referee": "Jesús Valenzuela, Venezuela"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-09T20:00:00Z",
+        "home": "Stuttgart",
+        "away": "Lille",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Şampiyonlar Ligi",
+        "referee": "Donatas Rumsas, Lithuania"
+      },
+      {
+        "date": "2026-11-03T20:00:00Z",
+        "home": "LASK",
+        "away": "Slovan Bratislava",
+        "halfTimeScore": "3-0",
+        "finalScore": "4-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Şampiyonlar Ligi",
+        "referee": "Donatas Rumsas, Lithuania"
+      },
+      {
+        "date": "2026-10-23T18:00:00Z",
+        "home": "Al Qadsiah",
+        "away": "Al Hilal",
+        "halfTimeScore": "1-1",
+        "finalScore": "2-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Saudi Professional League",
+        "referee": "Donatas Rumsas, Lithuania"
+      },
+      {
+        "date": "2026-10-14T16:45:00Z",
+        "home": "Feyenoord",
+        "away": "Como",
+        "halfTimeScore": "1-1",
+        "finalScore": "3-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Şampiyonlar Ligi",
+        "referee": "Donatas Rumsas, Lithuania"
+      }
+    ]
   },
   {
     "id": "m9dmh",
@@ -787335,7 +787441,7 @@
     "date": "2026-12-21T17:00:00Z",
     "home": "Manisa FK",
     "away": "Sarıyer",
-    "referee": "",
+    "referee": "Asen Albayrak, Türkiye",
     "status": "NS",
     "statusCode": "scheduled",
     "finalScore": "",
@@ -787721,7 +787827,47 @@
         "referee": "Emrullah Baydar, Türkiye"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-10-18T13:00:00Z",
+        "home": "Kayserispor",
+        "away": "Batman Petrolspor",
+        "halfTimeScore": "0-1",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "1. Lig",
+        "referee": "Asen Albayrak, Türkiye"
+      },
+      {
+        "date": "2026-09-19T14:00:00Z",
+        "home": "Sarıyer",
+        "away": "Boluspor",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "1. Lig",
+        "referee": "Asen Albayrak, Türkiye"
+      },
+      {
+        "date": "2026-08-30T18:30:00Z",
+        "home": "Manisa FK",
+        "away": "Bodrumspor",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "1. Lig",
+        "referee": "Asen Albayrak, Türkiye"
+      }
+    ]
   },
   {
     "id": "m9csj",
