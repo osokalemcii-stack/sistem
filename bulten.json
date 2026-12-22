@@ -791558,10 +791558,10 @@
     "home": "Sumqayit",
     "away": "Kapaz",
     "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "2-0",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-17T11:00:00Z",
@@ -791939,11 +791939,11 @@
     "date": "2026-12-22T18:45:00Z",
     "home": "Braga",
     "away": "Academico Viseu",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Joao Antonio Ferreira Goncalves, Portugal",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "3-2",
+    "halfTimeScore": "1-0",
     "homeMatches": [
       {
         "date": "2026-12-17T20:00:00Z",
@@ -792338,7 +792338,86 @@
         "referee": "Miguel Nogueira, Portugal"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-13T20:30:00Z",
+        "home": "FC Porto",
+        "away": "Estrela",
+        "halfTimeScore": "1-1",
+        "finalScore": "3-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+      },
+      {
+        "date": "2026-11-07T20:30:00Z",
+        "home": "Sporting CP",
+        "away": "Moreirense",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+      },
+      {
+        "date": "2026-11-01T18:00:00Z",
+        "home": "Academico Viseu",
+        "away": "Rio Ave",
+        "halfTimeScore": "0-1",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+      },
+      {
+        "date": "2026-10-15T16:45:00Z",
+        "home": "CSKA Sofia",
+        "away": "Monaco",
+        "halfTimeScore": "0-2",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Konferans Ligi",
+        "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+      },
+      {
+        "date": "2026-10-10T17:00:00Z",
+        "home": "Marítimo",
+        "away": "FC Porto",
+        "halfTimeScore": "1-1",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+      },
+      {
+        "date": "2026-09-13T17:00:00Z",
+        "home": "Benfica",
+        "away": "Gil Vicente",
+        "halfTimeScore": "1-1",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+      }
+    ]
   },
   {
     "id": "m98qw",
@@ -792347,11 +792426,11 @@
     "date": "2026-12-22T20:45:00Z",
     "home": "Sporting CP",
     "away": "Estoril",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "David Rafael Oliveira da Silva, Portugal",
+    "status": "10",
+    "statusCode": "live",
+    "finalScore": "0-0",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-12T20:30:00Z",
@@ -792694,7 +792773,86 @@
         "referee": "Helder Filipe Claudio Carvalho, Portugal"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-14T20:15:00Z",
+        "home": "Benfica",
+        "away": "Braga",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "David Rafael Oliveira da Silva, Portugal"
+      },
+      {
+        "date": "2026-11-08T18:00:00Z",
+        "home": "Vitoria Guimaraes",
+        "away": "FC Porto",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "David Rafael Oliveira da Silva, Portugal"
+      },
+      {
+        "date": "2026-11-01T20:30:00Z",
+        "home": "Braga",
+        "away": "Famalicão",
+        "halfTimeScore": "0-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "David Rafael Oliveira da Silva, Portugal"
+      },
+      {
+        "date": "2026-09-19T19:30:00Z",
+        "home": "Sporting CP",
+        "away": "Arouca",
+        "halfTimeScore": "2-0",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "David Rafael Oliveira da Silva, Portugal"
+      },
+      {
+        "date": "2026-09-14T19:45:00Z",
+        "home": "Braga",
+        "away": "Estoril",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "David Rafael Oliveira da Silva, Portugal"
+      },
+      {
+        "date": "2026-08-30T19:30:00Z",
+        "home": "Famalicão",
+        "away": "Gil Vicente",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "David Rafael Oliveira da Silva, Portugal"
+      }
+    ]
   },
   {
     "id": "m9h3h",
@@ -815693,6 +815851,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-22T18:45:00Z",
+        "home": "Braga",
+        "away": "Academico Viseu",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-2",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 3,
+        "opponentGoalsFT": 2,
+        "league": "Liga Portugal",
+        "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+      },
       {
         "date": "2026-12-17T20:00:00Z",
         "home": "Braga",
@@ -859806,6 +859977,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-22T18:45:00Z",
+        "home": "Braga",
+        "away": "Academico Viseu",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-2",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 2,
+        "opponentGoalsFT": 3,
+        "league": "Liga Portugal",
+        "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+      },
       {
         "date": "2026-12-11T20:15:00Z",
         "home": "Academico Viseu",
