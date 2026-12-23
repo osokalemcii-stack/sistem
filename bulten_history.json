@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-22T21:03:30.882590+00:00",
+  "updatedAt": "2026-12-23T04:54:25.307790+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
-    "cycleDateFrom": "2026-12-15",
-    "cycleDateTo": "2027-01-05",
+    "cycleDateFrom": "2026-12-16",
+    "cycleDateTo": "2027-01-06",
     "completedLeagues": [],
     "nextOffsets": {},
     "failedLeagues": []
@@ -783147,10 +783147,10 @@
       "home": "Sporting CP",
       "away": "Estoril",
       "referee": "David Rafael Oliveira da Silva, Portugal",
-      "status": "10",
-      "statusCode": "live",
-      "finalScore": "0-0",
-      "halfTimeScore": "0-0",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "3-1",
+      "halfTimeScore": "0-1",
       "homeMatches": [
         {
           "date": "2026-12-12T20:30:00Z",
@@ -828464,6 +828464,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-22T20:45:00Z",
+          "home": "Sporting CP",
+          "away": "Estoril",
+          "halfTimeScore": "0-1",
+          "finalScore": "3-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 1,
+          "league": "Liga Portugal",
+          "referee": "David Rafael Oliveira da Silva, Portugal"
+        },
+        {
           "date": "2026-12-12T20:30:00Z",
           "home": "Gil Vicente",
           "away": "Sporting CP",
@@ -832084,6 +832097,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-12-22T20:45:00Z",
+          "home": "Sporting CP",
+          "away": "Estoril",
+          "halfTimeScore": "0-1",
+          "finalScore": "3-1",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 3,
+          "league": "Liga Portugal",
+          "referee": "David Rafael Oliveira da Silva, Portugal"
+        },
         {
           "date": "2026-12-12T15:30:00Z",
           "home": "Estoril",
@@ -851707,6 +851733,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-12-22T20:45:00Z",
+          "home": "Sporting CP",
+          "away": "Estoril",
+          "halfTimeScore": "0-1",
+          "finalScore": "3-1",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 1,
+          "league": "Liga Portugal",
+          "referee": "David Rafael Oliveira da Silva, Portugal"
+        },
+        {
           "date": "2026-12-12T20:30:00Z",
           "home": "Gil Vicente",
           "away": "Sporting CP",
@@ -868235,6 +868274,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-12-22T20:45:00Z",
+          "home": "Sporting CP",
+          "away": "Estoril",
+          "halfTimeScore": "0-1",
+          "finalScore": "3-1",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 3,
+          "league": "Liga Portugal",
+          "referee": "David Rafael Oliveira da Silva, Portugal"
+        },
         {
           "date": "2026-12-12T15:30:00Z",
           "home": "Estoril",
