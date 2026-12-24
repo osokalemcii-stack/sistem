@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-23T10:20:36.538611+00:00",
+  "updatedAt": "2026-12-24T04:55:30.101385+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
-    "cycleDateFrom": "2026-12-16",
-    "cycleDateTo": "2027-01-06",
+    "cycleDateFrom": "2026-12-17",
+    "cycleDateTo": "2027-01-07",
     "completedLeagues": [],
     "nextOffsets": {},
     "failedLeagues": []
@@ -559822,11 +559822,11 @@
       "date": "2026-12-23T18:00:00Z",
       "home": "Olympiacos Piraeus",
       "away": "AEK Athens",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Tobias Stieler, Germany",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "1-1",
+      "halfTimeScore": "1-0",
       "homeMatches": [
         {
           "date": "2026-12-20T15:00:00Z",
@@ -560325,7 +560325,164 @@
           "referee": ""
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-12-20T12:30:00Z",
+          "home": "Hannover",
+          "away": "Kaiserslautern",
+          "halfTimeScore": "2-1",
+          "finalScore": "3-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "2. Bundesliga",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-12-17T20:00:00Z",
+          "home": "CSKA Sofia",
+          "away": "Thun",
+          "halfTimeScore": "1-0",
+          "finalScore": "4-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Konferans Ligi",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-12-09T17:45:00Z",
+          "home": "Slovan Bratislava",
+          "away": "Shakhtar Donetsk",
+          "halfTimeScore": "0-1",
+          "finalScore": "0-3",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Şampiyonlar Ligi",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-12-05T14:30:00Z",
+          "home": "Bayer Leverkusen",
+          "away": "B. Mönchengladbach",
+          "halfTimeScore": "0-1",
+          "finalScore": "3-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Bundesliga",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-11-04T20:00:00Z",
+          "home": "Slavia Prague",
+          "away": "Arsenal",
+          "halfTimeScore": "0-2",
+          "finalScore": "1-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Şampiyonlar Ligi",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-10-31T17:30:00Z",
+          "home": "Bayern Munich",
+          "away": "Dortmund",
+          "halfTimeScore": "1-0",
+          "finalScore": "2-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Bundesliga",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-10-17T16:30:00Z",
+          "home": "Bayern Munich",
+          "away": "RB Leipzig",
+          "halfTimeScore": "3-0",
+          "finalScore": "6-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Bundesliga",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-10-14T16:45:00Z",
+          "home": "LASK",
+          "away": "Liverpool",
+          "halfTimeScore": "0-3",
+          "finalScore": "3-6",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Şampiyonlar Ligi",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-10-11T11:30:00Z",
+          "home": "Hertha Berlin",
+          "away": "Greuther Fürth",
+          "halfTimeScore": "0-0",
+          "finalScore": "2-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "2. Bundesliga",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-09-19T16:30:00Z",
+          "home": "Stuttgart",
+          "away": "Dortmund",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Bundesliga",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-09-05T11:00:00Z",
+          "home": "Holstein Kiel",
+          "away": "Nürnberg",
+          "halfTimeScore": "1-1",
+          "finalScore": "2-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "2. Bundesliga",
+          "referee": "Tobias Stieler, Germany"
+        },
+        {
+          "date": "2026-08-29T13:30:00Z",
+          "home": "Mainz",
+          "away": "Paderborn",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Bundesliga",
+          "referee": "Tobias Stieler, Germany"
+        }
+      ]
     },
     {
       "id": "m9leg",
