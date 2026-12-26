@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-25T10:16:03.537112+00:00",
+  "updatedAt": "2026-12-26T04:48:02.843037+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
-    "cycleDateFrom": "2026-12-18",
-    "cycleDateTo": "2027-01-08",
+    "cycleDateFrom": "2026-12-19",
+    "cycleDateTo": "2027-01-09",
     "completedLeagues": [],
     "nextOffsets": {},
     "failedLeagues": []

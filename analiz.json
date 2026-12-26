@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T10:16:04.994953+00:00",
+  "generatedAt": "2026-12-26T04:48:04.816872+00:00",
   "source": "SportStatsAPI",
   "method": {
     "minimumStreak": 4,
@@ -33,14 +33,177 @@
     "upcomingMatches": 191,
     "matchesWithSignals": 161,
     "totalSignals": 329,
-    "systemPredictionCount": 0
+    "systemPredictionCount": 9
   },
   "systemPredictions": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "targetCount": 9,
-    "selectedCount": 0,
-    "groupCount": 0,
-    "groups": [],
+    "selectedCount": 9,
+    "groupCount": 3,
+    "groups": [
+      {
+        "group": 1,
+        "title": "Grup 1",
+        "matches": [
+          {
+            "id": "m8zin",
+            "date": "2026-12-26T12:30:00Z",
+            "country": "Belçika",
+            "league": "Jupiler Pro League",
+            "home": "Club Brugge KV",
+            "away": "Charleroi",
+            "signalCount": 3,
+            "maxSeriesLength": 8,
+            "maxPatternLength": 4,
+            "ruleScore": 25,
+            "featuredScore": "2-1",
+            "featuredHalfTimeScore": "1-0",
+            "matchedMarkets": 5,
+            "checkedMarkets": 5
+          },
+          {
+            "id": "m8zis",
+            "date": "2026-12-26T17:15:00Z",
+            "country": "Belçika",
+            "league": "Jupiler Pro League",
+            "home": "Leuven",
+            "away": "Westerlo",
+            "signalCount": 4,
+            "maxSeriesLength": 7,
+            "maxPatternLength": 4,
+            "ruleScore": 30,
+            "featuredScore": "1-1",
+            "featuredHalfTimeScore": "0-1",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          },
+          {
+            "id": "m92nu",
+            "date": "2026-12-26T15:00:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "Cardiff",
+            "away": "Millwall",
+            "signalCount": 1,
+            "maxSeriesLength": 0,
+            "maxPatternLength": 4,
+            "ruleScore": 27,
+            "featuredScore": "2-1",
+            "featuredHalfTimeScore": "1-1",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          }
+        ]
+      },
+      {
+        "group": 2,
+        "title": "Grup 2",
+        "matches": [
+          {
+            "id": "m92nz",
+            "date": "2026-12-26T15:00:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "QPR",
+            "away": "Bristol City",
+            "signalCount": 3,
+            "maxSeriesLength": 5,
+            "maxPatternLength": 6,
+            "ruleScore": 26,
+            "featuredScore": "1-2",
+            "featuredHalfTimeScore": "1-1",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          },
+          {
+            "id": "m8zej",
+            "date": "2026-12-26T15:00:00Z",
+            "country": "İskoçya",
+            "league": "Premiership",
+            "home": "Celtic",
+            "away": "Motherwell",
+            "signalCount": 3,
+            "maxSeriesLength": 5,
+            "maxPatternLength": 6,
+            "ruleScore": 19,
+            "featuredScore": "0-1",
+            "featuredHalfTimeScore": "0-1",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          },
+          {
+            "id": "m8zeo",
+            "date": "2026-12-26T15:00:00Z",
+            "country": "İskoçya",
+            "league": "Premiership",
+            "home": "St Johnstone",
+            "away": "Aberdeen",
+            "signalCount": 1,
+            "maxSeriesLength": 5,
+            "maxPatternLength": 0,
+            "ruleScore": 19,
+            "featuredScore": "2-0",
+            "featuredHalfTimeScore": "1-0",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          }
+        ]
+      },
+      {
+        "group": 3,
+        "title": "Grup 3",
+        "matches": [
+          {
+            "id": "m8zek",
+            "date": "2026-12-26T15:00:00Z",
+            "country": "İskoçya",
+            "league": "Premiership",
+            "home": "Dundee FC",
+            "away": "St. Mirren",
+            "signalCount": 2,
+            "maxSeriesLength": 4,
+            "maxPatternLength": 5,
+            "ruleScore": 18,
+            "featuredScore": "1-1",
+            "featuredHalfTimeScore": "0-1",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          },
+          {
+            "id": "m909h",
+            "date": "2026-12-26T15:00:00Z",
+            "country": "İngiltere",
+            "league": "Premier League",
+            "home": "Everton",
+            "away": "Sunderland",
+            "signalCount": 1,
+            "maxSeriesLength": 0,
+            "maxPatternLength": 4,
+            "ruleScore": 17,
+            "featuredScore": "0-0",
+            "featuredHalfTimeScore": "0-0",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          },
+          {
+            "id": "m92nt",
+            "date": "2026-12-26T12:30:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "Bolton",
+            "away": "Burnley",
+            "signalCount": 3,
+            "maxSeriesLength": 5,
+            "maxPatternLength": 8,
+            "ruleScore": 19,
+            "featuredScore": "0-0",
+            "featuredHalfTimeScore": "0-0",
+            "matchedMarkets": 3,
+            "checkedMarkets": 3
+          }
+        ]
+      }
+    ],
     "note": "Sıralama seri/örüntü desteği ve pazar uyum sayısına dayanır; garanti değildir."
   },
   "matches": [
