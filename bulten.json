@@ -810748,11 +810748,11 @@
     "date": "2026-12-27T11:30:00Z",
     "home": "Modena",
     "away": "Palermo",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Luca Zufferli, Italy",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-1",
+    "halfTimeScore": "0-1",
     "homeMatches": [
       {
         "date": "2026-12-19T18:30:00Z",
@@ -811186,7 +811186,112 @@
         "referee": "Livio Marinelli, Italy"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-13T14:00:00Z",
+        "home": "Inter",
+        "away": "Torino",
+        "halfTimeScore": "1-2",
+        "finalScore": "3-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Luca Zufferli, Italy"
+      },
+      {
+        "date": "2026-12-05T19:45:00Z",
+        "home": "Napoli",
+        "away": "Lecce",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Luca Zufferli, Italy"
+      },
+      {
+        "date": "2026-11-29T18:30:00Z",
+        "home": "Arezzo",
+        "away": "Pisa",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Luca Zufferli, Italy"
+      },
+      {
+        "date": "2026-11-07T17:00:00Z",
+        "home": "Parma",
+        "away": "Bologna",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Luca Zufferli, Italy"
+      },
+      {
+        "date": "2026-10-27T17:30:00Z",
+        "home": "Sassuolo",
+        "away": "Lazio",
+        "halfTimeScore": "2-4",
+        "finalScore": "2-6",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Luca Zufferli, Italy"
+      },
+      {
+        "date": "2026-10-17T15:15:00Z",
+        "home": "Mantova",
+        "away": "Palermo",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Luca Zufferli, Italy"
+      },
+      {
+        "date": "2026-09-20T16:00:00Z",
+        "home": "Juventus",
+        "away": "Atalanta",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Luca Zufferli, Italy"
+      },
+      {
+        "date": "2026-09-06T15:15:00Z",
+        "home": "Verona",
+        "away": "Arezzo",
+        "halfTimeScore": "0-0",
+        "finalScore": "5-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Luca Zufferli, Italy"
+      }
+    ]
   },
   {
     "id": "m8zem",
@@ -811196,10 +811301,10 @@
     "home": "Hearts",
     "away": "Hibernian",
     "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-0",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-20T14:30:00Z",
@@ -811707,11 +811812,11 @@
     "date": "2026-12-27T12:30:00Z",
     "home": "Anderlecht",
     "away": "St. Truiden",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Eric Lambrechts, Belgium",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "2-2",
+    "halfTimeScore": "2-1",
     "homeMatches": [
       {
         "date": "2026-12-20T12:30:00Z",
@@ -812210,7 +812315,125 @@
         "referee": "Bram Van Driessche, Belgium"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-19T19:45:00Z",
+        "home": "Charleroi",
+        "away": "Genk",
+        "halfTimeScore": "1-1",
+        "finalScore": "2-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Eric Lambrechts, Belgium"
+      },
+      {
+        "date": "2026-12-11T14:50:00Z",
+        "home": "Al Kholood",
+        "away": "Al Hilal",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Saudi Professional League",
+        "referee": "Eric Lambrechts, Belgium"
+      },
+      {
+        "date": "2026-11-25T20:00:00Z",
+        "home": "Atl. Madrid",
+        "away": "Viking",
+        "halfTimeScore": "2-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Şampiyonlar Ligi",
+        "referee": "Eric Lambrechts, Belgium"
+      },
+      {
+        "date": "2026-11-21T19:45:00Z",
+        "home": "KV Mechelen",
+        "away": "Club Brugge KV",
+        "halfTimeScore": "0-2",
+        "finalScore": "1-5",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Eric Lambrechts, Belgium"
+      },
+      {
+        "date": "2026-11-05T17:45:00Z",
+        "home": "Sparta Prague",
+        "away": "Bournemouth",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Avrupa Ligi",
+        "referee": "Eric Lambrechts, Belgium"
+      },
+      {
+        "date": "2026-11-01T18:15:00Z",
+        "home": "Charleroi",
+        "away": "RAAL La Louvière",
+        "halfTimeScore": "2-0",
+        "finalScore": "5-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Eric Lambrechts, Belgium"
+      },
+      {
+        "date": "2026-10-25T17:30:00Z",
+        "home": "Gent",
+        "away": "Anderlecht",
+        "halfTimeScore": "1-0",
+        "finalScore": "4-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Eric Lambrechts, Belgium"
+      },
+      {
+        "date": "2026-09-11T18:45:00Z",
+        "home": "KV Mechelen",
+        "away": "Anderlecht",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Eric Lambrechts, Belgium"
+      },
+      {
+        "date": "2026-08-30T11:30:00Z",
+        "home": "Gent",
+        "away": "Club Brugge KV",
+        "halfTimeScore": "1-1",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Eric Lambrechts, Belgium"
+      }
+    ]
   },
   {
     "id": "m909f",
@@ -812219,11 +812442,11 @@
     "date": "2026-12-27T14:00:00Z",
     "home": "Coventry",
     "away": "Chelsea",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Farai Hallam, England",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-3",
+    "halfTimeScore": "0-1",
     "homeMatches": [
       {
         "date": "2026-12-19T15:00:00Z",
@@ -812618,7 +812841,151 @@
         "referee": "Michael Oliver, England"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-19T15:00:00Z",
+        "home": "Middlesbrough",
+        "away": "Portsmouth",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-12-08T19:45:00Z",
+        "home": "Blackburn",
+        "away": "Norwich",
+        "halfTimeScore": "0-1",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-12-05T15:00:00Z",
+        "home": "Stoke",
+        "away": "QPR",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-11-28T12:30:00Z",
+        "home": "Lincoln",
+        "away": "Wolves",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-11-24T19:45:00Z",
+        "home": "Sheffield Utd",
+        "away": "Southampton",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-11-07T15:00:00Z",
+        "home": "Arsenal",
+        "away": "Hull",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-10-17T14:00:00Z",
+        "home": "Manchester City",
+        "away": "Ipswich",
+        "halfTimeScore": "2-1",
+        "finalScore": "3-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-10-10T14:00:00Z",
+        "home": "Middlesbrough",
+        "away": "Wolves",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-09-12T14:00:00Z",
+        "home": "Chelsea",
+        "away": "Hull",
+        "halfTimeScore": "1-2",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-09-08T18:45:00Z",
+        "home": "Watford",
+        "away": "Preston",
+        "halfTimeScore": "0-1",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Farai Hallam, England"
+      },
+      {
+        "date": "2026-09-02T18:45:00Z",
+        "home": "West Brom",
+        "away": "Charlton",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Farai Hallam, England"
+      }
+    ]
   },
   {
     "id": "m9lfg",
@@ -812627,11 +812994,11 @@
     "date": "2026-12-27T14:00:00Z",
     "home": "Arezzo",
     "away": "L.R. Vicenza",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Alberto Ruben Arena, Italy",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-1",
+    "halfTimeScore": "1-1",
     "homeMatches": [
       {
         "date": "2026-12-20T14:00:00Z",
@@ -813078,7 +813445,112 @@
         "referee": "Valerio Crezzini, Italy"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-09T18:00:00Z",
+        "home": "Verona",
+        "away": "Avellino",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Alberto Ruben Arena, Italy"
+      },
+      {
+        "date": "2026-11-29T14:00:00Z",
+        "home": "Modena",
+        "away": "Padova",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Alberto Ruben Arena, Italy"
+      },
+      {
+        "date": "2026-11-22T11:30:00Z",
+        "home": "Juventus",
+        "away": "Venezia",
+        "halfTimeScore": "0-0",
+        "finalScore": "4-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Alberto Ruben Arena, Italy"
+      },
+      {
+        "date": "2026-11-01T18:30:00Z",
+        "home": "Palermo",
+        "away": "L.R. Vicenza",
+        "halfTimeScore": "1-1",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Alberto Ruben Arena, Italy"
+      },
+      {
+        "date": "2026-10-24T18:45:00Z",
+        "home": "Lazio",
+        "away": "Parma",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Alberto Ruben Arena, Italy"
+      },
+      {
+        "date": "2026-10-11T17:30:00Z",
+        "home": "Modena",
+        "away": "Verona",
+        "halfTimeScore": "1-2",
+        "finalScore": "3-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Alberto Ruben Arena, Italy"
+      },
+      {
+        "date": "2026-09-12T18:45:00Z",
+        "home": "Atalanta",
+        "away": "Cagliari",
+        "halfTimeScore": "1-1",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Alberto Ruben Arena, Italy"
+      },
+      {
+        "date": "2026-08-30T19:00:00Z",
+        "home": "Pisa",
+        "away": "Catanzaro",
+        "halfTimeScore": "2-1",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Alberto Ruben Arena, Italy"
+      }
+    ]
   },
   {
     "id": "m9lfi",
@@ -813087,11 +813559,11 @@
     "date": "2026-12-27T14:00:00Z",
     "home": "Catanzaro",
     "away": "Empoli",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Giuseppe Mucera, Italy",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "0-0",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-20T14:00:00Z",
@@ -813538,7 +814010,112 @@
         "referee": ""
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-09T19:00:00Z",
+        "home": "Arezzo",
+        "away": "Cesena",
+        "halfTimeScore": "1-1",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Giuseppe Mucera, Italy"
+      },
+      {
+        "date": "2026-11-07T14:00:00Z",
+        "home": "Padova",
+        "away": "Empoli",
+        "halfTimeScore": "2-1",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Giuseppe Mucera, Italy"
+      },
+      {
+        "date": "2026-11-01T14:00:00Z",
+        "home": "Frosinone",
+        "away": "Torino",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Giuseppe Mucera, Italy"
+      },
+      {
+        "date": "2026-10-24T13:00:00Z",
+        "home": "Cremonese",
+        "away": "Juve Stabia",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Giuseppe Mucera, Italy"
+      },
+      {
+        "date": "2026-10-11T13:00:00Z",
+        "home": "Catanzaro",
+        "away": "Mantova",
+        "halfTimeScore": "0-2",
+        "finalScore": "1-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Giuseppe Mucera, Italy"
+      },
+      {
+        "date": "2026-09-14T16:30:00Z",
+        "home": "Como",
+        "away": "Parma",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Giuseppe Mucera, Italy"
+      },
+      {
+        "date": "2026-09-05T17:30:00Z",
+        "home": "Carrarese",
+        "away": "Empoli",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Giuseppe Mucera, Italy"
+      },
+      {
+        "date": "2026-08-29T17:00:00Z",
+        "home": "Sampdoria",
+        "away": "Juve Stabia",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Giuseppe Mucera, Italy"
+      }
+    ]
   },
   {
     "id": "m9lfk",
@@ -813547,11 +814124,11 @@
     "date": "2026-12-27T14:00:00Z",
     "home": "Cremonese",
     "away": "Ascoli",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Dario Madonia, Italy",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-1",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-18T19:30:00Z",
@@ -813985,7 +814562,86 @@
         "referee": "Andrea Zanotti, Italy"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-12T14:00:00Z",
+        "home": "Juve Stabia",
+        "away": "Padova",
+        "halfTimeScore": "1-1",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Dario Madonia, Italy"
+      },
+      {
+        "date": "2026-11-29T14:00:00Z",
+        "home": "Südtirol",
+        "away": "Mantova",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Dario Madonia, Italy"
+      },
+      {
+        "date": "2026-11-21T14:00:00Z",
+        "home": "Carrarese",
+        "away": "Entella",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Dario Madonia, Italy"
+      },
+      {
+        "date": "2026-11-01T14:00:00Z",
+        "home": "Empoli",
+        "away": "Juve Stabia",
+        "halfTimeScore": "2-1",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Dario Madonia, Italy"
+      },
+      {
+        "date": "2026-10-24T13:00:00Z",
+        "home": "Modena",
+        "away": "Cesena",
+        "halfTimeScore": "3-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Dario Madonia, Italy"
+      },
+      {
+        "date": "2026-10-17T13:00:00Z",
+        "home": "Padova",
+        "away": "Entella",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Dario Madonia, Italy"
+      }
+    ]
   },
   {
     "id": "m9lfl",
@@ -813994,11 +814650,11 @@
     "date": "2026-12-27T14:00:00Z",
     "home": "Entella",
     "away": "Benevento",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Edoardo Manedo Mazzoni, Italy",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-0",
+    "halfTimeScore": "1-0",
     "homeMatches": [
       {
         "date": "2026-12-20T16:15:00Z",
@@ -814445,7 +815101,112 @@
         "referee": "Mario Perri, Italy"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-13T14:00:00Z",
+        "home": "Südtirol",
+        "away": "Verona",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      },
+      {
+        "date": "2026-12-05T14:00:00Z",
+        "home": "Monza",
+        "away": "Como",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      },
+      {
+        "date": "2026-11-24T19:00:00Z",
+        "home": "Benevento",
+        "away": "Empoli",
+        "halfTimeScore": "2-0",
+        "finalScore": "5-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      },
+      {
+        "date": "2026-11-07T14:00:00Z",
+        "home": "Juve Stabia",
+        "away": "Arezzo",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      },
+      {
+        "date": "2026-10-27T19:00:00Z",
+        "home": "Padova",
+        "away": "Südtirol",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      },
+      {
+        "date": "2026-10-17T13:00:00Z",
+        "home": "Ascoli",
+        "away": "Empoli",
+        "halfTimeScore": "1-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      },
+      {
+        "date": "2026-09-19T13:00:00Z",
+        "home": "Cremonese",
+        "away": "Entella",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      },
+      {
+        "date": "2026-09-05T13:00:00Z",
+        "home": "Südtirol",
+        "away": "Catanzaro",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      }
+    ]
   },
   {
     "id": "m9lfm",
@@ -814454,11 +815215,11 @@
     "date": "2026-12-27T14:00:00Z",
     "home": "Mantova",
     "away": "Padova",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Andrea Calzavara, Italy",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-0",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-19T14:00:00Z",
@@ -814905,7 +815666,112 @@
         "referee": "Fabio Maresca, Italy"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-11T19:45:00Z",
+        "home": "Udinese",
+        "away": "Frosinone",
+        "halfTimeScore": "1-2",
+        "finalScore": "2-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Andrea Calzavara, Italy"
+      },
+      {
+        "date": "2026-12-05T14:00:00Z",
+        "home": "Cesena",
+        "away": "Carrarese",
+        "halfTimeScore": "0-2",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Andrea Calzavara, Italy"
+      },
+      {
+        "date": "2026-11-21T14:00:00Z",
+        "home": "Como",
+        "away": "Cagliari",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Andrea Calzavara, Italy"
+      },
+      {
+        "date": "2026-10-31T18:30:00Z",
+        "home": "Sampdoria",
+        "away": "Entella",
+        "halfTimeScore": "2-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Andrea Calzavara, Italy"
+      },
+      {
+        "date": "2026-10-24T15:15:00Z",
+        "home": "Catanzaro",
+        "away": "Ascoli",
+        "halfTimeScore": "1-4",
+        "finalScore": "1-6",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Andrea Calzavara, Italy"
+      },
+      {
+        "date": "2026-10-19T16:30:00Z",
+        "home": "Monza",
+        "away": "Cagliari",
+        "halfTimeScore": "1-0",
+        "finalScore": "4-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Andrea Calzavara, Italy"
+      },
+      {
+        "date": "2026-09-20T17:30:00Z",
+        "home": "Modena",
+        "away": "Empoli",
+        "halfTimeScore": "0-1",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Andrea Calzavara, Italy"
+      },
+      {
+        "date": "2026-09-06T13:00:00Z",
+        "home": "Juve Stabia",
+        "away": "Pisa",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Andrea Calzavara, Italy"
+      }
+    ]
   },
   {
     "id": "m9lfp",
@@ -814914,11 +815780,11 @@
     "date": "2026-12-27T14:00:00Z",
     "home": "Südtirol",
     "away": "Carrarese",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Antonio Rapuano, Italy",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "0-3",
+    "halfTimeScore": "0-2",
     "homeMatches": [
       {
         "date": "2026-12-19T14:00:00Z",
@@ -815365,7 +816231,99 @@
         "referee": "Andrea Zanotti, Italy"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-08T11:30:00Z",
+        "home": "Benevento",
+        "away": "Padova",
+        "halfTimeScore": "1-1",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Antonio Rapuano, Italy"
+      },
+      {
+        "date": "2026-12-04T19:30:00Z",
+        "home": "Pisa",
+        "away": "Sampdoria",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Antonio Rapuano, Italy"
+      },
+      {
+        "date": "2026-11-21T19:45:00Z",
+        "home": "Napoli",
+        "away": "Torino",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Antonio Rapuano, Italy"
+      },
+      {
+        "date": "2026-11-06T19:30:00Z",
+        "home": "Ascoli",
+        "away": "Palermo",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Antonio Rapuano, Italy"
+      },
+      {
+        "date": "2026-10-27T19:00:00Z",
+        "home": "Mantova",
+        "away": "Cremonese",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Antonio Rapuano, Italy"
+      },
+      {
+        "date": "2026-10-18T13:00:00Z",
+        "home": "Juve Stabia",
+        "away": "Südtirol",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Antonio Rapuano, Italy"
+      },
+      {
+        "date": "2026-09-12T13:00:00Z",
+        "home": "Genoa",
+        "away": "Frosinone",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Antonio Rapuano, Italy"
+      }
+    ]
   },
   {
     "id": "m8zio",
@@ -815374,11 +816332,11 @@
     "date": "2026-12-27T15:00:00Z",
     "home": "Genk",
     "away": "Lommel SK",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Simon Bourdeaud'hui, Belgium",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "0-1",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-19T19:45:00Z",
@@ -815682,7 +816640,99 @@
         "referee": "Massimiliano Ledda, Belgium"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-12T19:45:00Z",
+        "home": "Waregem",
+        "away": "St. Liège",
+        "halfTimeScore": "3-1",
+        "finalScore": "4-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Simon Bourdeaud'hui, Belgium"
+      },
+      {
+        "date": "2026-11-22T17:30:00Z",
+        "home": "Anderlecht",
+        "away": "Leuven",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Simon Bourdeaud'hui, Belgium"
+      },
+      {
+        "date": "2026-11-01T12:30:00Z",
+        "home": "Cercle Brugge KSV",
+        "away": "Antwerp",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Simon Bourdeaud'hui, Belgium"
+      },
+      {
+        "date": "2026-10-11T11:30:00Z",
+        "home": "St. Liège",
+        "away": "Charleroi",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Simon Bourdeaud'hui, Belgium"
+      },
+      {
+        "date": "2026-09-19T18:45:00Z",
+        "home": "Anderlecht",
+        "away": "Waregem",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Simon Bourdeaud'hui, Belgium"
+      },
+      {
+        "date": "2026-09-04T18:45:00Z",
+        "home": "Lommel SK",
+        "away": "Club Brugge KV",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Simon Bourdeaud'hui, Belgium"
+      },
+      {
+        "date": "2026-08-30T17:15:00Z",
+        "home": "Westerlo",
+        "away": "Waregem",
+        "halfTimeScore": "1-1",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Simon Bourdeaud'hui, Belgium"
+      }
+    ]
   },
   {
     "id": "m98r4",
@@ -815691,11 +816741,11 @@
     "date": "2026-12-27T15:30:00Z",
     "home": "Santa Clara",
     "away": "Estrela",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Miguel Nogueira, Portugal",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "4-0",
+    "halfTimeScore": "1-0",
     "homeMatches": [
       {
         "date": "2026-12-20T20:30:00Z",
@@ -816025,7 +817075,125 @@
         "referee": "Carlos Macedo, Portugal"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-21T20:45:00Z",
+        "home": "Famalicão",
+        "away": "FC Porto",
+        "halfTimeScore": "1-3",
+        "finalScore": "3-4",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      },
+      {
+        "date": "2026-12-12T20:30:00Z",
+        "home": "Gil Vicente",
+        "away": "Sporting CP",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-4",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      },
+      {
+        "date": "2026-12-06T18:00:00Z",
+        "home": "Estoril",
+        "away": "Vitoria Guimaraes",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      },
+      {
+        "date": "2026-11-30T20:15:00Z",
+        "home": "Benfica",
+        "away": "Famalicão",
+        "halfTimeScore": "1-0",
+        "finalScore": "4-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      },
+      {
+        "date": "2026-10-31T20:30:00Z",
+        "home": "FC Porto",
+        "away": "Estoril",
+        "halfTimeScore": "1-0",
+        "finalScore": "4-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      },
+      {
+        "date": "2026-10-25T20:30:00Z",
+        "home": "Sporting CP",
+        "away": "Academico Viseu",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      },
+      {
+        "date": "2026-10-09T17:45:00Z",
+        "home": "Moreirense",
+        "away": "Gil Vicente",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      },
+      {
+        "date": "2026-09-20T19:30:00Z",
+        "home": "FC Porto",
+        "away": "Benfica",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      },
+      {
+        "date": "2026-08-29T17:00:00Z",
+        "home": "Academico Viseu",
+        "away": "FC Porto",
+        "halfTimeScore": "0-3",
+        "finalScore": "0-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      }
+    ]
   },
   {
     "id": "m9lfj",
@@ -816034,11 +817202,11 @@
     "date": "2026-12-27T16:15:00Z",
     "home": "Cesena",
     "away": "Pisa",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Daniele Perenzoni, Italy",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "2-0",
+    "halfTimeScore": "1-0",
     "homeMatches": [
       {
         "date": "2026-12-19T14:00:00Z",
@@ -816485,7 +817653,99 @@
         "referee": "Alberto Ruben Arena, Italy"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-13T14:00:00Z",
+        "home": "Cremonese",
+        "away": "Carrarese",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Daniele Perenzoni, Italy"
+      },
+      {
+        "date": "2026-12-06T14:00:00Z",
+        "home": "Avellino",
+        "away": "Südtirol",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Daniele Perenzoni, Italy"
+      },
+      {
+        "date": "2026-11-22T16:15:00Z",
+        "home": "Arezzo",
+        "away": "Padova",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Daniele Perenzoni, Italy"
+      },
+      {
+        "date": "2026-10-27T19:00:00Z",
+        "home": "L.R. Vicenza",
+        "away": "Modena",
+        "halfTimeScore": "1-1",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Daniele Perenzoni, Italy"
+      },
+      {
+        "date": "2026-10-18T15:15:00Z",
+        "home": "Cesena",
+        "away": "Avellino",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Daniele Perenzoni, Italy"
+      },
+      {
+        "date": "2026-09-18T18:45:00Z",
+        "home": "Monza",
+        "away": "Sassuolo",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Daniele Perenzoni, Italy"
+      },
+      {
+        "date": "2026-08-29T17:00:00Z",
+        "home": "Entella",
+        "away": "Cesena",
+        "halfTimeScore": "1-2",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Daniele Perenzoni, Italy"
+      }
+    ]
   },
   {
     "id": "m909l",
@@ -816494,11 +817754,11 @@
     "date": "2026-12-27T16:30:00Z",
     "home": "Manchester Utd",
     "away": "Nottingham",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Andy Madley, England",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "2-0",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-20T16:30:00Z",
@@ -816971,7 +818231,151 @@
         "referee": "Samuel Barrott, England"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-20T14:00:00Z",
+        "home": "Sunderland",
+        "away": "Crystal Palace",
+        "halfTimeScore": "0-2",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-12-13T14:00:00Z",
+        "home": "Arsenal",
+        "away": "Bournemouth",
+        "halfTimeScore": "1-1",
+        "finalScore": "4-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-12-05T16:35:00Z",
+        "home": "Manchester Utd",
+        "away": "Coventry",
+        "halfTimeScore": "3-0",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-11-27T20:00:00Z",
+        "home": "Nottingham",
+        "away": "Chelsea",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-11-21T15:00:00Z",
+        "home": "Aston Villa",
+        "away": "Sunderland",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-11-01T16:30:00Z",
+        "home": "Liverpool",
+        "away": "Arsenal",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-10-19T19:00:00Z",
+        "home": "Tottenham",
+        "away": "Coventry",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-10-10T14:00:00Z",
+        "home": "Watford",
+        "away": "Burnley",
+        "halfTimeScore": "0-3",
+        "finalScore": "0-4",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-09-18T19:00:00Z",
+        "home": "Brentford",
+        "away": "Chelsea",
+        "halfTimeScore": "0-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-09-12T14:00:00Z",
+        "home": "Aston Villa",
+        "away": "Nottingham",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
+        "date": "2026-09-05T14:00:00Z",
+        "home": "QPR",
+        "away": "Middlesbrough",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Andy Madley, England"
+      }
+    ]
   },
   {
     "id": "m8zip",
@@ -816980,11 +818384,11 @@
     "date": "2026-12-27T17:30:00Z",
     "home": "Gent",
     "away": "Antwerp",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Jan Boterberg, Belgium",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "3-0",
+    "halfTimeScore": "1-0",
     "homeMatches": [
       {
         "date": "2026-12-20T18:15:00Z",
@@ -817392,7 +818796,86 @@
         "referee": "Bram Van Driessche, Belgium"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-13T15:00:00Z",
+        "home": "Club Brugge KV",
+        "away": "Westerlo",
+        "halfTimeScore": "2-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Jan Boterberg, Belgium"
+      },
+      {
+        "date": "2026-11-29T12:30:00Z",
+        "home": "St. Truiden",
+        "away": "Genk",
+        "halfTimeScore": "1-0",
+        "finalScore": "3-3",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Jan Boterberg, Belgium"
+      },
+      {
+        "date": "2026-11-08T15:00:00Z",
+        "home": "Gent",
+        "away": "Kortrijk",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Jan Boterberg, Belgium"
+      },
+      {
+        "date": "2026-10-24T16:15:00Z",
+        "home": "Leuven",
+        "away": "Lommel SK",
+        "halfTimeScore": "0-1",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Jan Boterberg, Belgium"
+      },
+      {
+        "date": "2026-09-20T11:30:00Z",
+        "home": "Antwerp",
+        "away": "Royale Union SG",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Jan Boterberg, Belgium"
+      },
+      {
+        "date": "2026-09-06T16:30:00Z",
+        "home": "Anderlecht",
+        "away": "Genk",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Jan Boterberg, Belgium"
+      }
+    ]
   },
   {
     "id": "m8zir",
@@ -817401,11 +818884,11 @@
     "date": "2026-12-27T18:15:00Z",
     "home": "KV Mechelen",
     "away": "Waregem",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Kevin van Damme, Belgium",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "2-1",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-19T15:00:00Z",
@@ -817722,7 +819205,86 @@
         "referee": "Simon Bourdeaud'hui, Belgium"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-12T17:15:00Z",
+        "home": "RAAL La Louvière",
+        "away": "Antwerp",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Kevin van Damme, Belgium"
+      },
+      {
+        "date": "2026-11-22T15:00:00Z",
+        "home": "Kortrijk",
+        "away": "Royale Union SG",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Kevin van Damme, Belgium"
+      },
+      {
+        "date": "2026-11-01T17:30:00Z",
+        "home": "Lommel SK",
+        "away": "Gent",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Kevin van Damme, Belgium"
+      },
+      {
+        "date": "2026-10-10T14:00:00Z",
+        "home": "Cercle Brugge KSV",
+        "away": "Anderlecht",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Kevin van Damme, Belgium"
+      },
+      {
+        "date": "2026-09-12T14:00:00Z",
+        "home": "Beveren",
+        "away": "St. Truiden",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Kevin van Damme, Belgium"
+      },
+      {
+        "date": "2026-08-29T18:45:00Z",
+        "home": "Leuven",
+        "away": "St. Liège",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Jupiler Pro League",
+        "referee": "Kevin van Damme, Belgium"
+      }
+    ]
   },
   {
     "id": "m9lfo",
@@ -817731,11 +819293,11 @@
     "date": "2026-12-27T18:30:00Z",
     "home": "Sampdoria",
     "away": "Verona",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Gianluca Manganiello, Italy",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "2-3",
+    "halfTimeScore": "1-0",
     "homeMatches": [
       {
         "date": "2026-12-19T16:15:00Z",
@@ -818182,7 +819744,60 @@
         "referee": "Fabio Maresca, Italy"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-09T19:00:00Z",
+        "home": "Empoli",
+        "away": "Südtirol",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Gianluca Manganiello, Italy"
+      },
+      {
+        "date": "2026-11-25T19:00:00Z",
+        "home": "Pisa",
+        "away": "Modena",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Gianluca Manganiello, Italy"
+      },
+      {
+        "date": "2026-09-19T13:00:00Z",
+        "home": "Udinese",
+        "away": "Cagliari",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie A",
+        "referee": "Gianluca Manganiello, Italy"
+      },
+      {
+        "date": "2026-09-06T17:30:00Z",
+        "home": "Cremonese",
+        "away": "Padova",
+        "halfTimeScore": "2-1",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Serie B",
+        "referee": "Gianluca Manganiello, Italy"
+      }
+    ]
   },
   {
     "id": "m909g",
@@ -818191,11 +819806,11 @@
     "date": "2026-12-27T19:00:00Z",
     "home": "Crystal Palace",
     "away": "Arsenal",
-    "referee": "",
-    "status": "NS",
-    "statusCode": "scheduled",
-    "finalScore": "",
-    "halfTimeScore": "",
+    "referee": "Paul Tierney, England",
+    "status": "FT",
+    "statusCode": "final",
+    "finalScore": "1-1",
+    "halfTimeScore": "0-0",
     "homeMatches": [
       {
         "date": "2026-12-20T14:00:00Z",
@@ -818733,7 +820348,125 @@
         "referee": "Jarred Gillett, Australia"
       }
     ],
-    "refMatches": []
+    "refMatches": [
+      {
+        "date": "2026-12-06T14:00:00Z",
+        "home": "Newcastle",
+        "away": "Sunderland",
+        "halfTimeScore": "0-1",
+        "finalScore": "0-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-12-03T20:00:00Z",
+        "home": "Tottenham",
+        "away": "Fulham",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-11-28T15:00:00Z",
+        "home": "Leeds",
+        "away": "Coventry",
+        "halfTimeScore": "2-0",
+        "finalScore": "3-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-10-25T14:00:00Z",
+        "home": "Crystal Palace",
+        "away": "Newcastle",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-10-17T11:30:00Z",
+        "home": "Everton",
+        "away": "Chelsea",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-10-10T11:30:00Z",
+        "home": "Arsenal",
+        "away": "Leeds",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-09-19T11:30:00Z",
+        "home": "Millwall",
+        "away": "West Ham",
+        "halfTimeScore": "2-0",
+        "finalScore": "2-2",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-09-05T14:00:00Z",
+        "home": "Manchester City",
+        "away": "Coventry",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
+        "date": "2026-08-29T11:30:00Z",
+        "home": "Middlesbrough",
+        "away": "West Brom",
+        "halfTimeScore": "0-0",
+        "finalScore": "3-1",
+        "teamGoalsHT": null,
+        "opponentGoalsHT": null,
+        "teamGoalsFT": null,
+        "opponentGoalsFT": null,
+        "league": "Championship",
+        "referee": "Paul Tierney, England"
+      }
+    ]
   },
   {
     "id": "m98r2",
@@ -828924,6 +830657,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Coventry",
+        "away": "Chelsea",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-3",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 3,
+        "league": "Premier League",
+        "referee": "Farai Hallam, England"
+      },
+      {
         "date": "2026-12-19T15:00:00Z",
         "home": "Bournemouth",
         "away": "Coventry",
@@ -829344,6 +831090,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T19:00:00Z",
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
       {
         "date": "2026-12-20T14:00:00Z",
         "home": "Sunderland",
@@ -830119,6 +831878,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-27T19:00:00Z",
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
         "date": "2026-12-20T16:30:00Z",
         "home": "Arsenal",
         "away": "Manchester Utd",
@@ -830407,6 +832179,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T16:30:00Z",
+        "home": "Manchester Utd",
+        "away": "Nottingham",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 2,
+        "opponentGoalsFT": 0,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
       {
         "date": "2026-12-20T16:30:00Z",
         "home": "Arsenal",
@@ -831194,6 +832979,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T16:30:00Z",
+        "home": "Manchester Utd",
+        "away": "Nottingham",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 2,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
       {
         "date": "2026-12-20T14:00:00Z",
         "home": "Nottingham",
@@ -832416,6 +834214,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T12:00:00Z",
+        "home": "Hearts",
+        "away": "Hibernian",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 1,
+        "league": "Premiership",
+        "referee": ""
+      },
       {
         "date": "2026-12-19T15:00:00Z",
         "home": "Hibernian",
@@ -834046,6 +835857,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-27T12:00:00Z",
+        "home": "Hearts",
+        "away": "Hibernian",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 0,
+        "league": "Premiership",
+        "referee": ""
+      },
+      {
         "date": "2026-12-20T14:30:00Z",
         "home": "Rangers",
         "away": "Hearts",
@@ -835147,6 +836971,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Coventry",
+        "away": "Chelsea",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-3",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 3,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Farai Hallam, England"
+      },
       {
         "date": "2026-12-21T20:00:00Z",
         "home": "Chelsea",
@@ -845632,6 +847469,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-27T16:30:00Z",
+        "home": "Manchester Utd",
+        "away": "Nottingham",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 2,
+        "opponentGoalsFT": 0,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
+      {
         "date": "2026-12-20T16:30:00Z",
         "home": "Arsenal",
         "away": "Manchester Utd",
@@ -848777,6 +850627,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T19:00:00Z",
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
         "date": "2026-12-20T16:30:00Z",
         "home": "Arsenal",
         "away": "Manchester Utd",
@@ -849486,6 +851349,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-27T19:00:00Z",
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
         "date": "2026-12-20T14:00:00Z",
         "home": "Sunderland",
         "away": "Crystal Palace",
@@ -850050,6 +851926,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Coventry",
+        "away": "Chelsea",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-3",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 3,
+        "league": "Premier League",
+        "referee": "Farai Hallam, England"
+      },
+      {
         "date": "2026-12-19T15:00:00Z",
         "home": "Bournemouth",
         "away": "Coventry",
@@ -850260,6 +852149,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T16:30:00Z",
+        "home": "Manchester Utd",
+        "away": "Nottingham",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 2,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
       {
         "date": "2026-12-20T14:00:00Z",
         "home": "Nottingham",
@@ -851430,6 +853332,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-27T12:00:00Z",
+        "home": "Hearts",
+        "away": "Hibernian",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 1,
+        "league": "Premiership",
+        "referee": ""
+      },
+      {
         "date": "2026-12-19T15:00:00Z",
         "home": "Hibernian",
         "away": "St Johnstone",
@@ -851653,6 +853568,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T12:00:00Z",
+        "home": "Hearts",
+        "away": "Hibernian",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 0,
+        "league": "Premiership",
+        "referee": ""
+      },
       {
         "date": "2026-12-20T14:30:00Z",
         "home": "Rangers",
@@ -861456,6 +863384,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-27T15:30:00Z",
+        "home": "Santa Clara",
+        "away": "Estrela",
+        "halfTimeScore": "1-0",
+        "finalScore": "4-0",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 4,
+        "opponentGoalsFT": 0,
+        "league": "Liga Portugal",
+        "referee": "Miguel Nogueira, Portugal"
+      },
+      {
         "date": "2026-12-20T20:30:00Z",
         "home": "Santa Clara",
         "away": "Vitoria Guimaraes",
@@ -863584,6 +865525,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Coventry",
+        "away": "Chelsea",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-3",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 3,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Farai Hallam, England"
+      },
       {
         "date": "2026-12-21T20:00:00Z",
         "home": "Chelsea",
@@ -875594,6 +877548,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T19:00:00Z",
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
         "date": "2026-12-20T16:30:00Z",
         "home": "Arsenal",
         "away": "Manchester Utd",
@@ -877194,6 +879161,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T16:30:00Z",
+        "home": "Manchester Utd",
+        "away": "Nottingham",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 2,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
       {
         "date": "2026-12-20T14:00:00Z",
         "home": "Nottingham",
@@ -880545,6 +882525,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T19:00:00Z",
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Paul Tierney, England"
+      },
+      {
         "date": "2026-12-20T14:00:00Z",
         "home": "Sunderland",
         "away": "Crystal Palace",
@@ -880806,6 +882799,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Coventry",
+        "away": "Chelsea",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-3",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 3,
+        "opponentGoalsFT": 1,
+        "league": "Premier League",
+        "referee": "Farai Hallam, England"
+      },
       {
         "date": "2026-12-21T20:00:00Z",
         "home": "Chelsea",
@@ -881661,6 +883667,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Coventry",
+        "away": "Chelsea",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-3",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 3,
+        "league": "Premier League",
+        "referee": "Farai Hallam, England"
+      },
       {
         "date": "2026-12-19T15:00:00Z",
         "home": "Bournemouth",
@@ -884780,6 +886799,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T16:30:00Z",
+        "home": "Manchester Utd",
+        "away": "Nottingham",
+        "halfTimeScore": "0-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 2,
+        "opponentGoalsFT": 0,
+        "league": "Premier League",
+        "referee": "Andy Madley, England"
+      },
       {
         "date": "2026-12-20T16:30:00Z",
         "home": "Arsenal",
@@ -890519,6 +892551,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T16:15:00Z",
+        "home": "Cesena",
+        "away": "Pisa",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 2,
+        "opponentGoalsFT": 0,
+        "league": "Serie B",
+        "referee": "Daniele Perenzoni, Italy"
+      },
+      {
         "date": "2026-12-19T14:00:00Z",
         "home": "Padova",
         "away": "Cesena",
@@ -890741,6 +892786,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T11:30:00Z",
+        "home": "Modena",
+        "away": "Palermo",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Serie B",
+        "referee": "Luca Zufferli, Italy"
+      },
       {
         "date": "2026-12-19T18:30:00Z",
         "home": "Ascoli",
@@ -891202,6 +893260,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-27T18:30:00Z",
+        "home": "Sampdoria",
+        "away": "Verona",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-3",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 2,
+        "opponentGoalsFT": 3,
+        "league": "Serie B",
+        "referee": "Gianluca Manganiello, Italy"
+      },
+      {
         "date": "2026-12-19T16:15:00Z",
         "home": "Empoli",
         "away": "Sampdoria",
@@ -891439,6 +893510,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Arezzo",
+        "away": "L.R. Vicenza",
+        "halfTimeScore": "1-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Serie B",
+        "referee": "Alberto Ruben Arena, Italy"
+      },
+      {
         "date": "2026-12-19T14:00:00Z",
         "home": "L.R. Vicenza",
         "away": "Südtirol",
@@ -891661,6 +893745,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Entella",
+        "away": "Benevento",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 0,
+        "league": "Serie B",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      },
       {
         "date": "2026-12-20T16:15:00Z",
         "home": "Palermo",
@@ -891899,6 +893996,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Mantova",
+        "away": "Padova",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 0,
+        "league": "Serie B",
+        "referee": "Andrea Calzavara, Italy"
+      },
+      {
         "date": "2026-12-19T14:00:00Z",
         "home": "Juve Stabia",
         "away": "Mantova",
@@ -892121,6 +894231,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Südtirol",
+        "away": "Carrarese",
+        "halfTimeScore": "0-2",
+        "finalScore": "0-3",
+        "teamGoalsHT": 2,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 3,
+        "opponentGoalsFT": 0,
+        "league": "Serie B",
+        "referee": "Antonio Rapuano, Italy"
+      },
       {
         "date": "2026-12-19T14:00:00Z",
         "home": "Carrarese",
@@ -892359,6 +894482,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Mantova",
+        "away": "Padova",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 1,
+        "league": "Serie B",
+        "referee": "Andrea Calzavara, Italy"
+      },
+      {
         "date": "2026-12-19T14:00:00Z",
         "home": "Padova",
         "away": "Cesena",
@@ -892581,6 +894717,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Cremonese",
+        "away": "Ascoli",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Serie B",
+        "referee": "Dario Madonia, Italy"
+      },
       {
         "date": "2026-12-18T19:30:00Z",
         "home": "Verona",
@@ -892806,6 +894955,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Südtirol",
+        "away": "Carrarese",
+        "halfTimeScore": "0-2",
+        "finalScore": "0-3",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 2,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 3,
+        "league": "Serie B",
+        "referee": "Antonio Rapuano, Italy"
+      },
+      {
         "date": "2026-12-19T14:00:00Z",
         "home": "L.R. Vicenza",
         "away": "Südtirol",
@@ -893028,6 +895190,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Entella",
+        "away": "Benevento",
+        "halfTimeScore": "1-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 1,
+        "league": "Serie B",
+        "referee": "Edoardo Manedo Mazzoni, Italy"
+      },
       {
         "date": "2026-12-19T14:00:00Z",
         "home": "Benevento",
@@ -896514,6 +898689,19 @@
     ],
     "awayMatches": [
       {
+        "date": "2026-12-27T12:00:00Z",
+        "home": "Hearts",
+        "away": "Hibernian",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 0,
+        "league": "Premiership",
+        "referee": ""
+      },
+      {
         "date": "2026-12-20T14:30:00Z",
         "home": "Rangers",
         "away": "Hearts",
@@ -897353,6 +899541,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T12:00:00Z",
+        "home": "Hearts",
+        "away": "Hibernian",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 1,
+        "league": "Premiership",
+        "referee": ""
+      },
       {
         "date": "2026-12-19T15:00:00Z",
         "home": "Hibernian",
@@ -899984,6 +902185,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T11:30:00Z",
+        "home": "Modena",
+        "away": "Palermo",
+        "halfTimeScore": "0-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Serie B",
+        "referee": "Luca Zufferli, Italy"
+      },
+      {
         "date": "2026-12-20T16:15:00Z",
         "home": "Palermo",
         "away": "Entella",
@@ -900206,6 +902420,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Catanzaro",
+        "away": "Empoli",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 0,
+        "league": "Serie B",
+        "referee": "Giuseppe Mucera, Italy"
+      },
       {
         "date": "2026-12-19T16:15:00Z",
         "home": "Empoli",
@@ -903929,6 +906156,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Arezzo",
+        "away": "L.R. Vicenza",
+        "halfTimeScore": "1-1",
+        "finalScore": "1-1",
+        "teamGoalsHT": 1,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Serie B",
+        "referee": "Alberto Ruben Arena, Italy"
+      },
+      {
         "date": "2026-12-20T14:00:00Z",
         "home": "Catanzaro",
         "away": "Arezzo",
@@ -904151,6 +906391,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T18:30:00Z",
+        "home": "Sampdoria",
+        "away": "Verona",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-3",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 3,
+        "opponentGoalsFT": 2,
+        "league": "Serie B",
+        "referee": "Gianluca Manganiello, Italy"
+      },
       {
         "date": "2026-12-18T19:30:00Z",
         "home": "Verona",
@@ -910699,6 +912952,19 @@
     "halfTimeScore": "",
     "homeMatches": [
       {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Cremonese",
+        "away": "Ascoli",
+        "halfTimeScore": "0-0",
+        "finalScore": "1-1",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 1,
+        "opponentGoalsFT": 1,
+        "league": "Serie B",
+        "referee": "Dario Madonia, Italy"
+      },
+      {
         "date": "2026-12-19T18:30:00Z",
         "home": "Ascoli",
         "away": "Modena",
@@ -910921,6 +913187,19 @@
       }
     ],
     "awayMatches": [
+      {
+        "date": "2026-12-27T14:00:00Z",
+        "home": "Catanzaro",
+        "away": "Empoli",
+        "halfTimeScore": "0-0",
+        "finalScore": "0-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 0,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 0,
+        "league": "Serie B",
+        "referee": "Giuseppe Mucera, Italy"
+      },
       {
         "date": "2026-12-20T14:00:00Z",
         "home": "Catanzaro",
@@ -914357,6 +916636,19 @@
     "finalScore": "",
     "halfTimeScore": "",
     "homeMatches": [
+      {
+        "date": "2026-12-27T16:15:00Z",
+        "home": "Cesena",
+        "away": "Pisa",
+        "halfTimeScore": "1-0",
+        "finalScore": "2-0",
+        "teamGoalsHT": 0,
+        "opponentGoalsHT": 1,
+        "teamGoalsFT": 0,
+        "opponentGoalsFT": 2,
+        "league": "Serie B",
+        "referee": "Daniele Perenzoni, Italy"
+      },
       {
         "date": "2026-12-19T14:00:00Z",
         "home": "Benevento",
