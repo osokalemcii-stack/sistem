@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-28T10:28:26.581401+00:00",
+  "updatedAt": "2026-12-29T12:18:19.214689+00:00",
   "collectorState": {
     "bootstrapComplete": true,
     "cycleMode": "incremental",
-    "cycleDateFrom": "2026-12-21",
-    "cycleDateTo": "2027-01-11",
+    "cycleDateFrom": "2026-12-22",
+    "cycleDateTo": "2027-01-12",
     "completedLeagues": [],
     "nextOffsets": {},
     "failedLeagues": []
@@ -823665,11 +823665,11 @@
       "date": "2026-12-28T18:00:00Z",
       "home": "Marítimo",
       "away": "Braga",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Miguel Andre Monteiro Fonseca, Portugal",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "0-2",
+      "halfTimeScore": "0-0",
       "homeMatches": [
         {
           "date": "2026-12-20T18:00:00Z",
@@ -824077,7 +824077,47 @@
           "referee": "Andre Filipe Domingues Narciso, Portugal"
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-11-27T20:15:00Z",
+          "home": "Marítimo",
+          "away": "Nacional",
+          "halfTimeScore": "0-1",
+          "finalScore": "1-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Miguel Andre Monteiro Fonseca, Portugal"
+        },
+        {
+          "date": "2026-10-30T20:15:00Z",
+          "home": "Casa Pia",
+          "away": "Sporting CP",
+          "halfTimeScore": "0-1",
+          "finalScore": "0-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Miguel Andre Monteiro Fonseca, Portugal"
+        },
+        {
+          "date": "2026-09-12T14:30:00Z",
+          "home": "Nacional",
+          "away": "Alverca",
+          "halfTimeScore": "0-3",
+          "finalScore": "1-3",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Miguel Andre Monteiro Fonseca, Portugal"
+        }
+      ]
     },
     {
       "id": "m98r1",
@@ -824087,11 +824127,11 @@
       "date": "2026-12-28T18:45:00Z",
       "home": "Gil Vicente",
       "away": "Arouca",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Joao Antonio Ferreira Goncalves, Portugal",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "1-1",
+      "halfTimeScore": "1-1",
       "homeMatches": [
         {
           "date": "2026-12-19T18:00:00Z",
@@ -824421,7 +824461,99 @@
           "referee": "Gustavo Correia, Portugal"
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-12-22T18:45:00Z",
+          "home": "Braga",
+          "away": "Academico Viseu",
+          "halfTimeScore": "1-0",
+          "finalScore": "3-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+        },
+        {
+          "date": "2026-12-13T20:30:00Z",
+          "home": "FC Porto",
+          "away": "Estrela",
+          "halfTimeScore": "1-1",
+          "finalScore": "3-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+        },
+        {
+          "date": "2026-11-07T20:30:00Z",
+          "home": "Sporting CP",
+          "away": "Moreirense",
+          "halfTimeScore": "0-0",
+          "finalScore": "1-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+        },
+        {
+          "date": "2026-11-01T18:00:00Z",
+          "home": "Academico Viseu",
+          "away": "Rio Ave",
+          "halfTimeScore": "0-1",
+          "finalScore": "2-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+        },
+        {
+          "date": "2026-10-15T16:45:00Z",
+          "home": "CSKA Sofia",
+          "away": "Monaco",
+          "halfTimeScore": "0-2",
+          "finalScore": "1-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Konferans Ligi",
+          "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+        },
+        {
+          "date": "2026-10-10T17:00:00Z",
+          "home": "Marítimo",
+          "away": "FC Porto",
+          "halfTimeScore": "1-1",
+          "finalScore": "1-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+        },
+        {
+          "date": "2026-09-13T17:00:00Z",
+          "home": "Benfica",
+          "away": "Gil Vicente",
+          "halfTimeScore": "1-1",
+          "finalScore": "3-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+        }
+      ]
     },
     {
       "id": "m98r0",
@@ -824431,11 +824563,11 @@
       "date": "2026-12-28T20:45:00Z",
       "home": "FC Porto",
       "away": "Nacional",
-      "referee": "",
-      "status": "NS",
-      "statusCode": "scheduled",
-      "finalScore": "",
-      "halfTimeScore": "",
+      "referee": "Joao Pedro Pinheiro, Portugal",
+      "status": "FT",
+      "statusCode": "final",
+      "finalScore": "3-1",
+      "halfTimeScore": "2-1",
       "homeMatches": [
         {
           "date": "2026-12-21T20:45:00Z",
@@ -824830,7 +824962,112 @@
           "referee": "Carlos Macedo, Portugal"
         }
       ],
-      "refMatches": []
+      "refMatches": [
+        {
+          "date": "2026-12-09T20:00:00Z",
+          "home": "LASK",
+          "away": "Fenerbahce",
+          "halfTimeScore": "0-1",
+          "finalScore": "2-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Şampiyonlar Ligi",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        },
+        {
+          "date": "2026-12-05T20:30:00Z",
+          "home": "Braga",
+          "away": "Arouca",
+          "halfTimeScore": "2-1",
+          "finalScore": "3-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        },
+        {
+          "date": "2026-11-29T20:30:00Z",
+          "home": "FC Porto",
+          "away": "Sporting CP",
+          "halfTimeScore": "2-0",
+          "finalScore": "2-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        },
+        {
+          "date": "2026-11-03T20:00:00Z",
+          "home": "Bodø/Glimt",
+          "away": "Lille",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Şampiyonlar Ligi",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        },
+        {
+          "date": "2026-10-31T15:30:00Z",
+          "home": "Moreirense",
+          "away": "Estrela",
+          "halfTimeScore": "0-0",
+          "finalScore": "2-1",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        },
+        {
+          "date": "2026-10-15T16:45:00Z",
+          "home": "Lyon",
+          "away": "Crystal Palace",
+          "halfTimeScore": "2-0",
+          "finalScore": "3-2",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Avrupa Ligi",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        },
+        {
+          "date": "2026-10-09T19:15:00Z",
+          "home": "Braga",
+          "away": "Sporting CP",
+          "halfTimeScore": "1-0",
+          "finalScore": "1-3",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        },
+        {
+          "date": "2026-09-04T19:15:00Z",
+          "home": "Sporting CP",
+          "away": "Nacional",
+          "halfTimeScore": "1-0",
+          "finalScore": "2-0",
+          "teamGoalsHT": null,
+          "opponentGoalsHT": null,
+          "teamGoalsFT": null,
+          "opponentGoalsFT": null,
+          "league": "Liga Portugal",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        }
+      ]
     },
     {
       "id": "m909t",
@@ -874729,6 +874966,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-28T18:00:00Z",
+          "home": "Marítimo",
+          "away": "Braga",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-2",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 2,
+          "league": "Liga Portugal",
+          "referee": "Miguel Andre Monteiro Fonseca, Portugal"
+        },
+        {
           "date": "2026-12-20T18:00:00Z",
           "home": "Estrela",
           "away": "Marítimo",
@@ -919425,6 +919675,19 @@
       ],
       "awayMatches": [
         {
+          "date": "2026-12-28T18:00:00Z",
+          "home": "Marítimo",
+          "away": "Braga",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-2",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 0,
+          "opponentGoalsFT": 2,
+          "league": "Liga Portugal",
+          "referee": "Miguel Andre Monteiro Fonseca, Portugal"
+        },
+        {
           "date": "2026-12-20T18:00:00Z",
           "home": "Estrela",
           "away": "Marítimo",
@@ -919585,6 +919848,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-12-28T20:45:00Z",
+          "home": "FC Porto",
+          "away": "Nacional",
+          "halfTimeScore": "2-1",
+          "finalScore": "3-1",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 2,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 3,
+          "league": "Liga Portugal",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        },
+        {
           "date": "2026-12-20T15:30:00Z",
           "home": "Nacional",
           "away": "Moreirense",
@@ -919742,6 +920018,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-12-28T18:45:00Z",
+          "home": "Gil Vicente",
+          "away": "Arouca",
+          "halfTimeScore": "1-1",
+          "finalScore": "1-1",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "Liga Portugal",
+          "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+        },
         {
           "date": "2026-12-19T18:00:00Z",
           "home": "Alverca",
@@ -920259,6 +920548,19 @@
       "finalScore": "",
       "halfTimeScore": "",
       "homeMatches": [
+        {
+          "date": "2026-12-28T18:45:00Z",
+          "home": "Gil Vicente",
+          "away": "Arouca",
+          "halfTimeScore": "1-1",
+          "finalScore": "1-1",
+          "teamGoalsHT": 1,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 1,
+          "opponentGoalsFT": 1,
+          "league": "Liga Portugal",
+          "referee": "Joao Antonio Ferreira Goncalves, Portugal"
+        },
         {
           "date": "2026-12-19T20:30:00Z",
           "home": "Arouca",
@@ -921013,6 +921315,19 @@
       "halfTimeScore": "",
       "homeMatches": [
         {
+          "date": "2026-12-28T18:00:00Z",
+          "home": "Marítimo",
+          "away": "Braga",
+          "halfTimeScore": "0-0",
+          "finalScore": "0-2",
+          "teamGoalsHT": 0,
+          "opponentGoalsHT": 0,
+          "teamGoalsFT": 2,
+          "opponentGoalsFT": 0,
+          "league": "Liga Portugal",
+          "referee": "Miguel Andre Monteiro Fonseca, Portugal"
+        },
+        {
           "date": "2026-12-22T18:45:00Z",
           "home": "Braga",
           "away": "Academico Viseu",
@@ -921274,6 +921589,19 @@
         }
       ],
       "awayMatches": [
+        {
+          "date": "2026-12-28T20:45:00Z",
+          "home": "FC Porto",
+          "away": "Nacional",
+          "halfTimeScore": "2-1",
+          "finalScore": "3-1",
+          "teamGoalsHT": 2,
+          "opponentGoalsHT": 1,
+          "teamGoalsFT": 3,
+          "opponentGoalsFT": 1,
+          "league": "Liga Portugal",
+          "referee": "Joao Pedro Pinheiro, Portugal"
+        },
         {
           "date": "2026-12-21T20:45:00Z",
           "home": "Famalicão",
