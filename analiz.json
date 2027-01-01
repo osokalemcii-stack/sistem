@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:30:34.559401+00:00",
+  "generatedAt": "2027-01-01T12:27:34.870472+00:00",
   "source": "SportStatsAPI",
   "method": {
     "minimumStreak": 4,
@@ -33,14 +33,177 @@
     "upcomingMatches": 210,
     "matchesWithSignals": 181,
     "totalSignals": 393,
-    "systemPredictionCount": 0
+    "systemPredictionCount": 9
   },
   "systemPredictions": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "targetCount": 9,
-    "selectedCount": 0,
-    "groupCount": 0,
-    "groups": [],
+    "selectedCount": 9,
+    "groupCount": 3,
+    "groups": [
+      {
+        "group": 1,
+        "title": "Grup 1",
+        "matches": [
+          {
+            "id": "m9mf8",
+            "date": "2027-01-01T12:50:00Z",
+            "country": "Suudi Arabistan",
+            "league": "Saudi Professional League",
+            "home": "Abha",
+            "away": "Al Fateh",
+            "signalCount": 3,
+            "maxSeriesLength": 12,
+            "maxPatternLength": 5,
+            "ruleScore": 26,
+            "featuredScore": "2-0",
+            "featuredHalfTimeScore": "1-0",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          },
+          {
+            "id": "m92oi",
+            "date": "2027-01-01T17:30:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "Burnley",
+            "away": "Sheffield Utd",
+            "signalCount": 4,
+            "maxSeriesLength": 5,
+            "maxPatternLength": 6,
+            "ruleScore": 22,
+            "featuredScore": "2-0",
+            "featuredHalfTimeScore": "1-0",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          },
+          {
+            "id": "m90a3",
+            "date": "2027-01-01T20:00:00Z",
+            "country": "İngiltere",
+            "league": "Premier League",
+            "home": "Leeds",
+            "away": "Everton",
+            "signalCount": 3,
+            "maxSeriesLength": 4,
+            "maxPatternLength": 7,
+            "ruleScore": 20,
+            "featuredScore": "1-2",
+            "featuredHalfTimeScore": "0-1",
+            "matchedMarkets": 4,
+            "checkedMarkets": 4
+          }
+        ]
+      },
+      {
+        "group": 2,
+        "title": "Grup 2",
+        "matches": [
+          {
+            "id": "m92og",
+            "date": "2027-01-01T15:00:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "Birmingham",
+            "away": "Portsmouth",
+            "signalCount": 2,
+            "maxSeriesLength": 5,
+            "maxPatternLength": 0,
+            "ruleScore": 17,
+            "featuredScore": "1-1",
+            "featuredHalfTimeScore": "0-1",
+            "matchedMarkets": 4,
+            "checkedMarkets": 5
+          },
+          {
+            "id": "m92on",
+            "date": "2027-01-01T15:00:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "Southampton",
+            "away": "Cardiff",
+            "signalCount": 2,
+            "maxSeriesLength": 7,
+            "maxPatternLength": 0,
+            "ruleScore": 25,
+            "featuredScore": "1-1",
+            "featuredHalfTimeScore": "0-1",
+            "matchedMarkets": 3,
+            "checkedMarkets": 3
+          },
+          {
+            "id": "m92ok",
+            "date": "2027-01-01T15:00:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "Middlesbrough",
+            "away": "Preston",
+            "signalCount": 2,
+            "maxSeriesLength": 8,
+            "maxPatternLength": 4,
+            "ruleScore": 21,
+            "featuredScore": "1-2",
+            "featuredHalfTimeScore": "1-1",
+            "matchedMarkets": 3,
+            "checkedMarkets": 3
+          }
+        ]
+      },
+      {
+        "group": 3,
+        "title": "Grup 3",
+        "matches": [
+          {
+            "id": "m92or",
+            "date": "2027-01-01T15:00:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "Wrexham",
+            "away": "Bolton",
+            "signalCount": 2,
+            "maxSeriesLength": 6,
+            "maxPatternLength": 0,
+            "ruleScore": 20,
+            "featuredScore": "1-1",
+            "featuredHalfTimeScore": "1-0",
+            "matchedMarkets": 3,
+            "checkedMarkets": 3
+          },
+          {
+            "id": "m92oo",
+            "date": "2027-01-01T15:00:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "Swansea",
+            "away": "Charlton",
+            "signalCount": 1,
+            "maxSeriesLength": 0,
+            "maxPatternLength": 4,
+            "ruleScore": 18,
+            "featuredScore": "1-0",
+            "featuredHalfTimeScore": "1-0",
+            "matchedMarkets": 3,
+            "checkedMarkets": 4
+          },
+          {
+            "id": "m92oh",
+            "date": "2027-01-01T15:00:00Z",
+            "country": "İngiltere",
+            "league": "Championship",
+            "home": "Bristol City",
+            "away": "West Ham",
+            "signalCount": 2,
+            "maxSeriesLength": 4,
+            "maxPatternLength": 8,
+            "ruleScore": 16,
+            "featuredScore": "0-1",
+            "featuredHalfTimeScore": "0-1",
+            "matchedMarkets": 3,
+            "checkedMarkets": 3
+          }
+        ]
+      }
+    ],
     "note": "Sıralama seri/örüntü desteği ve pazar uyum sayısına dayanır; garanti değildir."
   },
   "matches": [
